@@ -1,0 +1,119 @@
+{
+  "receiver_mm": [
+    -6.95,
+    0.25
+  ],
+  "measurements": {
+    "old_window_mm2": 100.0,
+    "feed_allowance_mm2": 23.2,
+    "feed_inside_old_window_mm2": 20.3,
+    "swd_allowance_mm2": 28.0,
+    "receiver_to_gps_mm": 0.9001,
+    "receiver_to_feed_mm": 1.35,
+    "receiver_to_cut_mm": 0.7,
+    "receiver_to_cradle_mm": 0.4,
+    "swd_to_support_mm": 1.5,
+    "swd_to_feed_mm": 1.45,
+    "wire_pad_to_cut_mm": 0.375,
+    "courtyard_to_cut_mm": 1.3,
+    "guide_edge_to_cut_mm": 1.7647,
+    "guide_edge_to_rear_parts_mm": 2.0057,
+    "escape_to_other_contact_mm": 0.8873,
+    "escape_to_guide_edge_mm": 0.7247,
+    "plug_to_feed_mm": 0.402,
+    "plug_to_top_blocks_mm": 0.452,
+    "plug_past_lower_flat_mm": 0.153,
+    "board_after_guide_drills_mm2": 511.7247
+  },
+  "tag_connect": {
+    "cable": "TC2030-CTX-NL-STDC14",
+    "view": "outward, +Y up, mm",
+    "center": [
+      1.95,
+      -8.65
+    ],
+    "rotation_ccw_deg": 90,
+    "courtyard_wh": [
+      4,
+      7
+    ],
+    "housing_projection_wh": [
+      6.096,
+      9.906
+    ],
+    "npth_centers": [
+      [
+        1.95,
+        -11.19
+      ],
+      [
+        0.934,
+        -6.11
+      ],
+      [
+        2.966,
+        -6.11
+      ]
+    ],
+    "npth_diameter": 0.9906,
+    "contact_diameter": 0.7874,
+    "pitch": 1.27,
+    "trial_escape_width": 0.1,
+    "top_no_tracks_or_vias_xyxy": [
+      1.315,
+      -9.92,
+      2.585,
+      -7.38
+    ],
+    "contacts": [
+      {
+        "pin": 1,
+        "net": "VTref",
+        "xy": [
+          2.585,
+          -9.92
+        ]
+      },
+      {
+        "pin": 2,
+        "net": "SWDIO",
+        "xy": [
+          1.315,
+          -9.92
+        ]
+      },
+      {
+        "pin": 3,
+        "net": "NRST",
+        "xy": [
+          2.585,
+          -8.65
+        ]
+      },
+      {
+        "pin": 4,
+        "net": "SWCLK",
+        "xy": [
+          1.315,
+          -8.65
+        ]
+      },
+      {
+        "pin": 5,
+        "net": "GND",
+        "xy": [
+          2.585,
+          -7.38
+        ]
+      },
+      {
+        "pin": 6,
+        "net": "SWO",
+        "xy": [
+          1.315,
+          -7.38
+        ]
+      }
+    ]
+  }
+}

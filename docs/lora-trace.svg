@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 750"
+ width="1170" height="750" role="img" aria-labelledby="title desc">
+<title id="title">915 MHz meander geometry</title>
+<desc id="desc">Top copper in an all-layer clearance window. The source is
+at upper left. The free tip is at lower right. Dimensions in millimeters.</desc>
+<style>
+text {font-family:Arial,Helvetica,sans-serif;fill:#193531;font-size:18px}
+.head {font-size:31px;font-weight:bold}.note{font-size:15px;fill:#47615c}
+.dim {stroke:#4b6a63;stroke-width:1.25;fill:none}
+.v {font-weight:bold;text-anchor:end}
+</style>
+<rect width="1170" height="750" fill="#f9faf7"/>
+<text class="head" x="44" y="51">915 MHz printed meander</text>
+<text class="note" x="44" y="80">Outward PCB face  /  millimeters  /  +Y points up</text>
+<rect x="138" y="150" width="500" height="500" fill="#ebf2ed"
+ stroke="#669584" stroke-width="1.5" stroke-dasharray="7 5"/>
+<path d="M138 145V108m500 37V108M138 117H348M428 117H638" class="dim"/>
+<text x="388" y="123" text-anchor="middle">10.00</text>
+<path d="M130 150H92M130 650H92M102 150V365M102 435V650" class="dim"/>
+<text x="102" y="400" text-anchor="middle" transform="rotate(-90 102 400)">10.00</text>
+<path d="M111 650H665" stroke="#193531" stroke-width="4"/>
+<text x="388" y="681" text-anchor="middle">Lower board edge</text>
+<rect x="203" y="150" width="20" height="120" fill="#aa511e"/>
+<rect x="203" y="250" width="370" height="20" fill="#aa511e"/>
+<rect x="553" y="250" width="20" height="70" fill="#aa511e"/>
+<rect x="203" y="300" width="370" height="20" fill="#aa511e"/>
+<rect x="203" y="300" width="20" height="70" fill="#aa511e"/>
+<rect x="203" y="350" width="370" height="20" fill="#aa511e"/>
+<rect x="553" y="350" width="20" height="70" fill="#aa511e"/>
+<rect x="203" y="400" width="370" height="20" fill="#aa511e"/>
+<rect x="203" y="400" width="20" height="70" fill="#aa511e"/>
+<rect x="203" y="450" width="370" height="20" fill="#aa511e"/>
+<rect x="553" y="450" width="20" height="70" fill="#aa511e"/>
+<rect x="203" y="500" width="370" height="20" fill="#aa511e"/>
+<rect x="203" y="500" width="20" height="70" fill="#aa511e"/>
+<rect x="203" y="550" width="370" height="20" fill="#aa511e"/>
+<circle cx="213" cy="150" r="6" fill="#193531"/>
+<path d="M219 155L249 180H282" class="dim"/>
+<text x="290" y="187">Feed (−3.50, −3.45)</text>
+<circle cx="563" cy="560" r="5" fill="#fff"/>
+<text x="552" y="609" text-anchor="end">Open tip (+3.50, −11.65)</text>
+<path d="M581 570H628M605 570V650" class="dim"/>
+<text x="597" y="634" text-anchor="end">1.60</text>
+<text class="head" x="720" y="143">M7 geometry</text>
+<text x="720" y="199">Copper width</text><text class="v" x="1115" y="199">0.40</text><path d="M720 212H1115" stroke="#cddad4"/>
+<text x="720" y="246">Centerline length</text><text class="v" x="1115" y="246">57.20</text><path d="M720 259H1115" stroke="#cddad4"/>
+<text x="720" y="293">Clear gap between runs</text><text class="v" x="1115" y="293">0.60</text><path d="M720 306H1115" stroke="#cddad4"/>
+<text x="720" y="340">Side clearance</text><text class="v" x="1115" y="340">1.30</text><path d="M720 353H1115" stroke="#cddad4"/>
+<text x="720" y="387">Clearance to outer circle</text><text class="v" x="1115" y="387">2.14</text><path d="M720 400H1115" stroke="#cddad4"/>
+<text x="720" y="434">Clearance to cell opening</text><text class="v" x="1115" y="434">2.61</text><path d="M720 447H1115" stroke="#cddad4"/>
+<text x="720" y="481">Clearance to mic port</text><text class="v" x="1115" y="481">3.85</text><path d="M720 494H1115" stroke="#cddad4"/>
+<rect x="720" y="547" width="24" height="15" fill="#aa511e"/>
+<text x="758" y="561">Radiator copper</text>
+<rect x="720" y="582" width="24" height="15" fill="#ebf2ed" stroke="#669584"/>
+<text x="758" y="596">Ground and routing exclusion</text>
+<text class="note" x="720" y="644">Feed launch and matching parts omitted.</text>
+<text class="note" x="720" y="670">Intact substrate throughout the window.</text>
+<text x="44" y="727" class="note">Geometry study only. Electrical performance and production tolerances remain open.</text>
+</svg>

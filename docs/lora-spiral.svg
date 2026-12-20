@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 635"
+ width="1080" height="635" role="img" aria-labelledby="title desc">
+<title id="title">Peripheral spiral and the microphone conflict</title>
+<desc id="desc">The antenna exclusion grows on both sides, covering the
+microphone port on the right and both charging pad positions on the left.</desc>
+<style>text {font:18px Arial,Helvetica,sans-serif;fill:#193531}
+.headline {font-size:29px;font-weight:bold} .hint {font-size:16px;fill:#465f5b}</style>
+<rect width="1080" height="635" fill="#f9faf7"/>
+<text x="40" y="46" class="headline">Peripheral spiral   /   placement cost</text>
+<text x="40" y="78" class="hint">Lower part of the board, outward face. The spiral requires all three shaded regions.</text>
+<defs><clipPath id="board"><circle r="14.55"/></clipPath></defs>
+<g transform="translate(540 32) scale(34 -34)">
+ <g clip-path="url(#board)">
+  <rect x="-15" y="-13.45" width="30" height="10" fill="#f2dfcf"/>
+  <rect x="-5" y="-13.45" width="10" height="10" fill="#d3e8df"/>
+  <path d="M-5 -3.45V-13.45M5 -3.45V-13.45" stroke="#548971" stroke-width=".05" stroke-dasharray=".2 .15"/>
+  <path d="M-15 -3.45H15M-15 -13.45H15" stroke="#193531" stroke-width=".055"/>
+  <polyline points="-3.5,-3.45 -3.5,-5.3 11.486187,-5.3 10.864494,-6.479604 10.122088,-7.587215 9.267218,-8.610527 8.309382,-9.538169 7.259223,-10.359835 6.128409,-11.066395 4.929503,-11.65 -4.929503,-11.65 -5.993006,-11.140304 -7.004421,-10.533783 -7.954957,-9.835708 -8.836353,-9.052147 -9.640948,-8.189909 -10.36175,-7.256489 -10.992493,-6.26 9.872614,-6.26 9.211469,-7.197564 8.461609,-8.065809 7.630255,-8.856371 6.725413,-9.561638 5.755799,-10.174816 4.73075,-10.69 -4.73075,-10.69 -5.750837,-10.177621 -6.716086,-9.568192 -7.617292,-8.867523 -8.445862,-8.082297 -9.193895,-7.22 7.937537,-7.22 6.913991,-8.205463 5.769212,-9.047049 4.523273,-9.73" fill="none" stroke="#994314" stroke-width=".40"
+   stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#912d40" fill="#fceded" fill-opacity=".6" stroke-width=".08">
+   <circle cx="8.0" cy="-6.70" r=".45"/>
+   <circle cx="-10.15" cy="-7.25" r=".84"/>
+   <circle cx="-7.35" cy="-7.25" r=".84"/>
+  </g>
+  <circle cx="-3.50" cy="-3.45" r=".20" fill="#193531"/>
+  <circle cx="4.523273" cy="-9.73" r=".11" fill="#fff"/>
+ </g>
+</g>
+<g fill="none" stroke="#912d40" stroke-width="1.6">
+ <path d="M196 250L134 123H80M290 250L218 123H134"/>
+ <path d="M812 244L896 123H970"/>
+</g>
+<text x="78" y="115">Charge openings</text>
+<text x="972" y="115" text-anchor="end">Mic hole</text>
+<text x="421" y="134" text-anchor="middle">Feed</text>
+<rect x="43" y="539" width="25" height="15" fill="#d3e8df"/>
+<text x="82" y="552">Original 100 mm²</text>
+<rect x="363" y="539" width="25" height="15" fill="#f2dfcf"/>
+<text x="402" y="552">Extra 124.89 mm²</text>
+<rect x="711" y="539" width="25" height="15" fill="#994314"/>
+<text x="750" y="552">0.40 mm trial strip</text>
+<text class="hint" x="43" y="598">The mic hole overlaps copper by 0.21 mm. Moving only the port would still leave other conflicts.</text>
+</svg>

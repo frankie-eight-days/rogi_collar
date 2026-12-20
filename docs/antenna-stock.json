@@ -1,0 +1,450 @@
+[
+  {
+    "code": "C17443637",
+    "checked_utc": "2026-12-20T04:41:27+00:00",
+    "lcsc": {
+      "mpn": "0915AT43A0026001E",
+      "stock": 0
+    },
+    "jlcpcb": {
+      "mpn": "0915AT43A0026001E",
+      "package": "SMD,7x2mm",
+      "displayed": 0,
+      "limit_field": "canPresaleNumber",
+      "limit": 0,
+      "screen_quantity": 0,
+      "tier": "Economic + Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 1,
+      "min_placement": 0,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C3284767",
+    "checked_utc": "2026-12-20T04:41:27+00:00",
+    "lcsc": {
+      "mpn": "0900AT43A0070E",
+      "stock": 0
+    },
+    "jlcpcb": {
+      "mpn": "0900AT43A0070E",
+      "package": "SMD,7x2mm",
+      "displayed": 0,
+      "limit_field": "canPresaleNumber",
+      "limit": 0,
+      "screen_quantity": 0,
+      "tier": "Economic + Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 1,
+      "min_placement": 0,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C2895677",
+    "checked_utc": "2026-12-20T04:41:27+00:00",
+    "lcsc": {
+      "mpn": "0915AT43A0026E",
+      "stock": 0
+    },
+    "jlcpcb": {
+      "mpn": "0915AT43A0026E",
+      "package": "SMD,7x2mm",
+      "displayed": 0,
+      "limit_field": "canPresaleNumber",
+      "limit": 0,
+      "screen_quantity": 0,
+      "tier": "Economic + Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 1,
+      "min_placement": 0,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C3285233",
+    "checked_utc": "2026-12-20T04:41:28+00:00",
+    "lcsc": {
+      "mpn": "2081420001",
+      "stock": 0
+    },
+    "jlcpcb": {
+      "mpn": "2081420001",
+      "package": "SMD-3P,9x3mm",
+      "displayed": 0,
+      "limit_field": "canPresaleNumber",
+      "limit": 0,
+      "screen_quantity": 0,
+      "tier": "Economic + Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 1,
+      "min_placement": 0,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C3285088",
+    "checked_utc": "2026-12-20T04:41:28+00:00",
+    "lcsc": {
+      "mpn": "ANT1204LL05R0915A",
+      "stock": 0
+    },
+    "jlcpcb": {
+      "mpn": "ANT1204LL05R0915A",
+      "package": "SMD,12.2x4mm",
+      "displayed": 0,
+      "limit_field": "canPresaleNumber",
+      "limit": 0,
+      "screen_quantity": 0,
+      "tier": "Economic + Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 1,
+      "min_placement": 0,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C3284804",
+    "checked_utc": "2026-12-20T04:41:28+00:00",
+    "lcsc": {
+      "mpn": "ACAG1204-915-T",
+      "stock": 461
+    },
+    "jlcpcb": {
+      "mpn": "ACAG1204-915-T",
+      "package": "SMD,12x4mm",
+      "displayed": 461,
+      "limit_field": "canPresaleNumber",
+      "limit": 461,
+      "screen_quantity": 461,
+      "tier": "Economic + Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 1,
+      "min_placement": 0,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C42432011",
+    "checked_utc": "2026-12-20T04:41:29+00:00",
+    "lcsc": {
+      "mpn": "MAN915C103",
+      "stock": 356
+    },
+    "jlcpcb": {
+      "mpn": "MAN915C103",
+      "package": "SMD,10x3.2mm",
+      "displayed": 356,
+      "limit_field": "canPresaleNumber",
+      "limit": 356,
+      "screen_quantity": 356,
+      "tier": "Economic + Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 5,
+      "min_placement": 5,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C49330096",
+    "checked_utc": "2026-12-20T04:41:29+00:00",
+    "lcsc": {
+      "mpn": "BW915MNX1304",
+      "stock": 4480
+    },
+    "jlcpcb": {
+      "mpn": "BW915MNX1304",
+      "package": "SMD",
+      "displayed": 4485,
+      "limit_field": "canPresaleNumber",
+      "limit": 4484,
+      "screen_quantity": 4484,
+      "tier": "Economic + Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 2,
+      "min_placement": 2,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C6990279",
+    "checked_utc": "2026-12-20T04:41:29+00:00",
+    "lcsc": {
+      "mpn": "MIA-M10Q-00B",
+      "stock": 0
+    },
+    "jlcpcb": {
+      "mpn": "MIA-M10Q-00B",
+      "package": "SMD-53P",
+      "displayed": 0,
+      "limit_field": "canPresaleNumber",
+      "limit": 0,
+      "screen_quantity": 0,
+      "tier": "Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": true,
+      "review": false,
+      "minimum": 1,
+      "min_placement": 0,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C26426258",
+    "checked_utc": "2026-12-20T04:41:54+00:00",
+    "lcsc": {
+      "mpn": "ST0643-00-N02-A",
+      "stock": 10
+    },
+    "jlcpcb": {
+      "mpn": "ST0643-00-N02-A",
+      "package": "SMD,5x3mm",
+      "displayed": 10,
+      "limit_field": "canPresaleNumber",
+      "limit": 10,
+      "screen_quantity": 10,
+      "tier": "Economic + Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 1,
+      "min_placement": 0,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C6061895",
+    "checked_utc": "2026-12-20T04:41:54+00:00",
+    "lcsc": {
+      "mpn": "ISPC.91A.09.0092E",
+      "stock": 0
+    },
+    "jlcpcb": {
+      "mpn": "ISPC.91A.09.0092E",
+      "package": "-",
+      "displayed": 0,
+      "limit_field": "canPresaleNumber",
+      "limit": 0,
+      "screen_quantity": 0,
+      "tier": "Economic + Standard",
+      "process": "THT",
+      "prototype": "manualWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 1,
+      "min_placement": 0,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C3284038",
+    "checked_utc": "2026-12-20T04:41:54+00:00",
+    "lcsc": {
+      "mpn": "PRO-OB-471",
+      "stock": 1
+    },
+    "jlcpcb": {
+      "mpn": "PRO-OB-471",
+      "package": "-",
+      "displayed": 1,
+      "limit_field": "canPresaleNumber",
+      "limit": 1,
+      "screen_quantity": 1,
+      "tier": "Economic + Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 1,
+      "min_placement": 0,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C496556",
+    "checked_utc": "2026-12-20T04:41:54+00:00",
+    "lcsc": {
+      "mpn": "BW915SNX17-5W2",
+      "stock": 1130
+    },
+    "jlcpcb": {
+      "mpn": "BW915SNX17-5W2",
+      "package": "Plugin",
+      "displayed": 1131,
+      "limit_field": "canPresaleNumber",
+      "limit": 1081,
+      "screen_quantity": 1081,
+      "tier": "Economic + Standard",
+      "process": "THT",
+      "prototype": "manualWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": true,
+      "minimum": 2,
+      "min_placement": 2,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C581405",
+    "checked_utc": "2026-12-20T04:41:55+00:00",
+    "lcsc": {
+      "mpn": "W3100C",
+      "stock": 0
+    },
+    "jlcpcb": {
+      "mpn": "W3100C",
+      "package": "-",
+      "displayed": 0,
+      "limit_field": "canPresaleNumber",
+      "limit": 0,
+      "screen_quantity": 0,
+      "tier": "Economic + Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 1,
+      "min_placement": 0,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C6866142",
+    "checked_utc": "2026-12-20T04:41:55+00:00",
+    "lcsc": {
+      "mpn": "SZK-C-0M02-01",
+      "stock": 0
+    },
+    "jlcpcb": {
+      "mpn": "SZK-C-0M02-01",
+      "package": "-",
+      "displayed": 0,
+      "limit_field": "canPresaleNumber",
+      "limit": 0,
+      "screen_quantity": 0,
+      "tier": "Economic + Standard",
+      "process": "THT",
+      "prototype": "manualWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 2,
+      "min_placement": 2,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  },
+  {
+    "code": "C3284680",
+    "checked_utc": "2026-12-20T04:41:55+00:00",
+    "lcsc": {
+      "mpn": "SRFI068H-200",
+      "stock": 0
+    },
+    "jlcpcb": {
+      "mpn": "SRFI068H-200",
+      "package": "-",
+      "displayed": 0,
+      "limit_field": "canPresaleNumber",
+      "limit": 0,
+      "screen_quantity": 0,
+      "tier": "Economic + Standard",
+      "process": "SMT",
+      "prototype": "smtWeld",
+      "library": "expand",
+      "listed": "yes",
+      "xray": false,
+      "review": false,
+      "minimum": 1,
+      "min_placement": 0,
+      "loss_qty": 0,
+      "loss_ratio": 0.002
+    },
+    "identity": "match"
+  }
+]

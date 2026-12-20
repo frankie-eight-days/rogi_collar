@@ -1,0 +1,50 @@
+{
+  "MAX": {
+    "outer_height": 9.5,
+    "cavity_diameter": 29.6,
+    "pcb_z": [
+      4.92,
+      5.82
+    ],
+    "face": 0.72,
+    "free_below": 0.15,
+    "free_above": 0.16,
+    "native_solids": 78,
+    "step_solids": 75,
+    "pairs": 3003,
+    "exact_tests": 152,
+    "overlaps": []
+  },
+  "ZOE": {
+    "outer_height": 8.1,
+    "cavity_diameter": 29.6,
+    "pcb_z": [
+      4.92,
+      5.82
+    ],
+    "face": 0.72,
+    "free_below": 0.15,
+    "free_above": 0.16,
+    "native_solids": 86,
+    "step_solids": 83,
+    "pairs": 3655,
+    "exact_tests": 168,
+    "overlaps": []
+  },
+  "MAX_thin": {
+    "outer_height": 9.0,
+    "cavity_diameter": 29.6,
+    "pcb_z": [
+      4.77,
+      5.47
+    ],
+    "face": 0.6,
+    "free_below": 0.12,
+    "free_above": 0.13,
+    "native_solids": 78,
+    "step_solids": 75,
+    "pairs": 3003,
+    "exact_tests": 152,
+    "overlaps": []
+  }
+}

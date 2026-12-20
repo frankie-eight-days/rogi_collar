@@ -1,0 +1,507 @@
+{
+  "/915 MHz front end/RFI_N": [
+    "C412.1",
+    "L405.2",
+    "U301.21"
+  ],
+  "/915 MHz front end/RFI_P": [
+    "C411.1",
+    "L405.1",
+    "U301.20"
+  ],
+  "/915 MHz front end/RFO_LP": [
+    "L401.1",
+    "U301.22"
+  ],
+  "/915 MHz front end/RF_SW_EN": [
+    "R403.1",
+    "U301.13"
+  ],
+  "/915 MHz front end/RF_TX_EN": [
+    "R404.2",
+    "U301.12"
+  ],
+  "/915 MHz front end/VR_PA": [
+    "C409.1",
+    "C410.1",
+    "L406.1",
+    "U301.24"
+  ],
+  "/Acoustic sensing/MIC_BCLK": [
+    "U301.16",
+    "U702.2"
+  ],
+  "/Acoustic sensing/MIC_SD": [
+    "U301.33",
+    "U702.5"
+  ],
+  "/Acoustic sensing/MIC_THSEL": [
+    "U301.35",
+    "U702.4"
+  ],
+  "/Acoustic sensing/MIC_WAKE": [
+    "U301.34",
+    "U703.4"
+  ],
+  "/Acoustic sensing/MIC_WS": [
+    "U301.17",
+    "U702.3"
+  ],
+  "/Acoustic sensing/V_MIC": [
+    "C702.1",
+    "C703.1",
+    "C706.1",
+    "C707.1",
+    "MK701.7",
+    "U701.5",
+    "U702.11",
+    "U703.1",
+    "U703.5"
+  ],
+  "/Acoustic sensing/WAKE_1V8": [
+    "MK701.4",
+    "U703.3"
+  ],
+  "/Motion sensing/I2C_SCL": [
+    "R601.2",
+    "U301.4",
+    "U601.1"
+  ],
+  "/Motion sensing/I2C_SDA": [
+    "R602.2",
+    "U301.5",
+    "U601.4"
+  ],
+  "/Motion sensing/MOTION_INT": [
+    "U301.3",
+    "U601.12"
+  ],
+  "/Power and protection/BAT_MEAS_EN": [
+    "U203.3",
+    "U301.7"
+  ],
+  "/Power and protection/BAT_MON": [
+    "C204.1",
+    "R203.2",
+    "R204.1",
+    "U301.31"
+  ],
+  "/Power and protection/CELL_N": [
+    "BT201.2",
+    "C201.2",
+    "U201.2",
+    "U201.3",
+    "U201.7"
+  ],
+  "/Power and protection/GNSS_EN": [
+    "U204.3",
+    "U301.8"
+  ],
+  "/Power and protection/PACK_P": [
+    "BT201.1",
+    "C202.1",
+    "R201.1",
+    "U202.1",
+    "U202.3",
+    "U203.1"
+  ],
+  "/Power and protection/V_BCKP": [
+    "R202.2",
+    "U501.H9"
+  ],
+  "/Power and protection/V_GNSS": [
+    "C205.1",
+    "C501.1",
+    "U204.5",
+    "U204.6",
+    "U501.J1",
+    "U501.J2"
+  ],
+  "/Programming and recovery/NRST": [
+    "C801.1",
+    "J801.3",
+    "U301.18"
+  ],
+  "/Programming and recovery/SWCLK": [
+    "J801.4",
+    "U301.42"
+  ],
+  "/Programming and recovery/SWDIO": [
+    "J801.2",
+    "U301.36"
+  ],
+  "/Programming and recovery/SWO": [
+    "J801.6",
+    "U301.1"
+  ],
+  "/Radio controller/GNSS_RX": [
+    "U301.9",
+    "U501.J4"
+  ],
+  "/Radio controller/GNSS_TX": [
+    "U301.10",
+    "U501.J5"
+  ],
+  "/Radio controller/V_RF15": [
+    "C309.1",
+    "C310.1",
+    "U301.25",
+    "U301.29",
+    "U301.45"
+  ],
+  "/V_SYS": [
+    "C203.1",
+    "C301.1",
+    "C302.1",
+    "C303.1",
+    "C304.1",
+    "C305.1",
+    "C306.1",
+    "C307.1",
+    "C308.1",
+    "C601.1",
+    "C602.1",
+    "C603.1",
+    "C701.1",
+    "C704.1",
+    "C705.1",
+    "J801.1",
+    "R202.1",
+    "R601.1",
+    "R602.1",
+    "U202.5",
+    "U204.1",
+    "U301.11",
+    "U301.28",
+    "U301.37",
+    "U301.41",
+    "U301.44",
+    "U301.46",
+    "U601.10",
+    "U601.2",
+    "U601.3",
+    "U601.9",
+    "U701.1",
+    "U701.3",
+    "U702.1",
+    "U702.12",
+    "U703.6"
+  ],
+  "GND": [
+    "AE501.2",
+    "C202.2",
+    "C203.2",
+    "C204.2",
+    "C205.2",
+    "C301.2",
+    "C302.2",
+    "C303.2",
+    "C304.2",
+    "C305.2",
+    "C306.2",
+    "C307.2",
+    "C308.2",
+    "C309.2",
+    "C310.2",
+    "C401.2",
+    "C403.2",
+    "C405.2",
+    "C407.2",
+    "C408.2",
+    "C409.2",
+    "C410.2",
+    "C412.2",
+    "C413.2",
+    "C414.2",
+    "C501.2",
+    "C502.2",
+    "C503.2",
+    "C504.2",
+    "C601.2",
+    "C602.2",
+    "C603.2",
+    "C701.2",
+    "C702.2",
+    "C703.2",
+    "C704.2",
+    "C705.2",
+    "C706.2",
+    "C707.2",
+    "C801.2",
+    "J801.5",
+    "MK701.2",
+    "MK701.3",
+    "R204.2",
+    "R301.1",
+    "R401.2",
+    "R701.2",
+    "U201.4",
+    "U201.5",
+    "U201.6",
+    "U202.2",
+    "U203.2",
+    "U204.2",
+    "U301.48",
+    "U301.49",
+    "U401.2",
+    "U501.A1",
+    "U501.A3",
+    "U501.A5",
+    "U501.A7",
+    "U501.A8",
+    "U501.A9",
+    "U501.B9",
+    "U501.C1",
+    "U501.C7",
+    "U501.C9",
+    "U501.D3",
+    "U501.D6",
+    "U501.D9",
+    "U501.E1",
+    "U501.E3",
+    "U501.E7",
+    "U501.F7",
+    "U501.G3",
+    "U501.G6",
+    "U501.G7",
+    "U501.J3",
+    "U501.J9",
+    "U601.6",
+    "U601.7",
+    "U601.8",
+    "U701.2",
+    "U702.6",
+    "U703.2",
+    "Y301.2",
+    "Y301.4"
+  ],
+  "Net-(AE501-FEED)": [
+    "AE501.1",
+    "C502.1",
+    "R501.1"
+  ],
+  "Net-(C401-Pad1)": [
+    "C401.1",
+    "C402.1",
+    "L401.2",
+    "L402.1",
+    "L406.2"
+  ],
+  "Net-(C402-Pad2)": [
+    "C402.2",
+    "C403.1",
+    "C404.1",
+    "L402.2"
+  ],
+  "Net-(C404-Pad2)": [
+    "C404.2",
+    "L403.1"
+  ],
+  "Net-(C406-Pad2)": [
+    "C406.2",
+    "C407.1",
+    "R402.1"
+  ],
+  "Net-(C408-Pad1)": [
+    "C408.1",
+    "R402.2",
+    "TP401.1"
+  ],
+  "Net-(MK701-SCK)": [
+    "MK701.6",
+    "U702.10"
+  ],
+  "Net-(MK701-SD)": [
+    "MK701.8",
+    "R701.1",
+    "U702.7"
+  ],
+  "Net-(MK701-THSEL)": [
+    "MK701.5",
+    "U702.8"
+  ],
+  "Net-(MK701-WS)": [
+    "MK701.1",
+    "U702.9"
+  ],
+  "Net-(U201-VDD)": [
+    "C201.1",
+    "R201.2",
+    "U201.1"
+  ],
+  "Net-(U203-QOD)": [
+    "R203.1",
+    "U203.5",
+    "U203.6"
+  ],
+  "Net-(U301-BOOT0)": [
+    "R301.2",
+    "U301.19"
+  ],
+  "Net-(U301-OSC_IN)": [
+    "U301.26",
+    "Y301.1"
+  ],
+  "Net-(U301-OSC_OUT)": [
+    "U301.27",
+    "Y301.3"
+  ],
+  "Net-(U401-COMMON)": [
+    "C406.1",
+    "U401.5"
+  ],
+  "Net-(U401-CTRL)": [
+    "R401.1",
+    "R404.1",
+    "U401.6"
+  ],
+  "Net-(U401-RF1_RX)": [
+    "C411.2",
+    "C413.1",
+    "U401.3"
+  ],
+  "Net-(U401-RF2_TX)": [
+    "C405.1",
+    "L403.2",
+    "U401.1"
+  ],
+  "Net-(U401-VDD)": [
+    "C414.1",
+    "R403.2",
+    "U401.4"
+  ],
+  "Net-(U501-RF_IN)": [
+    "C503.1",
+    "R501.2",
+    "U501.A4"
+  ],
+  "Net-(U501-RTC_I)": [
+    "U501.J7",
+    "Y501.1"
+  ],
+  "Net-(U501-RTC_O)": [
+    "U501.J8",
+    "Y501.2"
+  ],
+  "Net-(U501-SAFEBOOT)": [
+    "TP501.1",
+    "U501.C4"
+  ],
+  "Net-(U501-V_CORE)": [
+    "C504.1",
+    "L501.1",
+    "U501.G1"
+  ],
+  "Net-(U501-V_DCDC)": [
+    "L501.2",
+    "U501.H1"
+  ],
+  "unconnected-(U202-NC-Pad4)": [
+    "U202.4"
+  ],
+  "unconnected-(U203-NC-Pad4)": [
+    "U203.4"
+  ],
+  "unconnected-(U204-NC-Pad4)": [
+    "U204.4"
+  ],
+  "unconnected-(U301-PA15-Pad43)": [
+    "U301.43"
+  ],
+  "unconnected-(U301-PA6-Pad14)": [
+    "U301.14"
+  ],
+  "unconnected-(U301-PA7-Pad15)": [
+    "U301.15"
+  ],
+  "unconnected-(U301-PB0-Pad30)": [
+    "U301.30"
+  ],
+  "unconnected-(U301-PB12-Pad32)": [
+    "U301.32"
+  ],
+  "unconnected-(U301-PB4-Pad2)": [
+    "U301.2"
+  ],
+  "unconnected-(U301-PB8-Pad6)": [
+    "U301.6"
+  ],
+  "unconnected-(U301-PC13-Pad38)": [
+    "U301.38"
+  ],
+  "unconnected-(U301-PC14-Pad39)": [
+    "U301.39"
+  ],
+  "unconnected-(U301-PC15-Pad40)": [
+    "U301.40"
+  ],
+  "unconnected-(U301-RFO_HP-Pad23)": [
+    "U301.23"
+  ],
+  "unconnected-(U301-VLX-Pad47)": [
+    "U301.47"
+  ],
+  "unconnected-(U501-D_SEL-PadD4)": [
+    "U501.D4"
+  ],
+  "unconnected-(U501-LNA_EN-PadC5)": [
+    "U501.C5"
+  ],
+  "unconnected-(U501-PIO13-PadG4)": [
+    "U501.G4"
+  ],
+  "unconnected-(U501-PIO14-PadF6)": [
+    "U501.F6"
+  ],
+  "unconnected-(U501-PIO15-PadC6)": [
+    "U501.C6"
+  ],
+  "unconnected-(U501-RESET_N-PadJ6)": [
+    "U501.J6"
+  ],
+  "unconnected-(U501-RSVD-PadA6)": [
+    "U501.A6"
+  ],
+  "unconnected-(U501-RSVD-PadE9)": [
+    "U501.E9"
+  ],
+  "unconnected-(U501-RSVD-PadF1)": [
+    "U501.F1"
+  ],
+  "unconnected-(U501-RSVD-PadF4)": [
+    "U501.F4"
+  ],
+  "unconnected-(U501-RSVD-PadF9)": [
+    "U501.F9"
+  ],
+  "unconnected-(U501-RSVD-PadG5)": [
+    "U501.G5"
+  ],
+  "unconnected-(U501-RSVD-PadG9)": [
+    "U501.G9"
+  ],
+  "unconnected-(U501-SCL-PadB1)": [
+    "U501.B1"
+  ],
+  "unconnected-(U501-SDA-PadA2)": [
+    "U501.A2"
+  ],
+  "unconnected-(U501-SQI_D0-PadD1)": [
+    "U501.D1"
+  ],
+  "unconnected-(U501-SQI_D3-PadF3)": [
+    "U501.F3"
+  ],
+  "unconnected-(U501-TIMEPULSE-PadC3)": [
+    "U501.C3"
+  ],
+  "unconnected-(U601-INT2-Pad11)": [
+    "U601.11"
+  ],
+  "unconnected-(U601-NC-Pad5)": [
+    "U601.5"
+  ],
+  "unconnected-(U701-NC-Pad4)": [
+    "U701.4"
+  ]
+}

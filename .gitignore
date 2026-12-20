@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.FCStd[0-9]*
+*.FCBak
+*.kicad_prl
+*.kicad_sch.lck
+*.kicad_pcb.lck
+*-backups/
+*.kicad_pro.lck
+docs/collar-hierarchy-kicad.zip

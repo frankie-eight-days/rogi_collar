@@ -1,0 +1,52 @@
+pin,name,x_mm,y_mm,diameter_mm,io,net,usage,conditional,notes
+A1,GND,-2.00,-2.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+A2,SDA / SPI CS_N,-1.50,-2.00,0.27,bidirectional,,open,yes,DDC unused
+A3,GND,-1.00,-2.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+A4,RF_IN,-0.50,-2.00,0.27,input,GNSS_RF,connect,no,50 ohm passive input via antenna tuning network
+A5,GND,0.00,-2.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+A6,Reserved,0.50,-2.00,0.27,reserved,,must_open,no,Leave isolated
+A7,GND,1.00,-2.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+A8,GND,1.50,-2.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+A9,GND,2.00,-2.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+B1,SCL / SPI CLK,-2.00,-1.50,0.27,input,,open,yes,DDC unused
+B9,GND,2.00,-1.50,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+C1,SQI_D1,-2.00,-1.00,0.27,input,GND,strap_low,yes,DC/DC strap with no external SQI flash per HIM Table 1
+C3,TIMEPULSE,-1.00,-1.00,0.27,output,,open,yes,No PPS interface in hierarchy
+C4,SAFEBOOT_N,-0.50,-1.00,0.27,input,GNSS_SAFEBOOT_N,testpad,yes,Service pad only. Open in normal use. Low at startup requests safe boot
+C5,LNA_EN,0.00,-1.00,0.27,output,,open,yes,No external LNA
+C6,PIO15,0.50,-1.00,0.27,bidirectional,,open,yes,No secondary digital function
+C7,GND,1.00,-1.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+C9,GND,2.00,-1.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+D1,SQI_D0,-2.00,-0.50,0.27,bidirectional,,must_open,yes,DC/DC strap with no external SQI flash per HIM Table 1
+D3,SQI_CS_N,-1.00,-0.50,0.27,bidirectional,GND,strap_low,yes,DC/DC strap with no external SQI flash per HIM Table 1
+D4,D_SEL,-0.50,-0.50,0.27,input,,must_open,yes,Open selects UART and DDC. Ground selects SPI
+D6,GND,0.50,-0.50,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+D9,GND,2.00,-0.50,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+E1,SQI_CLK,-2.00,0.00,0.27,bidirectional,GND,strap_low,yes,DC/DC strap with no external SQI flash per HIM Table 1
+E3,SQI_D2,-1.00,0.00,0.27,bidirectional,GND,strap_low,yes,DC/DC strap with no external SQI flash per HIM Table 1
+E7,GND,1.00,0.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+E9,Reserved,2.00,0.00,0.27,reserved,,must_open,no,Leave isolated
+F1,Reserved,-2.00,0.50,0.27,reserved,,must_open,no,Leave isolated
+F3,SQI_D3,-1.00,0.50,0.27,bidirectional,,must_open,yes,DC/DC strap with no external SQI flash per HIM Table 1
+F4,Reserved,-0.50,0.50,0.27,reserved,,must_open,no,Leave isolated
+F6,PIO14,0.50,0.50,0.27,bidirectional,,open,yes,No secondary digital function
+F7,GND,1.00,0.50,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+F9,Reserved,2.00,0.50,0.27,reserved,,must_open,no,Leave isolated
+G1,V_CORE,-2.00,1.00,0.27,power_in,GNSS_CORE,connect,yes,Filtered side of DC/DC inductor. Bypass to GND with 4.7 uF
+G3,GND,-1.00,1.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+G4,PIO13 / EXTINT,-0.50,1.00,0.27,input,,open,yes,No external interrupt or wake line
+G5,Reserved,0.00,1.00,0.27,reserved,,must_open,no,Leave isolated
+G6,GND,0.50,1.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+G7,GND,1.00,1.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+G9,Reserved,2.00,1.00,0.27,reserved,,must_open,no,No connection when H9 has a retained supply
+H1,V_DCDC_OUT,-2.00,1.50,0.27,power_out,GNSS_SW,connect,yes,Switch node to inductor only. Other end at G1
+H9,V_BCKP,2.00,1.50,0.27,power_in,V_BCKP,connect,yes,Retained regulated supply 1.4 to 3.6 V. Leave G9 isolated
+J1,VCC,-2.00,2.00,0.27,power_in,V_GNSS,connect,no,Switched 2.7 to 3.6 V at device. Connect both VCC pads
+J2,VCC,-1.50,2.00,0.27,power_in,V_GNSS,connect,no,Switched 2.7 to 3.6 V at device. Connect both VCC pads
+J3,GND,-1.00,2.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane
+J4,RXD / SPI MOSI,-0.50,2.00,0.27,input,GNSS_RX,connect,yes,From MCU UART TX. Never drive with V_GNSS off
+J5,TXD / SPI MISO,0.00,2.00,0.27,output,GNSS_TX,connect,yes,To MCU UART RX. Disable host pulls with V_GNSS off
+J6,RESET_N,0.50,2.00,0.27,input,,open,yes,Internal pull-up. Recovery reset erases RTC time
+J7,RTC_I,1.00,2.00,0.27,input,GNSS_RTC_I,connect,yes,One end of 32.768 kHz 7 pF crystal. Internal load capacitance
+J8,RTC_O,1.50,2.00,0.27,output,GNSS_RTC_O,connect,yes,Other crystal terminal. No external load capacitors
+J9,GND,2.00,2.00,0.27,power_in,GND,connect,no,Connect to the continuous local ground plane

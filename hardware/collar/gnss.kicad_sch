@@ -1,0 +1,4339 @@
+(kicad_sch
+  (version 20250610)
+  (generator "konnect")
+  (generator_version "10.0")
+  (uuid "2acc9bbb-59e5-46bc-9316-33b91676109e")
+  (paper "A4")
+  (lib_symbols
+		(symbol "Rogi:ZOE-M8Q"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 45.7200 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "ZOE-M8Q"
+				(at 0 -45.7200 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "ZOE-M8Q_0_1"
+				(rectangle
+					(start -35.5600 -43.1800)
+					(end 35.5600 43.1800)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -39.37 20.32 0)
+					(length 3.81)
+					(name "RF_IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -39.37 8.89 0)
+					(length 3.81)
+					(name "V_DCDC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "H1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -39.37 1.27 0)
+					(length 3.81)
+					(name "V_CORE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "G1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -39.37 -8.89 0)
+					(length 3.81)
+					(name "RTC_I"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -39.37 -19.05 0)
+					(length 3.81)
+					(name "RTC_O"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -39.37 -26.67 0)
+					(length 3.81)
+					(name "SQI_D1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "C1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -39.37 -30.48 0)
+					(length 3.81)
+					(name "SQI_CS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "D3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -39.37 -34.29 0)
+					(length 3.81)
+					(name "SQI_CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "E1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -39.37 -38.1 0)
+					(length 3.81)
+					(name "SQI_D2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "E3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 39.37 35.56 180)
+					(length 3.81)
+					(name "TXD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 39.37 29.21 180)
+					(length 3.81)
+					(name "RXD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 39.37 22.86 180)
+					(length 3.81)
+					(name "SAFEBOOT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "C4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 17.78 180)
+					(length 3.81)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 15.24 180)
+					(length 3.81)
+					(name "RSVD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 11.43 180)
+					(length 3.81)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 8.89 180)
+					(length 3.81)
+					(name "TIMEPULSE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "C3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 5.08 180)
+					(length 3.81)
+					(name "LNA_EN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "C5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 2.54 180)
+					(length 3.81)
+					(name "PIO15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "C6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 -1.27 180)
+					(length 3.81)
+					(name "SQI_D0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "D1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 -3.81 180)
+					(length 3.81)
+					(name "D_SEL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "D4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 -7.62 180)
+					(length 3.81)
+					(name "RSVD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "E9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 -10.16 180)
+					(length 3.81)
+					(name "RSVD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "F1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 -13.97 180)
+					(length 3.81)
+					(name "SQI_D3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "F3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 -16.51 180)
+					(length 3.81)
+					(name "RSVD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "F4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 -20.32 180)
+					(length 3.81)
+					(name "PIO14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "F6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 -22.86 180)
+					(length 3.81)
+					(name "RSVD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "F9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 -26.67 180)
+					(length 3.81)
+					(name "PIO13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "G4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 -29.21 180)
+					(length 3.81)
+					(name "RSVD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "G5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 -33.02 180)
+					(length 3.81)
+					(name "RSVD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "G9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 39.37 -35.56 180)
+					(length 3.81)
+					(name "RESET_N"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -21.59 46.99 270)
+					(length 3.81)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -17.78 46.99 270)
+					(length 3.81)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 1.27 46.99 270)
+					(length 3.81)
+					(name "V_BCKP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "H9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -30.48 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -27.94 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -24.13 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -21.59 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -17.78 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -11.43 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -8.89 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "C7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "C9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "D6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 1.27 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "D9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 3.81 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "E7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 7.62 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "F7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 10.16 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "G3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 13.97 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "G6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 16.51 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "G7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 20.32 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 22.86 -46.99 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "J9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.254 1.778 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Small"
+				(at 0.254 -2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "capacitor cap"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Small_0_1"
+				(polyline
+					(pts
+						(xy -1.524 0.508)
+						(xy 1.524 0.508)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -0.508)
+						(xy 1.524 -0.508)
+					)
+					(stroke
+						(width 0.3302)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_Small_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Rogi:ANT3216"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "AE"
+				(at 0 5.0800 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "ANT3216"
+				(at 0 -8.8900 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "ANT3216_0_1"
+				(rectangle
+					(start -10.1600 -6.3500)
+					(end 2.5400 2.5400)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at -12.7 0 0)
+					(length 2.54)
+					(name "FEED"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -8.89 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.016 1.016)
+					)
+				)
+			)
+			(property "Value" "R_Small"
+				(at 1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_Small_0_1"
+				(rectangle
+					(start -0.762 1.778)
+					(end 0.762 -1.778)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_Small_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 0.762)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 0.762)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:L_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "L"
+				(at 0.762 1.016 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "L_Small"
+				(at 0.762 -1.016 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Inductor, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "inductor choke coil reactor magnetic"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "L_Small_0_1"
+				(arc
+					(start 0 2.032)
+					(mid 0.5058 1.524)
+					(end 0 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 1.016)
+					(mid 0.5058 0.508)
+					(end 0 0)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 0)
+					(mid 0.5058 -0.508)
+					(end 0 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -1.016)
+					(mid 0.5058 -1.524)
+					(end 0 -2.032)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "L_Small_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 0.508)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 0.508)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:Crystal_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Y"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Crystal_Small"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Two pin crystal, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "quartz ceramic resonator oscillator"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Crystal*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Crystal_Small_0_1"
+				(polyline
+					(pts
+						(xy -1.27 -0.762)
+						(xy -1.27 0.762)
+					)
+					(stroke
+						(width 0.381)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.762 -1.524)
+					(end 0.762 1.524)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -0.762)
+						(xy 1.27 0.762)
+					)
+					(stroke
+						(width 0.381)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Crystal_Small_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.27)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.27)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 -2.54)
+						(xy -1.27 -1.27)
+						(xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 1.27)
+						(xy -1.016 1.905)
+						(xy 0 2.54)
+						(xy 1.016 1.905)
+						(xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+  (junction
+		(at 134.62 43.18)
+		(diameter 0)
+		(uuid "b28e65e3-b5e5-4558-80bc-b06a46926ac9")
+	)
+  (junction
+		(at 106.68 43.18)
+		(diameter 0)
+		(uuid "e72e97b7-0d5c-4851-91ad-84a77e19b509")
+	)
+  (junction
+		(at 60.96 77.47)
+		(diameter 0)
+		(uuid "ea2bc744-10df-46b3-b1f1-5af7ca4e2416")
+	)
+  (junction
+		(at 91.44 77.47)
+		(diameter 0)
+		(uuid "b8fd5c31-dac1-4d5c-97e9-2768a79b1d71")
+	)
+  (junction
+		(at 48.26 101.6)
+		(diameter 0)
+		(uuid "d8453ffb-e6f0-42cf-8904-362ff6d0dbe1")
+	)
+  (junction
+		(at 107.95 128.27)
+		(diameter 0)
+		(uuid "c8398049-a50d-442c-b554-e4c0c2a400e6")
+	)
+  (junction
+		(at 107.95 132.08)
+		(diameter 0)
+		(uuid "3e42f458-5d49-494d-a6b6-1e83af59c178")
+	)
+  (junction
+		(at 107.95 135.89)
+		(diameter 0)
+		(uuid "b8c85907-e92b-4c3f-8020-ed6f47379951")
+	)
+  (junction
+		(at 128.27 148.59)
+		(diameter 0)
+		(uuid "67744dc3-960b-4b7d-b1c4-9b1e789105c3")
+	)
+  (junction
+		(at 132.08 148.59)
+		(diameter 0)
+		(uuid "0f372653-09a1-47e1-8f69-2fc8939908c5")
+	)
+  (junction
+		(at 134.62 148.59)
+		(diameter 0)
+		(uuid "296b9bbb-14e1-4352-91a7-87d2509d2456")
+	)
+  (junction
+		(at 138.43 148.59)
+		(diameter 0)
+		(uuid "159c2d64-5745-4b2a-b204-0653506520af")
+	)
+  (junction
+		(at 140.97 148.59)
+		(diameter 0)
+		(uuid "401d56cc-df4a-4730-ab7f-89d2d84dd927")
+	)
+  (junction
+		(at 144.78 148.59)
+		(diameter 0)
+		(uuid "3b863b11-1045-43fe-8ed7-1a5a4fae00c1")
+	)
+  (junction
+		(at 147.32 148.59)
+		(diameter 0)
+		(uuid "24c6da2e-849e-4291-9c27-d5c1e2183f25")
+	)
+  (junction
+		(at 151.13 148.59)
+		(diameter 0)
+		(uuid "9ac875ca-1fef-4484-b813-8ad654eb7ad6")
+	)
+  (junction
+		(at 153.67 148.59)
+		(diameter 0)
+		(uuid "2bf56803-0c09-42b6-a19d-20bf44f8bbb8")
+	)
+  (junction
+		(at 157.48 148.59)
+		(diameter 0)
+		(uuid "a2ca0ac2-d574-4791-9bf9-05f85ba69d5d")
+	)
+  (junction
+		(at 160.02 148.59)
+		(diameter 0)
+		(uuid "8cb37a14-363a-46aa-a8a3-bec024a84ba9")
+	)
+  (junction
+		(at 163.83 148.59)
+		(diameter 0)
+		(uuid "787637dd-8f5f-4353-bf6f-eba9680288aa")
+	)
+  (junction
+		(at 166.37 148.59)
+		(diameter 0)
+		(uuid "90f7e2be-7e21-4f9a-9c48-f1a9a6ba2000")
+	)
+  (junction
+		(at 170.18 148.59)
+		(diameter 0)
+		(uuid "11c886b1-039e-46b2-ba1e-b8b7a23342c9")
+	)
+  (junction
+		(at 172.72 148.59)
+		(diameter 0)
+		(uuid "c18947e6-39e1-4886-b76c-aa00388f493e")
+	)
+  (junction
+		(at 176.53 148.59)
+		(diameter 0)
+		(uuid "63cde5d6-9f90-4e85-ba92-deb8d0bc4fe8")
+	)
+  (no_connect
+		(at 195.58 80.01)
+		(uuid "ed876c92-375c-40af-9ba4-fae543569e12")
+	)
+  (no_connect
+		(at 195.58 82.55)
+		(uuid "b61c6b69-d21b-4e58-98e8-1c770ab157f2")
+	)
+  (no_connect
+		(at 195.58 86.36)
+		(uuid "ff028576-bafa-4a4f-990c-182e5e6b809c")
+	)
+  (no_connect
+		(at 195.58 88.9)
+		(uuid "982b1101-201e-4954-8b1e-a800a2990d40")
+	)
+  (no_connect
+		(at 195.58 92.71)
+		(uuid "880cbb73-aabc-405d-aa19-0347625e9237")
+	)
+  (no_connect
+		(at 195.58 95.25)
+		(uuid "2505f6ce-799b-4151-b824-7b175a3effe8")
+	)
+  (no_connect
+		(at 195.58 99.06)
+		(uuid "5d4c9992-fccd-4d5c-beae-cf0a3f97eab9")
+	)
+  (no_connect
+		(at 195.58 101.6)
+		(uuid "5661ad7e-2eb5-4f43-bc4a-542f7c18c88b")
+	)
+  (no_connect
+		(at 195.58 105.41)
+		(uuid "bc4ade2e-8769-4b9e-af53-e8ddac7d5a48")
+	)
+  (no_connect
+		(at 195.58 107.95)
+		(uuid "9570fd20-b289-43ee-8470-e1927c312abc")
+	)
+  (no_connect
+		(at 195.58 111.76)
+		(uuid "4b1dd14f-f9bb-44c2-9187-1422d49538c4")
+	)
+  (no_connect
+		(at 195.58 114.3)
+		(uuid "d06857c7-7d87-41f9-83a1-3e43df0c5cde")
+	)
+  (no_connect
+		(at 195.58 118.11)
+		(uuid "f1ee32e4-2dee-447d-b704-c00cc14298bb")
+	)
+  (no_connect
+		(at 195.58 120.65)
+		(uuid "337e5594-2226-4c4e-ab93-15966dc58837")
+	)
+  (no_connect
+		(at 195.58 124.46)
+		(uuid "aa86e8b3-9b9b-4faf-b6e5-47cffc4ceac7")
+	)
+  (no_connect
+		(at 195.58 127)
+		(uuid "227da10a-3a43-4756-8ba5-38f328e5c55d")
+	)
+  (no_connect
+		(at 195.58 130.81)
+		(uuid "dd3d76ac-1381-4586-994d-eea21f8a84e8")
+	)
+  (no_connect
+		(at 195.58 133.35)
+		(uuid "86becec7-a61f-4ef1-b46b-84b67c0ce930")
+	)
+  (wire
+		(pts
+			(xy 134.62 43.18)
+			(xy 134.62 50.8)
+		)
+		(uuid "93d36481-f3bf-485c-b8da-13660b7c455a")
+	)
+  (wire
+		(pts
+			(xy 138.43 43.18)
+			(xy 138.43 50.8)
+		)
+		(uuid "3096a53a-cd84-476e-b1a6-f9a6f7fa6b02")
+	)
+  (wire
+		(pts
+			(xy 157.48 43.18)
+			(xy 157.48 50.8)
+		)
+		(uuid "41b68fc0-7667-4aa6-952a-3975f135cfe5")
+	)
+  (wire
+		(pts
+			(xy 157.48 43.18)
+			(xy 172.72 43.18)
+		)
+		(uuid "29b0ffa4-fdcb-43c7-987e-14b2106b2365")
+	)
+  (wire
+		(pts
+			(xy 106.68 43.18)
+			(xy 134.62 43.18)
+		)
+		(uuid "40f82b4c-1a07-4fcc-96d5-2e5d2176f013")
+	)
+  (wire
+		(pts
+			(xy 134.62 43.18)
+			(xy 138.43 43.18)
+		)
+		(uuid "e573bbef-ae56-4668-887c-2e9285d0eadb")
+	)
+  (wire
+		(pts
+			(xy 95.25 43.18)
+			(xy 106.68 43.18)
+		)
+		(uuid "56113748-a734-47f4-98b6-c228dd685bd4")
+	)
+  (wire
+		(pts
+			(xy 106.68 43.18)
+			(xy 106.68 48.26)
+		)
+		(uuid "580a7744-36fb-45dc-868f-44bfc4dc5ff6")
+	)
+  (wire
+		(pts
+			(xy 106.68 53.34)
+			(xy 106.68 55.88)
+		)
+		(uuid "36669094-67d1-40d0-92aa-e4a340a358c7")
+	)
+  (wire
+		(pts
+			(xy 195.58 62.23)
+			(xy 228.6 62.23)
+		)
+		(uuid "5747c5f2-daa6-446e-8789-53b7db31edbb")
+	)
+  (wire
+		(pts
+			(xy 195.58 68.58)
+			(xy 228.6 68.58)
+		)
+		(uuid "c3f257bb-473d-4c4f-b54a-6ca93560525b")
+	)
+  (wire
+		(pts
+			(xy 195.58 74.93)
+			(xy 213.36 74.93)
+		)
+		(uuid "5ca6b117-22f8-4bd9-84e6-3ae98d72de90")
+	)
+  (wire
+		(pts
+			(xy 213.36 74.93)
+			(xy 213.36 86.36)
+		)
+		(uuid "ae95aaee-73cb-4f44-b2f9-ce47cfe00720")
+	)
+  (wire
+		(pts
+			(xy 213.36 86.36)
+			(xy 226.06 86.36)
+		)
+		(uuid "97d1bbb9-54df-4937-8368-0d656b819c48")
+	)
+  (wire
+		(pts
+			(xy 35.56 86.36)
+			(xy 35.56 90.17)
+		)
+		(uuid "5211e7a0-046e-4806-8eac-af5952e0cc90")
+	)
+  (wire
+		(pts
+			(xy 19.05 77.47)
+			(xy 22.86 77.47)
+		)
+		(uuid "cebdad1d-c554-4a9e-a94a-251a6489b646")
+	)
+  (wire
+		(pts
+			(xy 19.05 54.61)
+			(xy 19.05 77.47)
+		)
+		(uuid "a5519f57-3b82-403b-aa59-197cb1b5491d")
+	)
+  (wire
+		(pts
+			(xy 19.05 54.61)
+			(xy 60.96 54.61)
+		)
+		(uuid "6bc7b934-702d-4739-aeda-01695b3ce30c")
+	)
+  (wire
+		(pts
+			(xy 60.96 54.61)
+			(xy 60.96 77.47)
+		)
+		(uuid "b3036b59-54f7-44c7-9714-43b2fe2ed951")
+	)
+  (wire
+		(pts
+			(xy 60.96 77.47)
+			(xy 73.66 77.47)
+		)
+		(uuid "c28148db-79bc-47b6-b852-2bfb170888aa")
+	)
+  (wire
+		(pts
+			(xy 78.74 77.47)
+			(xy 91.44 77.47)
+		)
+		(uuid "e1fd02d2-5beb-4b52-b861-a3de5dc9ac6f")
+	)
+  (wire
+		(pts
+			(xy 91.44 77.47)
+			(xy 116.84 77.47)
+		)
+		(uuid "0039ea25-d027-4bc6-8985-aeb9c4c669af")
+	)
+  (wire
+		(pts
+			(xy 60.96 77.47)
+			(xy 60.96 81.28)
+		)
+		(uuid "6bf7c1f5-faac-49fa-ab33-6627a8e549da")
+	)
+  (wire
+		(pts
+			(xy 60.96 86.36)
+			(xy 60.96 88.9)
+		)
+		(uuid "17d119e1-8b5d-4c33-9786-0b239c8e44a2")
+	)
+  (wire
+		(pts
+			(xy 91.44 77.47)
+			(xy 91.44 81.28)
+		)
+		(uuid "68add0c6-06b2-41f1-88ba-d4e47871e1c2")
+	)
+  (wire
+		(pts
+			(xy 91.44 86.36)
+			(xy 91.44 88.9)
+		)
+		(uuid "4d9d29ce-f5b7-4bed-ace1-1d75780b3f1f")
+	)
+  (wire
+		(pts
+			(xy 104.14 88.9)
+			(xy 116.84 88.9)
+		)
+		(uuid "d02afeb0-cef5-48d2-9e0b-0f21af65ab99")
+	)
+  (wire
+		(pts
+			(xy 104.14 88.9)
+			(xy 104.14 96.52)
+		)
+		(uuid "0ef63229-8f2f-4598-b5fe-5ef2fcf2aa88")
+	)
+  (wire
+		(pts
+			(xy 85.09 96.52)
+			(xy 104.14 96.52)
+		)
+		(uuid "e2c1e320-c61c-418d-916d-7251722dd497")
+	)
+  (wire
+		(pts
+			(xy 48.26 96.52)
+			(xy 80.01 96.52)
+		)
+		(uuid "6a7e4b0c-4542-480d-b8e2-00fc7d260771")
+	)
+  (wire
+		(pts
+			(xy 48.26 96.52)
+			(xy 48.26 101.6)
+		)
+		(uuid "b6bfb768-bf72-4ab5-9ad8-8425c8a0ee3d")
+	)
+  (wire
+		(pts
+			(xy 48.26 101.6)
+			(xy 110.49 101.6)
+		)
+		(uuid "d0c83199-239d-4cce-9404-75c4480e27a9")
+	)
+  (wire
+		(pts
+			(xy 110.49 96.52)
+			(xy 110.49 101.6)
+		)
+		(uuid "d68820c1-6ed1-4713-8406-eb2ccdd85ddc")
+	)
+  (wire
+		(pts
+			(xy 110.49 96.52)
+			(xy 116.84 96.52)
+		)
+		(uuid "7d42f911-752b-464d-89b2-690340b19538")
+	)
+  (wire
+		(pts
+			(xy 48.26 101.6)
+			(xy 48.26 106.68)
+		)
+		(uuid "bd0be228-bb3f-459a-9850-6319b7ee3ecf")
+	)
+  (wire
+		(pts
+			(xy 48.26 111.76)
+			(xy 48.26 114.3)
+		)
+		(uuid "7ee47f62-15df-456c-8756-fd6d4ab6d719")
+	)
+  (wire
+		(pts
+			(xy 106.68 106.68)
+			(xy 116.84 106.68)
+		)
+		(uuid "fa1f3c1d-c8d4-40d8-8a6f-b57bbb24004f")
+	)
+  (wire
+		(pts
+			(xy 106.68 106.68)
+			(xy 106.68 111.76)
+		)
+		(uuid "9f767d6f-e571-4e02-804a-a06ec43bbc77")
+	)
+  (wire
+		(pts
+			(xy 63.5 111.76)
+			(xy 106.68 111.76)
+		)
+		(uuid "186bfe64-acfa-44dc-9d9e-472f49c226e9")
+	)
+  (wire
+		(pts
+			(xy 63.5 111.76)
+			(xy 63.5 124.46)
+		)
+		(uuid "2d975df0-50ba-4a28-8871-27b619261ff5")
+	)
+  (wire
+		(pts
+			(xy 63.5 124.46)
+			(xy 78.74 124.46)
+		)
+		(uuid "ad93ded5-fd2e-4f67-b829-fa0f06347378")
+	)
+  (wire
+		(pts
+			(xy 83.82 124.46)
+			(xy 97.79 124.46)
+		)
+		(uuid "15050dc4-7980-4bf7-808f-36418c790ca5")
+	)
+  (wire
+		(pts
+			(xy 97.79 116.84)
+			(xy 97.79 124.46)
+		)
+		(uuid "0d7110a3-b9b9-4bed-a866-553f0c6dd3c6")
+	)
+  (wire
+		(pts
+			(xy 97.79 116.84)
+			(xy 116.84 116.84)
+		)
+		(uuid "4c0bfab6-9946-4d93-9e79-6d9af4e00677")
+	)
+  (wire
+		(pts
+			(xy 107.95 124.46)
+			(xy 116.84 124.46)
+		)
+		(uuid "b5ba604e-4591-40a6-9e63-5b3e47a55df7")
+	)
+  (wire
+		(pts
+			(xy 107.95 128.27)
+			(xy 116.84 128.27)
+		)
+		(uuid "7f6c6f42-c052-4b6c-870d-495eed13f799")
+	)
+  (wire
+		(pts
+			(xy 107.95 132.08)
+			(xy 116.84 132.08)
+		)
+		(uuid "9712da6a-67bb-4c26-80bf-b8069a804784")
+	)
+  (wire
+		(pts
+			(xy 107.95 135.89)
+			(xy 116.84 135.89)
+		)
+		(uuid "ebbf1d78-681a-4cbf-8a3e-dfb9638c42b9")
+	)
+  (wire
+		(pts
+			(xy 107.95 124.46)
+			(xy 107.95 128.27)
+		)
+		(uuid "9b519b63-d984-46a4-9d8f-d47c7933b07c")
+	)
+  (wire
+		(pts
+			(xy 107.95 128.27)
+			(xy 107.95 132.08)
+		)
+		(uuid "cd86453d-05de-483d-bd06-51ce1f4a723e")
+	)
+  (wire
+		(pts
+			(xy 107.95 132.08)
+			(xy 107.95 135.89)
+		)
+		(uuid "d55d7e1a-2130-49fa-916c-d70f30182d13")
+	)
+  (wire
+		(pts
+			(xy 107.95 135.89)
+			(xy 107.95 139.7)
+		)
+		(uuid "2975fd19-c32b-4673-b2a8-1f5bb2e5dd50")
+	)
+  (wire
+		(pts
+			(xy 125.73 144.78)
+			(xy 125.73 148.59)
+		)
+		(uuid "9c44819e-f3dc-473f-b63f-2f83be87baaf")
+	)
+  (wire
+		(pts
+			(xy 128.27 144.78)
+			(xy 128.27 148.59)
+		)
+		(uuid "5a173172-9846-4198-9c59-72f1399d49a9")
+	)
+  (wire
+		(pts
+			(xy 132.08 144.78)
+			(xy 132.08 148.59)
+		)
+		(uuid "d6f92019-5df9-4d2f-a4b8-88452146c002")
+	)
+  (wire
+		(pts
+			(xy 134.62 144.78)
+			(xy 134.62 148.59)
+		)
+		(uuid "d181057b-7a99-40f6-9a39-260c4b7ff69b")
+	)
+  (wire
+		(pts
+			(xy 138.43 144.78)
+			(xy 138.43 148.59)
+		)
+		(uuid "abafe156-e401-4af8-960a-048db8df722f")
+	)
+  (wire
+		(pts
+			(xy 140.97 144.78)
+			(xy 140.97 148.59)
+		)
+		(uuid "4774789a-c285-4ec1-aad2-5d6f8c2794fa")
+	)
+  (wire
+		(pts
+			(xy 144.78 144.78)
+			(xy 144.78 148.59)
+		)
+		(uuid "11699934-06fb-439c-88b9-ee394b9e77c2")
+	)
+  (wire
+		(pts
+			(xy 147.32 144.78)
+			(xy 147.32 148.59)
+		)
+		(uuid "ed25cd8a-b1d1-450f-8de7-ec9bd45b3bb3")
+	)
+  (wire
+		(pts
+			(xy 151.13 144.78)
+			(xy 151.13 148.59)
+		)
+		(uuid "c5380d74-0af6-4f02-9874-d1e5067387a8")
+	)
+  (wire
+		(pts
+			(xy 153.67 144.78)
+			(xy 153.67 148.59)
+		)
+		(uuid "4ceb24c7-21a4-4b66-8e30-b8c137047aa0")
+	)
+  (wire
+		(pts
+			(xy 157.48 144.78)
+			(xy 157.48 148.59)
+		)
+		(uuid "9d87705f-33e5-413d-917f-c9d13567528e")
+	)
+  (wire
+		(pts
+			(xy 160.02 144.78)
+			(xy 160.02 148.59)
+		)
+		(uuid "305057f8-492b-4b73-a640-7b993f727c9e")
+	)
+  (wire
+		(pts
+			(xy 163.83 144.78)
+			(xy 163.83 148.59)
+		)
+		(uuid "e74127c5-3c20-43df-bbc2-014fbea3c2a0")
+	)
+  (wire
+		(pts
+			(xy 166.37 144.78)
+			(xy 166.37 148.59)
+		)
+		(uuid "98fa8916-a714-49f6-92e5-ca3f18d05b10")
+	)
+  (wire
+		(pts
+			(xy 170.18 144.78)
+			(xy 170.18 148.59)
+		)
+		(uuid "02d79df3-bccb-4927-a2f7-1275a2bfb7d8")
+	)
+  (wire
+		(pts
+			(xy 172.72 144.78)
+			(xy 172.72 148.59)
+		)
+		(uuid "33997b57-9d18-4969-a696-52f5df859ee4")
+	)
+  (wire
+		(pts
+			(xy 176.53 144.78)
+			(xy 176.53 148.59)
+		)
+		(uuid "f0d0029e-539d-4df6-a6cf-6a09ab939c9e")
+	)
+  (wire
+		(pts
+			(xy 179.07 144.78)
+			(xy 179.07 148.59)
+		)
+		(uuid "554f4d72-d84b-47e0-8ee0-413e1adf1bfd")
+	)
+  (wire
+		(pts
+			(xy 125.73 148.59)
+			(xy 128.27 148.59)
+		)
+		(uuid "811c8439-7bbb-45c4-8c10-0ec8b0bd806f")
+	)
+  (wire
+		(pts
+			(xy 128.27 148.59)
+			(xy 132.08 148.59)
+		)
+		(uuid "fec46a2a-b481-4d7b-ba12-6a5ada745673")
+	)
+  (wire
+		(pts
+			(xy 132.08 148.59)
+			(xy 134.62 148.59)
+		)
+		(uuid "e4a0045e-54e6-4918-b788-4a178c6aef5e")
+	)
+  (wire
+		(pts
+			(xy 134.62 148.59)
+			(xy 138.43 148.59)
+		)
+		(uuid "663f099d-2bb8-46fb-8035-0c6d2684c108")
+	)
+  (wire
+		(pts
+			(xy 138.43 148.59)
+			(xy 140.97 148.59)
+		)
+		(uuid "cd5e212d-a328-4a69-8fa9-97e27638ccbe")
+	)
+  (wire
+		(pts
+			(xy 140.97 148.59)
+			(xy 144.78 148.59)
+		)
+		(uuid "b527b609-b030-423a-919f-e6ae5fc03344")
+	)
+  (wire
+		(pts
+			(xy 144.78 148.59)
+			(xy 147.32 148.59)
+		)
+		(uuid "d7dbb0c0-ab84-4ab0-a5fd-bc2f0c5fcf30")
+	)
+  (wire
+		(pts
+			(xy 147.32 148.59)
+			(xy 151.13 148.59)
+		)
+		(uuid "0e3613df-a085-45a2-b313-ff59adf29cf9")
+	)
+  (wire
+		(pts
+			(xy 151.13 148.59)
+			(xy 153.67 148.59)
+		)
+		(uuid "0e025dc3-e7e1-418d-b144-9e35ad6adb1a")
+	)
+  (wire
+		(pts
+			(xy 153.67 148.59)
+			(xy 157.48 148.59)
+		)
+		(uuid "1e59dd0b-0f90-4ecc-9721-98ea91b8e3c4")
+	)
+  (wire
+		(pts
+			(xy 157.48 148.59)
+			(xy 160.02 148.59)
+		)
+		(uuid "4843e3c0-34e2-4662-af98-12980d2d8ebb")
+	)
+  (wire
+		(pts
+			(xy 160.02 148.59)
+			(xy 163.83 148.59)
+		)
+		(uuid "cf6c6196-efd1-4d6b-bf71-e72371c3c8df")
+	)
+  (wire
+		(pts
+			(xy 163.83 148.59)
+			(xy 166.37 148.59)
+		)
+		(uuid "3b391a73-27c3-423a-a123-63e09837a36f")
+	)
+  (wire
+		(pts
+			(xy 166.37 148.59)
+			(xy 170.18 148.59)
+		)
+		(uuid "a49a4ac9-4868-4faa-ab6a-99ae550af075")
+	)
+  (wire
+		(pts
+			(xy 170.18 148.59)
+			(xy 172.72 148.59)
+		)
+		(uuid "6a7e8be8-1a76-4e75-9b39-65c6d53212d1")
+	)
+  (wire
+		(pts
+			(xy 172.72 148.59)
+			(xy 176.53 148.59)
+		)
+		(uuid "88f7fec6-0510-42da-a7df-56a5d03879f6")
+	)
+  (wire
+		(pts
+			(xy 176.53 148.59)
+			(xy 179.07 148.59)
+		)
+		(uuid "aa5dde11-1fdc-4a42-9808-8a9806355698")
+	)
+  (wire
+		(pts
+			(xy 153.67 148.59)
+			(xy 153.67 152.4)
+		)
+		(uuid "ac3db4ba-9362-4433-950c-02892398c92f")
+	)
+  (text "ROGI     /     COLLAR                                      05    /    08"
+		(at 19.05 19.05 0)
+		(effects
+			(font
+				(size 1.32 1.32)
+				(bold yes)
+				(color 0 106 103 1)
+			)
+			(justify left)
+		)
+		(uuid "58b574ad-f57b-4e77-91eb-7531f4fd9096")
+	)
+  (text "Satellite positioning"
+		(at 19.05 26.67 0)
+		(effects
+			(font
+				(size 2.95 2.95)
+				(bold yes)
+				(color 23 58 74 1)
+			)
+			(justify left)
+		)
+		(uuid "0443e9a5-de8d-4d0e-a8cd-5b9b7e087be2")
+	)
+  (text "ZOE-M8Q   /   L1"
+		(at 278.13 19.05 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+				(bold yes)
+				(color 0 106 103 1)
+			)
+			(justify right)
+		)
+		(uuid "a36b4d0c-68cd-426b-8b4d-742b137adecd")
+	)
+  (text "Rev A     /     Electrical prototype"
+		(at 278.13 26.67 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 64 87 96 1)
+			)
+			(justify right)
+		)
+		(uuid "0b65ccfa-d66f-4c39-97ad-b4c720e2d5ea")
+	)
+  (text "01    /    GPS L1   /   TUNING"
+		(at 20.32 39.37 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+				(color 0 106 103 1)
+			)
+			(justify left)
+		)
+		(uuid "76d1d01a-f6d6-4ecb-8f97-cc3ac82105f3")
+	)
+  (text "02    /    RECEIVER"
+		(at 116.84 36.83 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+				(color 0 106 103 1)
+			)
+			(justify left)
+		)
+		(uuid "7cee6ecd-04aa-4b5d-88a7-b4adba4ae106")
+	)
+  (text "03    /    UART AND RECOVERY"
+		(at 212.09 39.37 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+				(color 0 106 103 1)
+			)
+			(justify left)
+		)
+		(uuid "8df4dc0b-1b73-4fd7-9684-76613214c997")
+	)
+  (text "Leave SAFEBOOT open for normal startup."
+		(at 212.09 97.79 0)
+		(effects
+			(font
+				(size 1.28 1.28)
+				(color 64 87 96 1)
+			)
+			(justify left)
+		)
+		(uuid "7fd04fa3-61fd-4af2-b4a0-951b10c64edb")
+	)
+  (text "Disable both UART pulls before sleep."
+		(at 212.09 105.41 0)
+		(effects
+			(font
+				(size 1.28 1.28)
+				(color 64 87 96 1)
+			)
+			(justify left)
+		)
+		(uuid "1f75fa51-9c0f-4a2c-98d0-6f15fe077090")
+	)
+  (text "Keep V_BCKP live through R202 on sheet 02."
+		(at 212.09 113.03 0)
+		(effects
+			(font
+				(size 1.28 1.28)
+				(color 64 87 96 1)
+			)
+			(justify left)
+		)
+		(uuid "b8cfc198-74e5-420d-a3b9-14e1b3d3a286")
+	)
+  (text "04    /    LOCAL DC/DC AND RTC"
+		(at 20.32 133.35 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+				(color 0 106 103 1)
+			)
+			(justify left)
+		)
+		(uuid "fa676c8d-73f7-46d5-8335-08cda88874a2")
+	)
+  (text "Ground the four SQI straps for local converter operation."
+		(at 20.32 140.97 0)
+		(effects
+			(font
+				(size 1.28 1.28)
+				(color 64 87 96 1)
+			)
+			(justify left)
+		)
+		(uuid "a0c82dfb-1b92-430b-aa4b-6578bfe77188")
+	)
+  (text "Y501 uses a 7 pF load. Verify RTC startup and holdover."
+		(at 20.32 147.32 0)
+		(effects
+			(font
+				(size 1.28 1.28)
+				(color 64 87 96 1)
+			)
+			(justify left)
+		)
+		(uuid "124cd663-c6a7-4393-944e-d023862dd3e8")
+	)
+  (text "Leave C502 and C503 empty until tuning."
+		(at 212.09 133.35 0)
+		(effects
+			(font
+				(size 1.28 1.28)
+				(color 64 87 96 1)
+			)
+			(justify left)
+		)
+		(uuid "4fd83738-8f6f-4b78-940a-e28727f54dd2")
+	)
+  (text "Measure with cell and shell installed."
+		(at 212.09 140.97 0)
+		(effects
+			(font
+				(size 1.28 1.28)
+				(color 64 87 96 1)
+			)
+			(justify left)
+		)
+		(uuid "53e07706-f558-4b22-aacc-f2bb1f562b62")
+	)
+  (text "PORT SELECTION   /   D_SEL"
+		(at 106.68 165.1 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+				(color 0 106 103 1)
+			)
+			(justify left)
+		)
+		(uuid "9da0253e-cbd2-4693-a43f-acbf195ef6d9")
+	)
+  (text "u-blox UBX-16030136 R10     Table 2     p. 8"
+		(at 106.68 170.18 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+				(color 149 70 26 1)
+			)
+			(justify left)
+		)
+		(uuid "d69fa0fd-1b30-45b0-97d6-cdd2ec160080")
+	)
+  (text "Leave D4 open for UART operation."
+		(at 106.68 176.53 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+				(color 23 58 74 1)
+			)
+			(justify left)
+		)
+		(uuid "04dad635-b05b-4416-af2e-17a1c7146a0e")
+	)
+  (text "J5 transmits to PA3 on the controller."
+		(at 106.68 181.61 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+				(color 23 58 74 1)
+			)
+			(justify left)
+		)
+		(uuid "69e8866e-bb4a-4a0d-a21a-2e7c7491db80")
+	)
+  (text "J4 receives data from PA2 on the controller."
+		(at 106.68 186.69 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+				(color 23 58 74 1)
+			)
+			(justify left)
+		)
+		(uuid "f30422a8-ebed-4082-9b1b-ac314148ee99")
+	)
+  (text "Release both pins before switching V_GNSS off."
+		(at 106.68 191.77 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+				(color 23 58 74 1)
+			)
+			(justify left)
+		)
+		(uuid "4b6e63f4-fc59-44e9-8273-4a9182da3c33")
+	)
+  (hierarchical_label "V_BCKP"
+		(shape input)
+		(at 172.72 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7e930395-e893-4d0b-9ae7-706c9bdb0ee2")
+	)
+  (hierarchical_label "V_GNSS"
+		(shape input)
+		(at 95.25 43.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c41aab1a-8458-44a7-b8ce-72211c132b47")
+	)
+  (hierarchical_label "GNSS_TX"
+		(shape output)
+		(at 228.6 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b7e4b4d9-94b2-423e-947a-99daf81d6706")
+	)
+  (hierarchical_label "GNSS_RX"
+		(shape input)
+		(at 228.6 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "be7222c0-1f6c-4821-8b70-5c80990affa9")
+	)
+  (symbol
+		(lib_id "Rogi:ZOE-M8Q")
+		(at 156.21 97.79 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1010d63f-4f8e-4658-ab60-86e7a305ba57")
+		(property "Reference" "U501"
+			(at 156.21 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ZOE-M8Q-0"
+			(at 156.21 95.5675 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Rogi:ZOE_M8Q"
+			(at 156.21 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 156.21 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 156.21 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7398634"
+			(at 156.21 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "U501")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "Device:C_Small")
+		(at 106.68 50.8 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "386412b2-28b7-4468-b3c3-a42df5e83f91")
+		(property "Reference" "C501"
+			(at 110.9345 49.3395 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 110.9345 52.197 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 106.68 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 106.68 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "C501")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "Connector:TestPoint")
+		(at 226.06 86.36 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "72f03fea-f06f-4cd3-823e-b5f40866b5c5")
+		(property "Reference" "TP501"
+			(at 237.49 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SAFEBOOT"
+			(at 237.49 84.1375 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 226.06 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 226.06 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "TP501")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "Rogi:ANT3216")
+		(at 35.56 77.47 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "051a9604-c9eb-4b5f-be14-67097325c0bc")
+		(property "Reference" "AE501"
+			(at 35.56 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ANT3216LL15R1575A"
+			(at 35.56 66.3575 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Rogi:ANT3216"
+			(at 35.56 77.47 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 77.47 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 35.56 77.47 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5561910"
+			(at 35.56 77.47 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "AE501")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "Device:R_Small")
+		(at 76.2 77.47 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ac2cf1d8-069d-4f86-8c4e-dc9b3d9d77bf")
+		(property "Reference" "R501"
+			(at 76.2 71.12 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 76.2 73.9775 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 76.2 77.47 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 77.47 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small symbol"
+			(at 76.2 77.47 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "R501")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "Device:C_Small")
+		(at 60.96 83.82 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3d69822c-ac84-4f7f-a97a-4289597cae34")
+		(property "Reference" "C502"
+			(at 65.2145 82.3595 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "DNP"
+			(at 65.2145 85.217 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 60.96 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 60.96 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "C502")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "Device:C_Small")
+		(at 91.44 83.82 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0bfb78fb-2198-4eb3-b2b1-a8406b0fa1db")
+		(property "Reference" "C503"
+			(at 95.6945 82.3595 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "DNP"
+			(at 95.6945 85.217 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 91.44 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 91.44 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "C503")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "Device:L_Small")
+		(at 82.55 96.52 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "92528afb-d2aa-4ba0-a7da-e018b2863f22")
+		(property "Reference" "L501"
+			(at 82.55 88.9 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2u2"
+			(at 82.55 91.7575 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Rogi:LQM2MPN"
+			(at 82.55 96.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 82.55 96.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Inductor, small symbol"
+			(at 82.55 96.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "L501")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "Device:C_Small")
+		(at 48.26 109.22 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "15cfe569-e9e7-4200-9715-73cb0f8f64cb")
+		(property "Reference" "C504"
+			(at 52.5145 107.7595 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4u7"
+			(at 52.5145 110.617 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 48.26 109.22 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.26 109.22 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 48.26 109.22 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "C504")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "Device:Crystal_Small")
+		(at 81.28 124.46 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "91d1cec4-cba1-4a90-888a-8276fef18766")
+		(property "Reference" "Y501"
+			(at 81.28 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "32.768 kHz"
+			(at 81.28 119.6975 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm"
+			(at 81.28 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Two pin crystal, small symbol"
+			(at 81.28 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "Y501")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "power:GND")
+		(at 35.56 90.17 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c1a7c8f1-cfda-4af9-921f-8dafe4105957")
+		(property "Reference" "#PWR1300"
+			(at 35.56 96.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 35.56 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 35.56 90.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 90.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 35.56 90.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "#PWR1300")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "power:GND")
+		(at 48.26 114.3 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e2871ffc-880e-4f20-a57f-23e5eaa5d0a2")
+		(property "Reference" "#PWR1301"
+			(at 48.26 120.65 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 48.26 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 48.26 114.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.26 114.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 48.26 114.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "#PWR1301")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "power:GND")
+		(at 60.96 88.9 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a7412ac4-e1df-4942-9855-f32b0674995c")
+		(property "Reference" "#PWR1302"
+			(at 60.96 95.25 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 60.96 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 60.96 88.9 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 88.9 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 60.96 88.9 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "#PWR1302")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "power:GND")
+		(at 91.44 88.9 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3fd6c94d-361b-4947-81d8-6fdf818178c5")
+		(property "Reference" "#PWR1303"
+			(at 91.44 95.25 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 91.44 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 91.44 88.9 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 88.9 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 91.44 88.9 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "#PWR1303")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "power:GND")
+		(at 106.68 55.88 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1c1d1dd6-5403-489d-ab17-eb2b4fe1dace")
+		(property "Reference" "#PWR1304"
+			(at 106.68 62.23 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 106.68 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 106.68 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "#PWR1304")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "power:GND")
+		(at 107.95 139.7 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "978a6226-a352-4050-a9bd-b53229c907dc")
+		(property "Reference" "#PWR1305"
+			(at 107.95 146.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 107.95 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 107.95 139.7 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 107.95 139.7 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 107.95 139.7 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "#PWR1305")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "power:GND")
+		(at 153.67 152.4 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3663b184-2b2d-4bf9-97af-2510eaabe18d")
+		(property "Reference" "#PWR1306"
+			(at 153.67 158.75 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 153.67 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 153.67 152.4 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 153.67 152.4 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 153.67 152.4 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "#PWR1306")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (symbol
+		(lib_id "power:PWR_FLAG")
+		(at 110.49 96.52 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ed3b4bab-40d5-4f48-b44f-a13afe9631ba")
+		(property "Reference" "#PWR1307"
+			(at 110.49 94.615 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 110.49 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 110.49 96.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110.49 96.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 110.49 96.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "rogi-collar"
+				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/8431fad1-0a54-4e8e-9c96-97e94b7cc12a"
+					(reference "#PWR1307")
+					(unit 1)
+				)
+			)
+		)
+	)
+  (image (at 59 178) (scale 0.8976378)
+  (uuid 6f987678-ccbf-5c3f-a2c6-095112561388)
+  (data
+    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kJCQ69evUxT18uXLH3/8UXg13aVLly5evEiXnZycFi1aJGhONTU1/laCJSUlxcXFzClFRUWurq5hYWFXr14VvQkoAAAAQOvSZtoQ5ubmdunShf7gmDFjyA9EG8J21YbQxMSE/sihQ4esra3psp2dXX3bEJqYmAifMzk5eePGjTIy//e0gsPhCGqSV6ugoCCyTURsJdjMa56Xl9etWzeykn///begBSYlJXXo0IGerVevXoWFhawZmG0Ib926VetCKisrX79+ffLkyaFDhzIvUKampiUlJTiJAAAAAG0IW9LSpUvT09MpilJXV/f09EQU3Q49evTozZs3FEXJysouXLhw5gVhkwAAIABJREFUyZIl9PS7d+9++PBBvN/Vs2fPw4cPk/aKPB7v0KFDErGVRFxzdXX1y5cvk1q177777tOnT/yzVVRUODg40LVS8vLyvr6+KioqDVgrWVlZExOTlStXRkVF3bx5U1NTk54eGxu7YsUKHNsAAAAgidpIrHXhwoVr167RZXd3965du2LXtkNnzpyhCzNmzNDS0po5cyad85DL5bq7uzfFN86ePXvixIl0OTg4WIK2lShrPmrUKNKhKz8/f+7cudXV1ax5Nm3a9OLFC7p88ODBwYMHN37dpk2bFh0draurS7/08vL677//cHgDAAAAYq0W8O7du7Vr19LlRYsWffvtt9iv7VBubu7Vq1fpMl2jJScnN3/+fHrKn3/+2USJFiZNmkSiEdET7rUGoqz5zz//bGVlRZcfP368c+dO5rs3btwg/bhmzJhBTsPG6969u6+vL0lMf/DgQRzhAAAAgFiruVVXVzs7O9NNmIyMjMSVaBskzsWLF+l0eYaGhhMmTGAGXRRFZWVl0ZkexI6ZAKOwsFCCtpgoay4lJXXp0iWSnWL//v3//vsvXf706ZOLiwtd1tfX//PPP8W7emPHjiXR4PXr1yUrjgUAAABoC7GWq6trZGQkRVEyMjKXLl0iffShvSGtBBcvXkzS+vXr12/UqFF0+ezZs03xvQUFBaSsoaEhQVtMxDXv3LnzxYsX6SomHo83f/78rKys6urqefPm0fGPtLT05cuXm+K3r1y5ki5wuVzmAOUAAAAAiLWa3JMnT/bt20eXd+zYMWLECOzR9un+/ftJSUn0fT+pbKGRqq379+8nJyeL/avDw8PpQs+ePRuWFqKliL7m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
+  )
+)
+)

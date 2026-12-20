@@ -1,0 +1,259 @@
+{
+  "units": "mm",
+  "body": [
+    31.6,
+    7.92
+  ],
+  "inside": [
+    29.6,
+    0.72,
+    7.2
+  ],
+  "board": [
+    14.55,
+    3.96,
+    4.76
+  ],
+  "bore": [
+    6.1,
+    3.55,
+    6.7
+  ],
+  "items": {
+    "GNSS": {
+      "name": "MAX-M10S | package and tab bound",
+      "x": -6.95,
+      "y": 1.85,
+      "w": 11.3,
+      "d": 9.8,
+      "height": 2.8,
+      "z": 1.1600000000000001,
+      "side": "bottom",
+      "angle": 0,
+      "kind": "package"
+    },
+    "Radio": {
+      "name": "STM32WLE5 | 7 mm body",
+      "x": -6.95,
+      "y": 1.85,
+      "w": 7.0,
+      "d": 7.0,
+      "height": 1.0,
+      "z": 4.76,
+      "side": "top",
+      "angle": 0,
+      "kind": "package"
+    },
+    "Accel": {
+      "name": "LIS2DW12 | motion wake",
+      "x": 6.45,
+      "y": -5.74,
+      "w": 2.0,
+      "d": 2.0,
+      "height": 0.87,
+      "z": 4.76,
+      "side": "top",
+      "angle": 0,
+      "kind": "package"
+    },
+    "Mic": {
+      "name": "T5848 | body and port allowance",
+      "x": 8.0,
+      "y": -6.7,
+      "w": 3.6,
+      "d": 2.8,
+      "height": 1.23,
+      "z": 2.73,
+      "side": "bottom",
+      "angle": 0,
+      "kind": "package"
+    },
+    "GPSantenna": {
+      "name": "GNSS ceramic | trial location",
+      "x": 0,
+      "y": 12.93,
+      "w": 3.3,
+      "d": 1.7,
+      "height": 1.4,
+      "z": 4.76,
+      "side": "top",
+      "angle": 14,
+      "kind": "antenna"
+    },
+    "Power": {
+      "name": "Regulation and inductor volume",
+      "x": 11.1,
+      "y": -4.65,
+      "w": 3.25,
+      "d": 4.1,
+      "height": 1.9,
+      "z": 4.76,
+      "side": "top",
+      "angle": 0,
+      "kind": "reserve"
+    },
+    "Protect": {
+      "name": "Cell protection and NTC volume",
+      "x": -2.7,
+      "y": 6.22,
+      "w": 3.0,
+      "d": 1.65,
+      "height": 1.15,
+      "z": 4.76,
+      "side": "top",
+      "angle": 0,
+      "kind": "reserve"
+    },
+    "Charge": {
+      "name": "Charger and local passives",
+      "x": -8.25,
+      "y": -4.0,
+      "w": 4.9,
+      "d": 2.9,
+      "height": 1.6,
+      "z": 4.76,
+      "side": "top",
+      "angle": 0,
+      "kind": "reserve"
+    },
+    "Clock": {
+      "name": "Oscillator and bias volume",
+      "x": -11.85,
+      "y": 1.4,
+      "w": 2.0,
+      "d": 3.0,
+      "height": 1.3,
+      "z": 4.76,
+      "side": "top",
+      "angle": 0,
+      "kind": "reserve"
+    },
+    "Match": {
+      "name": "Radio matching and filter volume",
+      "x": -3.15,
+      "y": -2.42,
+      "w": 3.65,
+      "d": 1.35,
+      "height": 1.15,
+      "z": 4.76,
+      "side": "top",
+      "angle": 0,
+      "kind": "reserve"
+    },
+    "RFbias": {
+      "name": "GNSS preselection volume",
+      "x": -6.55,
+      "y": 6.2,
+      "w": 3.1,
+      "d": 1.44,
+      "height": 1.15,
+      "z": 4.76,
+      "side": "top",
+      "angle": 0,
+      "kind": "reserve"
+    },
+    "Gmatch": {
+      "name": "GNSS matching volume",
+      "x": -7.55,
+      "y": 8.82,
+      "w": 4.1,
+      "d": 2.5,
+      "height": 1.1,
+      "z": 4.76,
+      "side": "top",
+      "angle": 0,
+      "kind": "reserve"
+    },
+    "Prog": {
+      "name": "Probe and recovery pad area",
+      "x": -8.55,
+      "y": -5.98,
+      "w": 5.5,
+      "d": 2.9,
+      "height": 0.1,
+      "z": 3.86,
+      "side": "bottom",
+      "angle": 0,
+      "kind": "reserve"
+    },
+    "Term": {
+      "name": "Tab landing trial area",
+      "x": 0.0,
+      "y": -2.25,
+      "w": 2.0,
+      "d": 1.8,
+      "height": 1.35,
+      "z": 4.76,
+      "side": "top",
+      "angle": 0,
+      "kind": "reserve"
+    }
+  },
+  "colors": {
+    "Cup": "9DAEBF",
+    "Lid": "B4CBD5",
+    "PCB": "1B766B",
+    "Cell": "EAAF50",
+    "Relief": "EAC396",
+    "GNSS": "9DA9B9",
+    "Radio": "253E4A",
+    "Accel": "6256A4",
+    "Mic": "718BA4",
+    "GPSantenna": "EEF3E5",
+    "Power": "6DA2A2",
+    "Protect": "A083BA",
+    "Charge": "849BA4",
+    "Clock": "96A6A3",
+    "Match": "B4A65F",
+    "RFbias": "B4A65F",
+    "Gmatch": "B4A65F",
+    "Prog": "CE9442",
+    "Term": "C88C44",
+    "Exit1": "AF7640",
+    "Exit2": "AF7640",
+    "Contact1": "DFA345",
+    "Contact2": "DFA345",
+    "SubGHz": "CE6B4A",
+    "GPSwindow": "55B4B9"
+  },
+  "contacts": [
+    [
+      -10.15,
+      -7.25
+    ],
+    [
+      -7.35,
+      -7.25
+    ]
+  ],
+  "checks": {
+    "intersections_mm3": [],
+    "915_intrusions_mm3": {},
+    "gnss_intrusions_mm3": {},
+    "board_area_mm2": 514.039,
+    "board_web_mm": 0.792,
+    "housing_volume_cm3": 1.8028,
+    "distances_mm": {
+      "GNSS to Cup": 0.4,
+      "GNSS to Cell": 0.9,
+      "Cell to PCB": 0.2,
+      "Cell to Lid": 0.16,
+      "Relief to Cup": 0.1,
+      "GPSantenna to Lid": 1.04,
+      "Power to Lid": 0.54,
+      "Cell to Cup": 0.4
+    },
+    "board_edge_overhang_mm2": {},
+    "oversize_mm3": {},
+    "insertion_steps_per_operation": 40,
+    "insertion_interferences": [],
+    "step_solid_count": 22,
+    "stl_facets": {
+      "cup": 1386,
+      "lid": 1998,
+      "board": 1244,
+      "cell": 416
+    },
+    "reopened_native_solids": 25
+  }
+}

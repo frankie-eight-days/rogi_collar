@@ -1,0 +1,12 @@
+(footprint "Study_Profile"
+  (version 20240108)
+  (generator "konnect")
+  (layer "F.Cu")
+  (descr "PLACEMENT ONLY. PCB edge and outer pod limit")
+  (attr board_only exclude_from_pos_files exclude_from_bom allow_missing_courtyard)
+
+  (fp_line (start -2.939388 -14.25) (end 2.939388 -14.25) (stroke (width 0.05) (type solid)) (layer "Edge.Cuts"))
+  (fp_arc (start 2.939388 -14.25) (mid 14.55 0) (end 0 14.55) (stroke (width 0.05) (type solid)) (layer "Edge.Cuts"))
+  (fp_arc (start 0 14.55) (mid -14.55 0) (end -2.939388 -14.25) (stroke (width 0.05) (type solid)) (layer "Edge.Cuts"))
+  (fp_rect (start -2.5 -14.25) (end 2.5 -8.25) (stroke (width 0.08) (type solid)) (fill none) (layer "Dwgs.User"))
+  (fp_circle (center 0 0) (end 15.8 0) (stroke (width 0.08) (type solid)) (fill none) (layer "Dwgs.User")))
