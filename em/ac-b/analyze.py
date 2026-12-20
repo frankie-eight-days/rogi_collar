@@ -3,11 +3,14 @@ from copy import deepcopy
 from itertools import product
 import csv
 import json
+import sys
 import numpy as np
 from network import HERE, OLD, CENTER, network, mismatch, gain
 from trials import CASES, F_TUNE, JLC, values
 from section import section
 from scipy.constants import c
+sys.path.append(str(HERE.parent/'revb'))
+from provenance import validate_run
 
 FREQ=np.arange(902.,928.01,.25)
 CORNERS={
@@ -142,7 +145,7 @@ def wire(data,include_100=False):
             name='long'+('' if length==82 else str(length))+suffix
             path=HERE.parent/'revb'/(name+'.json')
             run=json.loads(path.read_text())
-            assert run['board_sha256']==data['board_sha256']
+            validate_run(run['board_sha256'],data['board_sha256'])
             assert run['port']==0 and run['f0_MHz']==915. and run['time_ns']==22.
             assert run['options'].get('length',82)==length
             assert bool(run['options'].get('load',False))==bool(suffix)

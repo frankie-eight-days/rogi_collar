@@ -40,3 +40,5 @@ python3 -B em/stack-b/returns.py
 The FEM solves unit-voltage electrostatics with the physical dielectrics and with vacuum. From the per-length capacitances it calculates `Z₀ = 1 / (c √(C C₀))`. The outer boundaries have zero normal flux. For the three 0.150 mm cases, refining the interface mesh from 3 to 1.5 µm changed impedance by at most 0.061 Ω. Doubling the exterior extent from 32 to 64 dielectric heights at 3 µm changed it by at most 0.029 Ω.
 
 Audited board SHA-256 `f7611c22c11b3e5e30a5607c761d90ff22285ba2754161213ba55791dc707cf0`.
+
+The [model-save comparison](../revb/provenance.json) links this electrical revision to the populated assembly. KiCad re-exported identical copper on all four layers.

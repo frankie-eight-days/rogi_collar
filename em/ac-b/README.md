@@ -1,5 +1,7 @@
 # Rev B radio match
 
+The [provenance check](../revb/provenance.py) verifies that attaching the 3D models left the solved electrical geometry intact. The refreshed extraction changed only the PCB file hash.
+
 **The revised network presents a load closer to ST’s 915 MHz target in both trace models.** The main improvement comes from the five changed parts. The shorter ground returns and 0.15 mm feeds address separate layout concerns. The passive model also predicts less rejection in parts of the second and third harmonic bands, so conducted testing remains a release gate.
 
 ![Simulated TX and RX target errors for both boards and the Rev B tolerance sweep](match.png)

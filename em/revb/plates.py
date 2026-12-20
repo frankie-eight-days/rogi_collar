@@ -88,7 +88,7 @@ def cross():
             p=r['Z_ohm'][j];b.plot(p.real,p.imag,'o',color=c,mfc='white' if suf else c,mew=2,ms=9,zorder=4)
             if not suf:p0=p
             else:b.plot([p0.real,p.real],[p0.imag,p.imag],color=c,lw=1.4,ls=':')
-    a.set(xlabel='Frequency (MHz)',ylabel='S11 (dB)',xlim=(710,1120),ylim=(-35,0))
+    a.set(xlabel='Frequency (MHz)',ylabel='S11 (dB)',xlim=(710,1120),ylim=(-44,0))
     a.set_title('Frequency sweep',loc='left',size=13,weight='bold',pad=13)
     b.axhline(0,c='#a5b5c0',lw=1);b.axvline(50,c='#a5b5c0',lw=1)
     b.scatter([50],[0],marker='+',s=190,lw=2.5,color=ink,zorder=7)
@@ -105,8 +105,8 @@ def audit():
         wr.writerow(['case','length_mm','body','source','MHz','R_ohm','X_ohm','S_own_dB','S_other_dB','delta_S_75pct','dt_ps','sample_count','peak_v','tail_v'])
         for n in paired:
             m=meta(n);r=get(n)
-            import hashlib
-            assert m['board_sha256']==hashlib.sha256((D.parents[1]/'hardware/collar/rogi-collar.kicad_pcb').read_bytes()).hexdigest()
+            from provenance import validate_run
+            validate_run(m['board_sha256'],meta('board')['board_sha256'])
             assert np.isfinite(r['S']).all() and len(r['time_ns'])==m['steps']
             assert abs(r['S'][:,0]).max()<1.001
             row=[n,m['options'].get('length',82),m['options'].get('load',False),['R402.2','R501.1'][m['port']],m['f0_MHz'],

@@ -10,4 +10,8 @@
   (fp_poly (pts (xy -1.0000 -0.4000) (xy -0.6000 -0.8000) (xy 1.0000 -0.8000) (xy 1.0000 0.8000) (xy -1.0000 0.8000)) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
   (fp_text reference "REF**" (at 0.0000 -1.9500 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
   (fp_text value "LQM2MPN" (at 0.0000 1.9500 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (model "${KIPRJMOD}/Rogi.3dshapes/LQM2MPN.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0)))
 )

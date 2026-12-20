@@ -1,6 +1,8 @@
 # Rev A power and protection review
 
-**Hold for electrical validation.** The [reviewed schematic, sheet 02](collar-hierarchy.pdf#page=2) specifies XB6096I2S and 100 Ω. A stocked replacement uses the same pinout and a **1 kΩ** sense resistor. Its limits leave the rechargeable coin cell exposed to plausible faults. The receiver and host alone can draw **72 mA** in a sizing case. The [cell specification](https://eemb.oss-accelerate.aliyuncs.com/uploads/20230323/c78122539901620bb2589815c08bc231.pdf#page=3) documents tests through 70 mA and provides no qualifying pulse envelope. Start with a current-limited battery simulator, off the animal.
+**Archived comparison.** The [Rev B power review](power-rev-b.md) covers the installed XB6166IS, divider and TPS7A20 changes.
+
+**Hold for electrical validation.** The [reviewed schematic, sheet 02](https://github.com/frankie-eight-days/rogi_collar/blob/7620098e8ab960e67ac9d0997eb84582c82e9836/docs/collar-hierarchy.pdf#page=2) specifies XB6096I2S and 100 Ω. A stocked replacement uses the same pinout and a **1 kΩ** sense resistor. Its limits leave the rechargeable coin cell exposed to plausible faults. The receiver and host alone can draw **72 mA** in a sizing case. The [cell specification](https://eemb.oss-accelerate.aliyuncs.com/uploads/20230323/c78122539901620bb2589815c08bc231.pdf#page=3) documents tests through 70 mA and provides no qualifying pulse envelope. Start with a current-limited battery simulator, off the animal.
 
 This review covers the saved Rev A exports with the original U201 and R201, R203 = 200 kΩ, R204 = 100 kΩ, C204 = 10 nF and C603 = 10 µF. The replacement is a proposed engineering change. Calculations use its quiescent current. No board has been measured.
 

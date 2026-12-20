@@ -1,5 +1,7 @@
 # Rev B power review
 
+[Converter circuit, efficiency sweep and GNSS amplifier options](regulator-and-gnss.md) · [Current schematic](collar-hierarchy.pdf#page=2) · [Review BOM](collar-bom.csv)
+
 **The new regulator supports the capacitor bank. The coin cell remains unqualified.** The modeled 16-hour middle case uses 33.61 mAh, leaving 11.89 mAh from a 65 mAh cell after a 30% reserve. A single stressful fix can still pull the rail below 2.70 V. A moderate electrical fault can exceed the cell's published discharge tests without triggering U201. Keep the prototype on a limited bench supply until both are resolved.
 
 [Simulation data](power-rev-b.csv) · [Reproduce the checks](../tools/power_rev_b.py) · [Supplier records](protection-stock-b.jsonl) · [Rev A comparison](power-rev-a.md)

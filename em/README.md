@@ -1,5 +1,7 @@
 # Earlier printed antenna study
 
+**Current Rev B results** · [Board and wire FDTD](revb/README.md) · [AC analysis](ac-b/README.md) · [Cross-section and ground returns](stack-b/README.md)
+
 **For the routed Rev A board, use the [strap wire FDTD study](reva/README.md) and [RF layout and AC analysis](ac/README.md).** The printed meander below belongs to the prior placement trial.
 
 **December 19, 2026 · Retain the printed meander as a control only.** Two methods predict a strongly capacitive feed at 915 MHz. The detailed model predicts material loss large enough that tuning the input alone is a poor strategy. The [commercial chip](../docs/antenna-choice.md) warrants an independent test. That earlier [PCB placement](../docs/pcb-feasibility.md) also fails before routing.

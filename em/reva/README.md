@@ -1,5 +1,7 @@
 # The strap wire on the routed collar
 
+**Archived Rev A.** Reproduce this run against [the original board](https://github.com/frankie-eight-days/rogi_collar/blob/7620098e8ab960e67ac9d0997eb84582c82e9836/hardware/collar/rogi-collar.kicad_pcb). The current design has separate [wire simulations](../revb/README.md) and [AC results](../ac-b/README.md).
+
 **December 20, 2026 · Engineering simulation**
 
 [Board](../../hardware/collar/rogi-collar.kicad_pcb) · [Port data](results.csv) · [Solver checks](checks.json) · [Matching network](../ac/README.md) · [Bench checklist](../../docs/collar-review.md)

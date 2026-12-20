@@ -1,8 +1,10 @@
 # GNSS sheet reference for the removable coin cell
 
+For the Rev B supply margin and the decision to evaluate the passive antenna first, see [regulator and LNA options](regulator-and-gnss.md).
+
 **December 19, 2026 · Electrical design input.** This reference uses the u-blox **ZOE-M8Q-0** with its internal converter enabled by straps, UART, a retained RTC and a passive Pulse GPS antenna. It follows the [sheet 05 interface](collar-hierarchy.pdf#page=5). The Q variant is [discontinued with limited stock](coin-gnss.md). Check the actual type label against ZOE-M8Q-0-10. The M8B and M8G have different supplies and connections at G1 and H1.
 
-**Rev A uses a switched nominal 3.0 V supply.** It leaves 300 mV between nominal and the 2.70 V floor at the receiver before regulator tolerance, switch drop and transients. The 2.8 V cases below are comparisons. H9 is retained through R202 on the unswitched regulated rail. Qualifying the regulator, switch, battery and power transitions is still necessary. Switching main power requires the host to release the UART while the receiver is off.
+**Rev B uses a switched nominal 3.0 V supply.** It leaves 300 mV between nominal and the 2.70 V floor at the receiver before regulator tolerance, switch drop and transients. The 2.8 V cases below are comparisons. H9 is retained through R202 on the unswitched regulated rail. Qualifying the regulator, switch, battery and power transitions is still necessary. Switching main power requires the host to release the UART while the receiver is off.
 
 ## Receiver connections
 

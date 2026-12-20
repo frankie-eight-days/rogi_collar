@@ -1,5 +1,7 @@
 # Ø31.60 × 7.92 mm tracker study
 
+**This page covers an earlier fit study.** The [current populated STEP](rogi-revb.step) and [removable cell](LIR2032H.step) have separate [model and fit notes](../docs/models.md).
+
 **Status after footprint review.** The [electrical placement check](../docs/pcb-feasibility.md) rejects this arrangement. Use the model for housing and battery fit trials only. The receiver lands, microphone port and radio support parts require changes.
 
 [FreeCAD assembly](rogi-fit.FCStd) · [STEP](rogi-fit.step) · [Four-piece Flash Studio plate](rogi-bench.3mf) · [Measured CAD results](fit.json)

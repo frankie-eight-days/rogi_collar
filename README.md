@@ -1,43 +1,50 @@
 # Rogi Collar
 
-Rogi is a GPS and LoRa tracker for Pierogi. The first field test is a live fix on the home Mac Mini while he is away. The collar should also fill in missing route points when coverage returns.
+![Blender render of the populated Rev B tracker and its reverse side with an empty coin-cell clip](docs/rogi-hero.jpg)
 
-**Rev A is on hold for bench testing.** The four-layer board measures 29.10 × 28.80 mm at a nominal 0.80 mm thickness. A removable rechargeable coin cell sits underneath. The insulated 915 MHz wire extends into the strap. Neither radio performance nor safe battery operation has been demonstrated on hardware.
+*Two views of the same board, rendered in Blender Cycles from the [KiCad design](hardware/collar/rogi-collar.kicad_pcb). The clip is empty. The insulated antenna wire and enclosure are separate.* [Open the packed Blender scene](mechanical/rogi-revb.blend) · [Rebuild the render](docs/blender.md)
 
-[KiCad 10 project](hardware/collar/rogi-collar.kicad_pro) · [Schematic PDF](docs/collar-hierarchy.pdf) · [All eight sheets as images](docs/sheets/README.md) · [Routed PCB](hardware/collar/rogi-collar.kicad_pcb) · [Review and bring-up plan](docs/collar-review.md) · [Download repository](https://github.com/frankie-eight-days/rogi_collar/archive/refs/heads/main.zip)
+Rogi is a GPS and LoRa tracker for Pierogi. The goal is to see his latest fix on the home Mac Mini while he's still out exploring, then fill in any gaps when radio coverage returns.
 
-## Nearby material changes the antenna match
+**Rev B is ready for review. Fabrication is on hold.** The four-layer PCB measures 29.10 × 28.80 mm. All 74 planned placements have 3D models. Battery pulse limits, loaded enclosure fit and radio performance still need bench evidence.
 
-![Two planes of a simulated pulse crossing the board and strap wire](em/reva/pulse.gif)
+[KiCad 10 project](hardware/collar/rogi-collar.kicad_pro) · [Schematic PDF](docs/collar-hierarchy.pdf) · [Assembly STEP](mechanical/rogi-revb.step) · [Review BOM](docs/collar-bom.csv) · [Bring-up plan](docs/collar-review.md) · [Download repository](https://github.com/frankie-eight-days/rogi_collar/archive/refs/heads/main.zip)
 
-The [3D FDTD study](em/reva/README.md) uses copper from the routed board. In air the 92 mm wire had the smallest reflection of the three lengths tested. Beside a lossy block, the 82 mm wire had the smallest reflection, but the block absorbed about 86% of the accepted power in that case. Leave the wire adjustable. The block is a sensitivity test. The model omits the GNSS chip antenna's internal resonator.
+## Inside the collar
 
-[Mesh and modeled conductors](em/reva/mesh.png) · [Launch fields](em/reva/launches.png) · [Wire length sweep](em/reva/lengths.png) · [Numerical checks](em/reva/checks.json) · [Port results](em/reva/results.csv)
+The STM32WLE5 sends fixes from the ZOE-M8Q over 915 MHz LoRa. A motion sensor and a digital microphone support event capture. Six exposed Tag-Connect pads provide programming access. A removable rechargeable LIR2032H candidate sits under the PCB. The strap carries a wire antenna soldered at TP401.
 
-## What to check on the bench
+| View | What to inspect |
+| --- | --- |
+| [Component layout](docs/collar-placement.png) · [Top](docs/collar-top.png) · [Back](docs/collar-bottom.png) | RF path, GNSS clearance, acoustic port and programming access |
+| [3D models and clearances](docs/models.md) · [Separate cell](mechanical/LIR2032H.step) | The unloaded STEP is 5.72 mm high. Check the loaded springs and seals against the 8 mm finished limit. |
+| [Eight schematic sheets](docs/sheets/README.md) · [Manufacturer excerpts](docs/datasheet-excerpts/README.md) | Each sheet embeds an original datasheet crop. Every crop matched its pixels in the exported PDF. |
+| [Electrical checks](docs/collar-review.md#verification) · [STM32 pins](hardware/collar/verification/stm32.csv) · [Copper](docs/collar-copper.png) | KiCad reported zero ERC and DRC violations, unrouted items or schematic differences under the saved rules. |
 
-**RF.** The [layout and AC review](em/ac/README.md) estimates 64–71 Ω for nominal 0.17 mm RF traces under the assumed stack. The routed matching network shifts the load seen by the transmitter. Confirm the fabricator stack and measure the network and wire separately.
+## How the strap changes the match
 
-![Routed RF networks and return paths](em/ac/layout.png)
+![Electric field of a simulated pulse traveling from the PCB along the antenna wire](em/revb/pulse.gif)
 
-[Cross-sections](em/ac/sections.png) · [AC sweeps](em/ac/response.png) · [Copper balance](docs/collar-copper.png) · [Placement](docs/collar-placement.png) · [Front](docs/collar-top.png) · [Back](docs/collar-bottom.png)
+The [3D time-domain study](em/revb/README.md) compares four wire lengths on the routed PCB. In air, **92 mm** gave the lowest reflection at 915 MHz. Near the lossy test block, 82 mm looked better at the feed, but the block absorbed **83% of the accepted power**. Start long, measure the assembled pod and trim toward 87 mm before potting.
 
-**Power.** The [power review](docs/power-rev-a.md) found a stocked option for U201, XB6166IS, that also needs R201 changed to 1 kΩ. The current schematic and [review BOM](docs/collar-bom.csv) retain XB6096I2S and 100 Ω. A 72 mA receiver and host sizing case exceeds the cell's documented test range. Use a current-limited simulator first.
+The [cross-section model](em/stack-b/README.md) puts the revised 0.15 mm feeds at 48.81–51.13 Ω on JLC04081H-3313. Five component changes move both radio ports closer to their targets in the [AC analysis](em/ac-b/README.md). Some harmonic rejection gets worse. The ceramic GNSS resonator is absent from the field model, so reception remains an open test.
 
-![Power simulations for operating margin and sensing](docs/power-rev-a.png)
+[Modeled copper](em/revb/mesh.png) · [Launch fields](em/revb/launches.png) · [Wire sweep](em/revb/lengths.png) · [RF matching](em/ac-b/match.png) · [Harmonics](em/ac-b/harmonics.png) · [Simulation data](em/revb/results.csv)
 
-## Schematic review
+## Power and protection
 
-All eight KiCad sheets contain original manufacturer excerpts. The [sheet gallery](docs/sheets/README.md) pairs each circuit with its full-resolution crop. The [source index](docs/datasheet-excerpts/README.md) links to the exact pages and explains how the references apply. The [verification results](docs/collar-review.md#verification) include the [STM32 pin map](hardware/collar/verification/stm32.csv), electrical checks and PCB parity.
+![Power margins, battery demand and fault simulations for Rev B](docs/power-rev-b.png)
 
-![Microphone wake, audio interface and the original T5848 unlock table](docs/sheets/page-7.png)
+Rev B uses the XB6166IS protector with a 1 kΩ input resistor and a TPS7A20 3.0 V regulator. The [power study](docs/power-rev-b.md) estimates **33.61 mAh over 16 hours** in the middle scenario. A difficult GPS start or an electrical fault can exceed the cell's documented tests even when total charge is adequate. Start with a current-limited battery simulator.
 
-## Next checks before ordering
+The [buck-boost and GNSS comparison](docs/regulator-and-gnss.md) includes the TI circuit, a load sweep and JLC stock checks. The first board keeps the LDO and the receiver's internal filter and amplifier.
 
-1. Validate the protection change and secure the discontinued ZOE-M8Q allocation. Confirm cell discharge limits, voltage sag and protection behavior against the actual 3.0 V LDO circuit.
-2. Confirm the JLC stack, filled and capped vias, fine-pitch stencil, double-sided assembly, antenna tuning provisions and quote. Recheck any changes against the [saved connectivity](hardware/collar/verification/connectivity.json).
-3. Check the complete assembly in CAD. Include the six-pin cable nose and guides, cell insertion, insulation, seal, mic vent and strain relief. The latest earlier height estimate of 8.10 mm exceeds the 8.0 mm requirement.
-4. Validate cold start, GNSS sensitivity, the 915 MHz link at collar height and outage recovery. Clear heat, moisture, retention and breakaway tests off the animal.
+## Before ordering
+
+1. Qualify the battery's pulse, fault and recovery limits. Measure startup, brownout and GNSS rail ripple. Keep transmit and receiver startup separate.
+2. Secure the discontinued receiver, confirm the specified stack and filled, capped vias, and review the two-sided assembly quote. The part subtotal excludes manufacturing and the rest of the system.
+3. Check cell insertion, spring travel, cable clearance, microphone vent, wire strain relief, seal and breakaway operation on an inert prototype.
+4. Measure the installed antenna, harmonics, GPS acquisition and the link at collar height. The firmware, base station and Mac service still need implementation.
 
 <details>
 <summary>Earlier design studies and mechanical prototypes</summary>

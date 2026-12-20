@@ -1,6 +1,6 @@
 # Collar schematic references
 
-These eight small excerpts support specific checks on the [Rev A schematic](../collar-hierarchy.pdf). Each image opens at full resolution. The source links go to the original page for operating conditions, footnotes and surrounding instructions. References and pin assignments follow the [review BOM](../collar-bom.csv), [MCU mapping](../../hardware/collar/verification/stm32.csv) and [connectivity report](../../hardware/collar/verification/connectivity.json).
+These eight small excerpts support specific checks on the [Rev B schematic](../collar-hierarchy.pdf). Each image opens at full resolution. The source links go to the original page for operating conditions, footnotes and surrounding instructions. References and pin assignments follow the [review BOM](../collar-bom.csv), [MCU mapping](../../hardware/collar/verification/stm32.csv) and [connectivity report](../../hardware/collar/verification/connectivity.json).
 
 ## 01 · System overview
 

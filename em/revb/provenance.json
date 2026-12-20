@@ -1,0 +1,16 @@
+{
+  "electrical_commit": "4c2cd8409e048dc7f1bb565e3e652a9dfa048fda",
+  "solved_sha256": "f7611c22c11b3e5e30a5607c761d90ff22285ba2754161213ba55791dc707cf0",
+  "models_sha256": "9142adb9f02286d813e94ace5d67c5bcb1d688f3d1250c8124cd683928fc6b2d",
+  "exceptions": [
+    "footprint STEP references",
+    "implicit vs explicit 0.15 mm font stroke for 1.27 mm fields"
+  ],
+  "copper_sha256": {
+    "F.Cu.png": "fd788a0f2ec6c7e1d601ede482af4acf42ceddb4f50386d6183bd2739041e50e",
+    "In1.Cu.png": "b48d4686910987c1de5911f0037278540aaafdfda91787f5895ae8513d6b7b42",
+    "In2.Cu.png": "1a7473df6b8d09da0d1b2cc6869a9bd9e8f2636dcbdf3228aac7afa82cc8eaa5",
+    "B.Cu.png": "c0876f976b82ee2ece6a397061e61bd6ff4ab6ed221dbecafd7d8b6a72c4f96b"
+  },
+  "via_count": 171
+}

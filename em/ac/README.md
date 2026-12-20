@@ -1,5 +1,7 @@
 # Rev A RF paths under a 50 Ω test load
 
+**Archived Rev A.** Reproduce this run against [the original board](https://github.com/frankie-eight-days/rogi_collar/blob/7620098e8ab960e67ac9d0997eb84582c82e9836/hardware/collar/rogi-collar.kicad_pcb). The current design has separate [wire simulations](../revb/README.md) and [AC results](../ac-b/README.md).
+
 **Check the transmit match first.** At 915 MHz the schematic gives nearly the load ST selected for the low-power PA. Adding the lengths and widths of the routed copper changes that result substantially in both pad models. The layout merits a conducted test and a tuning pass before relying on it for range. A 50 Ω load stands in for each antenna throughout the main sweeps.
 
 | Looking out of the IC | Reference | Schematic only | Trace to pad edges | Trace to pad centers |
