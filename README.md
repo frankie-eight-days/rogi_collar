@@ -12,6 +12,10 @@ Rogi is a GPS and LoRa tracker for Pierogi. The goal is to see his latest fix on
 
 ## Inside the collar
 
+![Rev B rear cup, populated board in a cup, and cap from the FreeCAD print models](mechanical/revb/enclosure.jpg)
+
+The new [FreeCAD case](mechanical/revb/rogi-case.FCStd) is **Ø31.70 × 7.90 mm**. The [five-part print plate](mechanical/revb/rogi-fit-5m-pro.3mf) includes inert stand-ins for the PCB and loaded battery so the [height and joint](mechanical/revb/README.md) can be tested before ordering. The trial has no secure closure, seal or wearable attachment.
+
 The STM32WLE5 sends fixes from the ZOE-M8Q over 915 MHz LoRa. A motion sensor and a digital microphone support event capture. Six exposed Tag-Connect pads provide programming access. A removable rechargeable LIR2032H candidate sits under the PCB. The strap carries a wire antenna soldered at TP401.
 
 | View | What to inspect |
@@ -37,7 +41,7 @@ The [cross-section model](em/stack-b/README.md) puts the revised 0.15 mm feeds a
 
 Rev B uses the XB6166IS protector with a 1 kΩ input resistor and a TPS7A20 3.0 V regulator. The [power study](docs/power-rev-b.md) estimates **33.61 mAh over 16 hours** in the middle scenario. A difficult GPS start or an electrical fault can exceed the cell's documented tests even when total charge is adequate. Start with a current-limited battery simulator.
 
-The [buck-boost and GNSS comparison](docs/regulator-and-gnss.md) includes the TI circuit, a load sweep and JLC stock checks. The first board keeps the LDO and the receiver's internal filter and amplifier.
+The [GPS switch-on study](docs/gnss-wake.md) found **2.653 V at the receiver** with a 3.0 V, 4 Ω source. That falls below 2.70 V even with TX off. A buck-boost would demand about 91 mA from the same weak source. The [regulator decision](docs/regulator-and-gnss.md) is open until the startup waveform and cell capability are established.
 
 ## Before ordering
 

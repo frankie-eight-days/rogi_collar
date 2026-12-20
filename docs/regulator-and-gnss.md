@@ -1,6 +1,6 @@
 # More usable charge and a cleaner GNSS signal
 
-**For the first bench board, keep the 3.0 V LDO and use the receiver's internal amplifier.** The two alternatives below are experiments. Neither appears in the [Rev B BOM](collar-bom.csv). Verify the regulator and battery combination on an instrumented supply before using a cell.
+**Retain the internal GNSS amplifier. Keep the power decision open.** Rev B still contains a 3 V LDO. The [startup simulation](gnss-wake.md) found low-voltage failures and a current-limited source can also defeat the buck-boost. Qualify the cell and receiver together before ordering. Neither alternative below has been fitted.
 
 ## Where would a buck-boost help?
 

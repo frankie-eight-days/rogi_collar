@@ -1,5 +1,7 @@
 # Rev B · Populated board in 3D
 
+See the [updated FreeCAD case and inert print gauges](../mechanical/revb/README.md) for the 7.90 mm trial around this board.
+
 [Assembled STEP](../mechanical/rogi-revb.step) · [Removable cell STEP](../mechanical/LIR2032H.step) · [KiCad board](../hardware/collar/rogi-collar.kicad_pcb) · [19 component files](../hardware/collar/Rogi.3dshapes/) · [Every placement](../hardware/collar/verification/models.csv)
 
 | Component side | Battery side |

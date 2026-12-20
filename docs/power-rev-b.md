@@ -1,5 +1,7 @@
 # Rev B power review
 
+**Ordering hold** · [GPS enable, LDO dropout and controller reset analysis](gnss-wake.md)
+
 [Converter circuit, efficiency sweep and GNSS amplifier options](regulator-and-gnss.md) · [Current schematic](collar-hierarchy.pdf#page=2) · [Review BOM](collar-bom.csv)
 
 **The new regulator supports the capacitor bank. The coin cell remains unqualified.** The modeled 16-hour middle case uses 33.61 mAh, leaving 11.89 mAh from a 65 mAh cell after a 30% reserve. A single stressful fix can still pull the rail below 2.70 V. A moderate electrical fault can exceed the cell's published discharge tests without triggering U201. Keep the prototype on a limited bench supply until both are resolved.
@@ -63,7 +65,7 @@ At 3.7 V / 2 Ω and 26.91 µF, the fast ramp reaches the imposed 300 mA cap for 
 
 ### Is a buck-boost necessary?
 
-**No, for a 3 V prototype with an early, measured shutdown point.** A buck-boost may recover usable capacity if low loaded voltage proves to be the dominant problem. It increases input current when the battery is weak. For a constant 216 mW load at **assumed 90% conversion efficiency**, current equals 216 mW divided by loaded cell voltage and efficiency.
+**The topology decision is open.** The [switch-on study](gnss-wake.md) found that weak cells can pull the LDO into dropout and the GPS below minimum voltage. A buck-boost may recover capacity if the cell can support the higher current. The comparison below assumes a fixed loaded voltage and 216 mW at 90% efficiency. The new study also includes voltage sag from source resistance.
 
 | Loaded battery | 4.2 V | 3.7 V | 3.3 V | 3.0 V | 2.75 V |
 | --- | ---: | ---: | ---: | ---: | ---: |

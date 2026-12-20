@@ -1,4 +1,4 @@
-"""Slice the original bench plate or --gauges locally. No printer/network calls."""
+"""Slice the original bench plate, --gauges or --revb locally. No printer/network calls."""
 import argparse
 import json
 import subprocess
@@ -12,9 +12,15 @@ APP=Path('/Applications/Flash Studio.app/Contents')
 SLICER=APP/'MacOS/Flash Studio'
 BASE=APP/'Resources/profiles/Flashforge'
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--gauges',action='store_true')
-gauges=parser.parse_args().gauges
+plates=parser.add_mutually_exclusive_group()
+plates.add_argument('--gauges',action='store_true')
+plates.add_argument('--revb',action='store_true')
+args=parser.parse_args()
+gauges=args.gauges
 NAME='coin-sizes.3mf' if gauges else 'rogi-bench.3mf'
+if args.revb:
+    ROOT=ROOT/'revb'
+    NAME='rogi-fit-5m-pro.3mf'
 def get(kind,name):
     values=json.loads((BASE/kind/(name+'.json')).read_text())
     parent=values.pop('inherits',None)
@@ -25,7 +31,7 @@ machine['printer_settings_id']=machine['name']
 process=get('process','0.12mm Fine @Flashforge AD5M Pro 0.4 Nozzle')
 process.update(initial_layer_print_height='0.24',wall_loops='4',enable_support='0',
                curr_bed_type='Textured PEI Plate',brim_type='no_brim',sparse_infill_density='15%')
-if gauges:
+if gauges or args.revb:
     process.update(layer_height='0.10',initial_layer_print_height='0.20',wall_loops='3')
 filament=get('filament','Flashforge Generic PLA')
 filament.update(instantiation='true',filament_settings_id=[filament['name']],filament_colour=['#408584'],
@@ -37,6 +43,8 @@ with tempfile.TemporaryDirectory() as temp:
     models=[str(ROOT/('bench-'+part+'.stl')) for part in ('cup','lid','board','cell-space')]
     if gauges:
         models=[str(ROOT/f'size-{size}.stl') for size in ('31.9x8.0','31.6x9.0','31.6x9.5')]
+    if args.revb:
+        models=[str(ROOT/(name+'.stl')) for name in ('cup','cap','board-gauge','rear-gauge','inert-coin')]
     cmd=[str(SLICER),'--debug','2','--orient','0','--arrange','1',
          '--load-settings',f'{work}/machine.json;{work}/process.json',
          '--load-filaments',str(work/'filament.json'),'--outputdir',str(work),
@@ -53,7 +61,7 @@ with tempfile.TemporaryDirectory() as temp:
         print({k:config[k] for k in ('printer_settings_id','layer_height','initial_layer_print_height','nozzle_diameter','filament_settings_id','wall_loops','curr_bed_type','enable_support')})
         assert config['printer_model']=='Flashforge Adventurer 5M Pro'
         assert config['nozzle_diameter']==['0.4']
-        assert abs(float(config['layer_height'])-(.10 if gauges else .12))<.0001
+        assert abs(float(config['layer_height'])-(.10 if gauges or args.revb else .12))<.0001
         assert config['filament_type'][0]=='PLA'
         plate=ElementTree.fromstring(z.read('Metadata/slice_info.config'))
         assert not plate.findall('.//warning'),str([a.attrib for a in plate.findall('.//warning')])
