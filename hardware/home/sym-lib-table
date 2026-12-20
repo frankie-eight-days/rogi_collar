@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+
+  (lib (name "RogiHome") (type "KiCad") (uri "${KIPRJMOD}/RogiHome.kicad_sym") (options "") (descr "")))

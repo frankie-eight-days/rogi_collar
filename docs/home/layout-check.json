@@ -1,0 +1,64 @@
+{
+  "before_pcb_sha256": "0833ddd1dbaf09a5ddd1ec6f0b81de1519a205d153bdecec401990ddf042ab4c",
+  "after_pcb_sha256": "8959a5332d889eb49c0dce5f6ba003589c3517cf5b24a4349696fe0396ce9509",
+  "kicad_version": "10.0.4",
+  "source": "Saved station E, after F.Silkscreen text update through Konnect",
+  "updated_text": [
+    "J1",
+    "J2",
+    "J4",
+    "3V3"
+  ],
+  "placement_csv_sha256": "c7b75d5f5a955d3f8b4cc3b36392a9293177cec01cad4e55e463600a0dcb2be5",
+  "all_87_positions_identical": true,
+  "mechanical_body_mm": [
+    66,
+    93,
+    43
+  ],
+  "plotted_svg_normalization": "KiCad single-layer board-area SVG, full holes. Exclude the title tag carrying the timestamp.",
+  "plots_sha256": {
+    "B.Cu": {
+      "before": "127b20debb024c51755c8394b2d3ed16db948bb8953364b6738b1131d9cdcf51",
+      "after": "127b20debb024c51755c8394b2d3ed16db948bb8953364b6738b1131d9cdcf51",
+      "match": true
+    },
+    "B.Silkscreen": {
+      "before": "1e43b04c68dea89a4dd339c7716f9fff2f24ea3b086547a0fb7867d0578c505c",
+      "after": "1e43b04c68dea89a4dd339c7716f9fff2f24ea3b086547a0fb7867d0578c505c",
+      "match": true
+    },
+    "F.Cu": {
+      "before": "204cf833665a4022b37a14ddb7e76c80c3789753128fc73a6c9469f2100cb1e3",
+      "after": "204cf833665a4022b37a14ddb7e76c80c3789753128fc73a6c9469f2100cb1e3",
+      "match": true
+    },
+    "F.Fab": {
+      "before": "044977efc0c83b4b8568b82a2e8085140ff71ce863f24cb18a9195d88f431319",
+      "after": "044977efc0c83b4b8568b82a2e8085140ff71ce863f24cb18a9195d88f431319",
+      "match": true
+    },
+    "F.Silkscreen": {
+      "before": "1fbca85d24b1da3f3c028ae1b7981f59024ca952e5ab12972320b553cad09843",
+      "after": "03a8e128d2f7e615efbef51ad5d8442fd69c9a6bcdb7200bfe3c66038395abed",
+      "match": false
+    },
+    "In1.Cu": {
+      "before": "4de8cd04994ec708df8f2800ee8fbdc4ffd5155398dc2eda562fd69ccf96f11d",
+      "after": "4de8cd04994ec708df8f2800ee8fbdc4ffd5155398dc2eda562fd69ccf96f11d",
+      "match": true
+    },
+    "In2.Cu": {
+      "before": "26369d75fa5cd15cb188a889d9d5f894a8f7066bc6812a5cd11bfdcab0542ed8",
+      "after": "26369d75fa5cd15cb188a889d9d5f894a8f7066bc6812a5cd11bfdcab0542ed8",
+      "match": true
+    }
+  },
+  "viewer": {
+    "component_references": 87,
+    "nets": 79,
+    "traces": 751,
+    "vias": 240,
+    "test": "Offline DOM exercise of component selection, net selection, functional groups, layer toggle, search, zoom and reset."
+  }
+}

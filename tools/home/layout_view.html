@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rogi Home • Rev E PCB explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8faf7;color:#132f3a;font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header,nav,.row{display:flex;gap:12px;align-items:center}header{background:#122d39;color:white;padding:15px 24px;justify-content:space-between}header strong{font-size:21px}header small{color:#9fe1cc;font-size:14px}nav{padding:9px 18px;border-bottom:1px solid #bfcfcd;flex-wrap:wrap;gap:4px}button,select,input{border:1px solid #bccfcc;background:white;border-radius:7px;color:inherit;padding:7px 11px;font:inherit;cursor:pointer;max-width:100%}input{cursor:text}nav button{border-color:transparent;background:none;font-size:14px}button:hover,button:focus-visible{background:#ddede9}button[aria-pressed=true]{background:#086965;color:white}.spacer{flex-grow:1}
+main{display:grid;grid-template-columns:minmax(0,1fr) 337px;height:calc(100dvh - 122px);min-height:545px}section{position:relative;overflow:hidden;background-color:#e6edec;background-image:radial-gradient(#c5d3d3 .95px,transparent 1px);background-size:16px 16px}svg{display:block;height:100%;width:100%;touch-action:none;cursor:grab;font-family:Arial,sans-serif}svg:active{cursor:grabbing}svg g[data-net],svg g[data-ref]{cursor:pointer}svg>g{display:none}svg>g.on{display:inline}svg .fade{opacity:.13}svg .hit path{stroke:#ffee5f}svg .hit circle,svg .hit rect{fill:#ffee5f}svg .part.hit text{fill:#102b3a}svg .part:hover rect{fill:#0a998a}#marker{pointer-events:none}aside{padding:17px 20px;overflow:auto;border-left:1px solid #bdcece}h2{font-size:19px;margin:6px 0 3px}h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#026360;margin:16px 0 6px}p{margin:5px 0 12px}label{display:block;margin:10px 0 5px;font-weight:600}select{width:100%}.row{gap:6px;flex-wrap:wrap}.row button{font-size:14px;padding:5px 9px}#lookup{width:100%}#hits{overflow-wrap:anywhere;font-size:14px}#hits button{padding:3px 7px;margin:2px;font-size:13px}#hits button b{color:#00695e}.sub{font-size:13px;color:#47606a}#key{padding:8px 12px;background:#122d39;color:white;position:absolute;top:12px;left:12px;font-size:13px;border-radius:6px;pointer-events:none;max-width:94%}hr{border:0;border-top:1px solid #ccd8d7;margin:16px 0}.part{transition:opacity .1s}#modes{display:flex;gap:3px;flex-wrap:wrap}code{font-size:12px}.tools button{min-width:36px;border-color:#bdd0cb;background:white}button:disabled{opacity:.5}#error{color:#8c370e}
+@media(max-width:900px){main{height:calc(100dvh - 160px);grid-template-columns:minmax(0,1fr) 268px}aside{padding:12px}#key{top:5px;left:5px;font-size:11px;padding:3px 6px}}@media(max-width:680px){main{display:block;height:auto}section{height:68dvh;min-height:370px}header{padding:12px;flex-wrap:wrap;gap:4px}header small{font-size:12px}nav{padding:6px}nav button{padding:5px 7px}aside{overflow:visible}#key{position:static;border-radius:0}svg{height:calc(100% - 22px)}}
+</style></head>
+<body>
+<header><strong>Rogi Home &nbsp; / &nbsp; Rev E</strong><small>40 × 60 mm &nbsp; · &nbsp; 4 layers &nbsp; · &nbsp; 82 fitted parts</small></header>
+<nav><div id="modes"></div><span class="spacer"></span><div class="row tools"><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div></nav>
+<main><section><svg id="board" viewBox="-3 -4 46 68" xmlns="http://www.w3.org/2000/svg" aria-label="Station layout, component side up. Drag to pan."><!--BOARD--><circle id="marker" cx="0" cy="0" r="2.4" fill="none" stroke="#db5b29" stroke-width=".17" visibility="hidden"/></svg><div id="key"></div></section>
+<aside><h2>Inspect the board</h2><div class="sub">Component side up throughout. USB-C is at the bottom. Scroll to zoom and drag to pan.</div>
+<form id="search"><label for="lookup">Find a component or net</label><input id="lookup" type="search" list="index" autocomplete="off" placeholder="U5, J4, USB_DP, LX1…" spellcheck="false"><datalist id="index"></datalist></form><div id="error" role="status"></div>
+<h3>Functional groups</h3><div class="row" id="blocks"></div>
+<label for="signal">Highlight a net</label><select id="signal"></select>
+<h3>Routing view</h3><div class="row" id="routeControls"></div>
+<div id="hits" aria-live="polite"></div>
+<hr><button id="reset">Reset view</button><p class="sub" id="caption"></p><p class="sub">KiCad source <code>BOARD_ID</code><br>Read-only layout review.</p></aside></main>
+<script>
+const data=/*DATA*/,el=id=>document.getElementById(id),board=el('board');
+const modes={positions:'Placement',routes:'Routing',FCu:'F.Cu',In1Cu:'In1 · GND',In2Cu:'In2 · 3V3',BCu:'B.Cu',FSilkscreen:'Front silk',BSilkscreen:'Back silk'};
+const nat=(a,b)=>a.localeCompare(b,undefined,{numeric:true}),refs=Object.keys(data.parts).sort(nat),nets=Object.keys(data.nets).sort(nat);
+let focusMode='',view,activeRef='',activeNet='',start=null,moved=false,which='Both';
+const chips={},routeButtons={},by=id=>Array.from(document.querySelectorAll(id));
+function button(where,text,fn){const a=document.createElement('button');a.textContent=text;a.onclick=fn;el(where).append(a);return a}
+function bounds(x=20,y=30,w=46,h=68){view={x:x-w/2,y:y-h/2,w,h};apply()}
+function apply(){board.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '))}
+function zoom(k,p){if((k<1&&view.w<3)||(k>1&&view.w>130))return;let {x,y,w,h}=view,at=p||{x:x+w/2,y:y+h/2};view={x:at.x+(x-at.x)*k,y:at.y+(y-at.y)*k,w:w*k,h:h*k};apply()}
+function local(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse())}
+function highlight(refs=[],net=''){
+  const visible=focusMode==='positions'?'#positions':'#routes';
+  by(visible+' [data-ref],'+visible+' [data-net]').forEach(n=>{
+    const match=net?n.dataset.net===net:refs.includes(n.dataset.ref);
+    n.classList.toggle('fade',!!(net||refs.length)&&!match);n.classList.toggle('hit',match)
+  });
+}
+function mode(id){
+  focusMode=id;
+  for(const [k,a] of Object.entries(chips)){el(k).classList.toggle('on',id===k);a.setAttribute('aria-pressed',String(id===k))}
+  el('caption').textContent=id==='positions'?'All footprints are located at KiCad coordinates. Colored bodies are simplified. Click a part to list its pads.':id==='routes'?'Traces and vias from the saved board. Pours hidden. Click a trace or pad. Net lengths sum all segments, including branches, and exclude vias.':'Filled copper and silkscreen views use the KiCad vector plots. Rear layers are seen through the component side.';
+  el('key').innerHTML=id==='routes'?'<span style="color:#ff8769">● Front</span> &nbsp; <span style="color:#67bfea">● Back</span> &nbsp; <span style="color:#ffce7b">● Pads</span>':modes[id];
+  const mk=el('marker');mk.setAttribute('visibility',activeRef&&id!=='positions'?'visible':'hidden');
+  if(id==='routes')highlight([],activeNet);
+  if(id==='positions')highlight(activeRef?[activeRef]:[]);
+}
+function reset(){activeNet='';activeRef='';el('signal').selectedIndex=0;el('hits').replaceChildren();el('error').textContent='';el('lookup').value='';bounds();layers('Both');mode('positions')}
+function header(title,line){const h=el('hits');h.replaceChildren();for(const [tag,txt] of [['h2',title],['p',line]]){const n=document.createElement(tag);n.textContent=txt;h.append(n)}el('error').textContent=''}
+function part(ref,center=true){
+  const p=data.parts[ref];activeNet='';activeRef=ref;el('signal').selectedIndex=0;el('lookup').value=ref;
+  el('marker').setAttribute('cx',p.x);el('marker').setAttribute('cy',p.y);
+  mode('positions');if(center)bounds(p.x,p.y,ref==='U1'?26:15,ref==='U1'?30:18);
+  header(ref+(p.name?' · '+p.name:''),p.value+'  ·  X '+p.x+' mm, Y '+p.y+' mm from top left. Rotation '+p.angle+'°.');
+  for(let [pin,net] of p.pads)button('hits',pin+'   '+net,()=>signal(net))
+}
+function signal(net){if(!net){reset();return}const d=data.nets[net];activeRef='';activeNet=net;el('lookup').value=net;el('signal').value=net;layers('Both');bounds();mode('routes');header(net,d.pins.length+' pads · '+d.vias+' vias · '+d.mm+' mm of track.');for(let pin of d.pins)button('hits',pin,()=>part(pin.split('.')[0]))}
+function layers(k){which=k;for(const a in routeButtons)routeButtons[a].setAttribute('aria-pressed',String(k===a));el('front').style.display=k==='Back'?'none':'';el('back').style.display=k==='Front'?'none':'';el('pads').style.display=k==='Back'?'none':''}
+function block(name,arr){reset();highlight(arr);header(name,'Select a reference to inspect its connections.');for(const r of arr)button('hits',r+'  '+(data.parts[r].name||data.parts[r].value),()=>part(r))}
+for(const id in modes)chips[id]=button('modes',modes[id],()=>mode(id));
+for(const [k,v] of Object.entries(data.blocks))button('blocks',k,()=>block(k,v));
+for(const name of ['Both','Front','Back'])routeButtons[name]=button('routeControls',name,()=>{mode('routes');layers(name)});
+el('signal').add(new Option('Choose a net…',''));for(const n of nets)el('signal').add(new Option(n,n));
+for(const n of refs.concat(nets))el('index').append(new Option(n,n));
+el('signal').onchange=e=>signal(e.target.value);
+function find(e){e.preventDefault();const q=el('lookup').value.trim().toLowerCase();if(!q){reset();return}
+ const r=refs.find(t=>t.toLowerCase()===q);if(r){part(r);return}
+ const n=nets.find(t=>t.toLowerCase()===q||t.split('/').pop().toLowerCase()===q);if(n){signal(n);return}
+ const result=refs.filter(r=>(r+' '+data.parts[r].name+' '+data.parts[r].value).toLowerCase().includes(q));
+ const sigs=nets.filter(n=>n.toLowerCase().includes(q));
+ if(result.length+sigs.length){header('Search results','Choose a part or signal.');result.forEach(r=>button('hits',r+' '+data.parts[r].value,()=>part(r)));sigs.forEach(n=>button('hits',n,()=>signal(n)))}
+ else el('error').textContent='No matching component or net.'}
+el('search').onsubmit=find;el('lookup').onchange=e=>{if(refs.includes(e.target.value)||nets.includes(e.target.value))find(e)};
+el('reset').onclick=reset;el('fit').onclick=()=>bounds();el('plus').onclick=()=>zoom(.7);el('out').onclick=()=>zoom(1/.7);
+board.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.14:1/1.14,local(e))},{passive:false});
+board.onpointerdown=e=>{start={mouse:local(e),target:e.target,sx:e.clientX,sy:e.clientY};moved=false;board.setPointerCapture(e.pointerId)};
+board.onpointermove=e=>{if(!start)return;const p=local(e);if(Math.hypot(e.clientX-start.sx,e.clientY-start.sy)>4)moved=true;
+if(moved){view.x+=start.mouse.x-p.x;view.y+=start.mouse.y-p.y;apply()}};
+board.onpointerup=e=>{if(!start)return;const a=start.target.closest('[data-ref],[data-net]');start=null;if(!moved&&a){if(a.dataset.net)signal(a.dataset.net);else if(a.dataset.ref)part(a.dataset.ref,false)}};
+board.onpointercancel=()=>{start=null};window.onkeydown=e=>{if(e.key==='Escape')reset()};reset();
+</script></body></html>

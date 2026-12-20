@@ -1,0 +1,57 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-20T12:43:38",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.4",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/7d04d9ec-368e-4ccb-ae27-c7bb35af69f7",
+            "violations": []
+        },
+        {
+            "path": "/Power/",
+            "uuid_path": "/7d04d9ec-368e-4ccb-ae27-c7bb35af69f7/c97b0984-e8ee-4e13-9670-efc5fa672aeb",
+            "violations": []
+        },
+        {
+            "path": "/Metering/",
+            "uuid_path": "/7d04d9ec-368e-4ccb-ae27-c7bb35af69f7/9d285a77-751d-4aad-9611-1709525552f1",
+            "violations": []
+        },
+        {
+            "path": "/Radio/",
+            "uuid_path": "/7d04d9ec-368e-4ccb-ae27-c7bb35af69f7/2a2c661b-5945-4293-a2ac-a6212dc40033",
+            "violations": []
+        },
+        {
+            "path": "/Field/",
+            "uuid_path": "/7d04d9ec-368e-4ccb-ae27-c7bb35af69f7/c8f9a873-eb5f-4767-9981-361dad0265b9",
+            "violations": []
+        }
+    ],
+    "source": "rogi-home.kicad_sch"
+}

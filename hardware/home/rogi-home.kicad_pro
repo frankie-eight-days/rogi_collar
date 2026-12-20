@@ -1,0 +1,154 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.127,
+        "min_hole_to_hole": 0.25,
+        "min_through_hole_diameter": 0.3,
+        "min_track_width": 0.13,
+        "min_via_diameter": 0.6
+      },
+      "track_widths": [
+        0.0,
+        0.16,
+        0.2,
+        0.25,
+        0.3,
+        0.36,
+        0.44,
+        0.5,
+        0.6
+      ],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.6,
+          "drill": 0.3
+        }
+      ]
+    }
+  },
+  "meta": {
+    "filename": "rogi-home.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.127,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Default",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "clearance": 0.127,
+        "name": "USB",
+        "priority": -1,
+        "track_width": 0.16,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "clearance": 0.127,
+        "name": "Power",
+        "priority": -1,
+        "track_width": 0.44,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "clearance": 0.127,
+        "name": "Sense",
+        "priority": -1,
+        "track_width": 0.16,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      }
+    ],
+    "meta": {
+      "version": 5
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "USB",
+        "pattern": "/USB_D*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VBUS*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/Radio/USB_D*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Metering/USB*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Metering/PANEL*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Metering/PACK"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Metering/BAT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Power/SYS_RAW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Power/VIN_CHG"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Power/LX*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Radio/USB_3V3"
+      },
+      {
+        "netclass": "Sense",
+        "pattern": "/Metering/BAT_SENSE"
+      },
+      {
+        "netclass": "Sense",
+        "pattern": "/Radio/CC*_ADC"
+      }
+    ]
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  }
+}

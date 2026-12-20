@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1480" viewBox="0 0 1920 1480">
+  <title>Rogi station E, 915 MHz antenna assembly</title>
+  <desc>Three CAD views show the snap plug and SMA socket, the roof seal and whip coupling, and the complete service loop above the radio.</desc>
+  <defs>
+    <style>
+      text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #102e34 }
+      .caps { font-size: 21px; font-weight: 700; letter-spacing: 3.2px; fill: #116d67 }
+      .title { font-size: 63px; font-weight: 700; letter-spacing: -1.6px }
+      .code { font-size: 23px; font-weight: 500; fill: #445d62 }
+      .bar { font-size: 23px; font-weight: 700; letter-spacing: 1.8px; fill: #e8f8f3 }
+      .lead { fill: none; stroke: #fefbf1; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round }
+      .num { font-size: 26px; font-weight: 700; text-anchor: middle; fill: #102a30 }
+      .label { font-size: 30px; font-weight: 700 }
+      .small { font-size: 24px; fill: #364f54 }
+      .note { font-size: 21px; fill: #40565c }
+    </style>
+    <g id="marker"><circle r="23.5" fill="#ffe19c" stroke="#142d37" stroke-width="2"/></g>
+    <g id="key"><circle r="21" fill="#104f53"/></g>
+    <g id="dot"><circle r="5.5" fill="#ffe19c" stroke="#17343b" stroke-width="2"/></g>
+    <g id="line"><path stroke="#c5d1ce" stroke-width="1.5" d="M0 0H1004"/></g>
+  </defs>
+  <rect width="1920" height="1480" fill="#f4f4ef"/>
+  <path fill="#10565a" d="M0 0H1920V11H0Z"/>
+  <text x="58" y="63" class="caps">ROGI   /   STATION E</text>
+  <text x="1862" y="63" class="caps" text-anchor="end">ASSEMBLY STUDY   /   915 MHz</text>
+  <text x="55" y="139" class="title">From the radio to the whip</text>
+  <text x="1862" y="117" class="code" text-anchor="end">Slinkdsco   ·   B0DPSB5F8R</text>
+  <text x="1862" y="147" class="code" text-anchor="end">50 Ω   ·   Standard SMA polarity</text>
+
+  <g transform="translate(56 185)">
+    <rect width="760" height="616" fill="#19363d"/>
+    <image xlink:href="pigtail.jpg" x="0" y="0" width="760" height="574" preserveAspectRatio="xMidYMid slice"/>
+    <text x="24" y="604" class="bar">100 mm PIGTAIL</text>
+    <path class="lead" d="M141 476H183L222 491"/>
+    <use xlink:href="#dot" x="222" y="491"/>
+    <use xlink:href="#marker" x="119" y="476"/><text x="119" y="485" class="num">1</text>
+    <path class="lead" d="M463 454H514L576 470"/>
+    <use xlink:href="#dot" x="576" y="470"/>
+    <use xlink:href="#marker" x="441" y="454"/><text x="441" y="463" class="num">2</text>
+  </g>
+  <g transform="translate(836 185)">
+    <rect width="1028" height="616" fill="#19363d"/>
+    <image xlink:href="bulkhead.jpg" x="0" y="0" width="1028" height="574" preserveAspectRatio="xMidYMid slice"/>
+    <text x="24" y="604" class="bar">ROOF CUTAWAY   /   WHIP REMOVED</text>
+    <path class="lead" d="M192 422H265L384 358"/>
+    <use xlink:href="#dot" x="384" y="358"/>
+    <use xlink:href="#marker" x="170" y="422"/><text x="170" y="431" class="num">3</text>
+    <path class="lead" d="M536 99H484L471 252"/>
+    <use xlink:href="#dot" x="471" y="252"/>
+    <use xlink:href="#marker" x="558" y="99"/><text x="558" y="108" class="num">4</text>
+    <path class="lead" d="M615 424H563L521 343"/>
+    <use xlink:href="#dot" x="521" y="343"/>
+    <use xlink:href="#marker" x="637" y="424"/><text x="637" y="433" class="num">5</text>
+    <path class="lead" d="M749 79H729L729 252"/>
+    <use xlink:href="#dot" x="729" y="252"/>
+    <use xlink:href="#marker" x="771" y="79"/><text x="771" y="88" class="num">6</text>
+  </g>
+  <g transform="translate(56 823)">
+    <rect width="760" height="615" fill="#19363d"/>
+    <image xlink:href="cable.jpg" width="760" height="570" preserveAspectRatio="xMidYMid slice"/>
+    <text x="24" y="602" class="bar">INSTALLED   /   E77 TO ROOF</text>
+    <path class="lead" d="M396 350H367L328 420"/>
+    <use xlink:href="#dot" x="328" y="420"/>
+    <use xlink:href="#marker" x="418" y="350"/><text x="418" y="359" class="num">1</text>
+    <path class="lead" d="M542 49H587L618 110"/>
+    <use xlink:href="#dot" x="618" y="110"/>
+    <use xlink:href="#marker" x="520" y="49"/><text x="520" y="58" class="num">2</text>
+  </g>
+  <g transform="translate(860 823)">
+    <g transform="translate(0 0)">
+      <use xlink:href="#key" x="22" y="29"/><text class="num" x="22" y="38" style="fill:white">1</text>
+      <text class="label" x="67" y="34">U.FL snap plug</text>
+      <text class="small" x="67" y="68">Confirm the E77 socket generation and RF selection before mating.</text>
+    </g>
+    <g transform="translate(0 87)">
+      <use xlink:href="#line"/><use xlink:href="#key" x="22" y="37"/><text class="num" x="22" y="46" style="fill:white">2</text>
+      <text class="label" x="67" y="41">SMA female bulkhead</text>
+      <text class="small" x="67" y="74">Look for external threads and a recessed center socket.</text>
+    </g>
+    <g transform="translate(0 179)">
+      <use xlink:href="#line"/><use xlink:href="#key" x="22" y="37"/><text class="num" x="22" y="46" style="fill:white">3</text>
+      <text class="label" x="67" y="41">Inside flats</text>
+      <text class="small" x="67" y="74">Hold the flats while tightening so the coax cannot twist.</text>
+    </g>
+    <g transform="translate(0 271)">
+      <use xlink:href="#line"/><use xlink:href="#key" x="22" y="37"/><text class="num" x="22" y="46" style="fill:white">4</text>
+      <text class="label" x="67" y="41">Seal against the roof</text>
+      <text class="small" x="67" y="74">A thin gasket sits outside the 2.4 mm wall. Keep threads clean.</text>
+    </g>
+    <g transform="translate(0 363)">
+      <use xlink:href="#line"/><use xlink:href="#key" x="22" y="37"/><text class="num" x="22" y="46" style="fill:white">5</text>
+      <text class="label" x="67" y="41">Washer and panel nut</text>
+      <text class="small" x="67" y="74">The trial stack leaves 5.5 mm of exposed thread. Check the actual kit.</text>
+    </g>
+    <g transform="translate(0 455)">
+      <use xlink:href="#line"/><use xlink:href="#key" x="22" y="37"/><text class="num" x="22" y="46" style="fill:white">6</text>
+      <text class="label" x="67" y="41">170 mm SMA male whip</text>
+      <text class="small" x="67" y="74">The center pin enters the socket. Confirm the nut seats fully.</text>
+    </g>
+    <g transform="translate(0 552)">
+      <use xlink:href="#line"/>
+      <text class="note" x="0" y="34">CAD illustrations. Connector details and seal dimensions are provisional.</text>
+      <text class="note" x="0" y="62">Verify fit on a wall coupon before printing the complete case.</text>
+    </g>
+  </g>
+</svg>

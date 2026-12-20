@@ -1,0 +1,17 @@
+(footprint "Power_2016"
+  (version 20240108)
+  (generator "konnect")
+  (layer "F.Cu")
+  (descr "")
+  (attr smd)
+  (pad "1" smd rect (at -1 0) (size 1.2 1.8) (layers "F.Cu" "F.Paste" "F.Mask")  )
+  (pad "2" smd rect (at 1 0) (size 1.2 1.8) (layers "F.Cu" "F.Paste" "F.Mask")  )
+  (fp_rect (start -1.7000 -1.0000) (end 1.7000 1.0000) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+  (fp_poly (pts (xy -1.0000 -0.4000) (xy -0.6000 -0.8000) (xy 1.0000 -0.8000) (xy 1.0000 0.8000) (xy -1.0000 0.8000)) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
+  (fp_text reference "REF**" (at 0.0000 -2.0000 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text value "Power_2016" (at 0.0000 2.0000 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (model "${KIPRJMOD}/RogiHome.3dshapes/Power_2016.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0)))
+)

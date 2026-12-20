@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="835" viewBox="0 0 1400 835">
+<rect width="1400" height="835" fill="#f8faf8"/>
+<text x="70" y="49" fill="#0a7076" font-size="16" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" text-anchor="start" letter-spacing="2.2">ROGI   /   HOME + FIELD</text>
+<text x="1320" y="49" fill="#0a7076" font-size="16" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="end" letter-spacing="2.0">MECHANICAL DRAFT    /    E</text>
+<text x="70" y="110" fill="#14393d" font-size="43" font-family="Helvetica Neue,Arial,sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Bottom edge and airflow</text>
+<text x="1320" y="107" fill="#14393d" font-size="19" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">Looking up from below    •    Dimensions in mm</text>
+<path d="M70,136 L1326,136" fill="none" stroke="#bbd2cf" stroke-width="1" stroke-linecap="round"/>
+<rect x="131.0" y="211.5" width="561.0" height="365.5" rx="7" fill="#e6f1ef" stroke="#0a7076" stroke-width="2.2"/>
+<rect x="116.55" y="211.5" width="589.9000000000001" height="45.900000000000006" rx="6" fill="#fcfcf8" stroke="#14393d" stroke-width="2.3"/>
+<rect x="391.95" y="157.10000000000002" width="180.2" height="54.400000000000006" rx="5" fill="#0a7076" stroke="none" stroke-width="1"/>
+<rect x="409.375" y="174.10000000000002" width="145.35000000000002" height="37.400000000000006" rx="3" fill="#14393d" stroke="none" stroke-width="1"/>
+<circle cx="258.5" cy="311.8" r="21.25" fill="#ffffff" stroke="#14393d" stroke-width="2.5"/>
+<rect x="358.8" y="299.6875" width="139.39999999999998" height="78.19999999999999" rx="15.3" fill="#ffffff" stroke="#14393d" stroke-width="2.5"/>
+<path d="M250.5,311.8 L266.5,311.8" fill="none" stroke="#0a7076" stroke-width="1.35" stroke-linecap="round"/>
+<path d="M258.5,303.8 L258.5,319.8" fill="none" stroke="#0a7076" stroke-width="1.35" stroke-linecap="round"/>
+<path d="M258.5,338.8 L258.5,518" fill="none" stroke="#0a7076" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="258.5" cy="536" r="16" fill="#0a7076" stroke="none" stroke-width="1"/>
+<text x="258.5" y="542" fill="#ffffff" font-size="15" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">01</text>
+<path d="M420.5,338.7875 L436.5,338.7875" fill="none" stroke="#0a7076" stroke-width="1.35" stroke-linecap="round"/>
+<path d="M428.5,330.7875 L428.5,346.7875" fill="none" stroke="#0a7076" stroke-width="1.35" stroke-linecap="round"/>
+<path d="M428.5,385.7875 L428.5,518" fill="none" stroke="#0a7076" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="428.5" cy="536" r="16" fill="#0a7076" stroke="none" stroke-width="1"/>
+<text x="428.5" y="542" fill="#ffffff" font-size="15" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">02</text>
+<path d="M131.0,581 L131.0,637" fill="none" stroke="#8aaba7" stroke-width="1" stroke-linecap="round"/>
+<path d="M127.0,635 L135.0,627" fill="none" stroke="#14393d" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M692.0,581 L692.0,637" fill="none" stroke="#8aaba7" stroke-width="1" stroke-linecap="round"/>
+<path d="M688.0,635 L696.0,627" fill="none" stroke="#14393d" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M131.0,631 L692.0,631" fill="none" stroke="#14393d" stroke-width="1.3" stroke-linecap="round"/>
+<text x="411.5" y="621" fill="#14393d" font-size="18" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">66</text>
+<path d="M62,211.5 L110,211.5" fill="none" stroke="#8aaba7" stroke-width="1" stroke-linecap="round"/>
+<path d="M67,215.5 L75,207.5" fill="none" stroke="#14393d" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M62,577.0 L110,577.0" fill="none" stroke="#8aaba7" stroke-width="1" stroke-linecap="round"/>
+<path d="M67,581.0 L75,573.0" fill="none" stroke="#14393d" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M71,211.5 L71,577.0" fill="none" stroke="#14393d" stroke-width="1.2" stroke-linecap="round"/>
+<text x="80" y="400.25" fill="#14393d" font-size="15" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">43</text>
+<text x="805" y="247" fill="#0a7076" font-size="18" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">01</text>
+<text x="852" y="247" fill="#14393d" font-size="27" font-family="Helvetica Neue,Arial,sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Solar cable</text>
+<text x="805" y="291" fill="#14393d" font-size="21" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Ø5.0 opening for a Ø4 cord</text>
+<text x="805" y="327" fill="#466966" font-size="18" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Centre  15, 31.2</text>
+<text x="805" y="430" fill="#0a7076" font-size="18" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">02</text>
+<text x="852" y="430" fill="#14393d" font-size="27" font-family="Helvetica Neue,Arial,sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">USB-C</text>
+<text x="805" y="474" fill="#14393d" font-size="21" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">16.4 × 9.2 opening with R1.8 corners</text>
+<text x="805" y="510" fill="#466966" font-size="18" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Centre  35, 28.025</text>
+<path d="M70,685 L1326,685" fill="none" stroke="#bbd2cf" stroke-width="1" stroke-linecap="round"/>
+<text x="70" y="730" fill="#14393d" font-size="22" font-family="Helvetica Neue,Arial,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Measure centres from the left and back faces of the tray. The shaded hood opens downward.</text>
+<text x="70" y="774" fill="#14393d" font-size="19" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Seal the solar entry or install a blanking plug. Check the actual USB cable overmould before printing a batch.</text>
+</svg>

@@ -1,0 +1,24 @@
+[
+  {
+    "plate": "rogi-home-5m-pro",
+    "parts": [
+      "tray",
+      "cover",
+      "deck",
+      "hood",
+      "pcb-gauge",
+      "pack-gauge",
+      "keeper",
+      "keeper",
+      "keeper",
+      "keeper"
+    ],
+    "warnings": [],
+    "estimates": [
+      "total layer number: 203",
+      "filament used [g] = 112.68",
+      "total filament used [g] = 112.68",
+      "estimated printing time (normal mode) = 3h 0m 47s"
+    ]
+  }
+]

@@ -1,0 +1,198 @@
+{
+  "revision": "E",
+  "units": "mm",
+  "datum": "Front face X right, Y toward whip, Z toward viewer. PCB origin is an offset from top left of tray. Board-local Y grows downward.",
+  "body": [
+    66,
+    93,
+    43
+  ],
+  "outer_with_lip_and_tether": [
+    69.4,
+    102,
+    49.4
+  ],
+  "corner_radius": 7.0,
+  "wall": 2.4,
+  "back": 5.4,
+  "lid": 2.4,
+  "lap_clearance": 0.35,
+  "lap_drop": 3.0,
+  "pcb": [
+    40,
+    60,
+    1.6
+  ],
+  "pcb_origin": [
+    12,
+    30,
+    24.8
+  ],
+  "pcb_corner_radius": 2.5,
+  "clamp_centers": [
+    [
+      3.65,
+      3.65
+    ],
+    [
+      36.35,
+      3.65
+    ],
+    [
+      3.65,
+      56.35
+    ],
+    [
+      36.35,
+      56.35
+    ]
+  ],
+  "clamp_post_dia": 6.2,
+  "hole_dia": 3.0,
+  "screw": "M2.5 x 6 mm pan head for PCB, M2.5 x 8 mm for lid and deck. Hand-tap 2.05 mm blind pilots.",
+  "closure_centers_cad": [
+    [
+      5.5,
+      6
+    ],
+    [
+      5.5,
+      87
+    ],
+    [
+      60.5,
+      87
+    ],
+    [
+      60.5,
+      6
+    ]
+  ],
+  "usb_center_pcb": [
+    23,
+    57.25
+  ],
+  "usb_center_z": 28.025,
+  "usb_opening": [
+    16.4,
+    9.2
+  ],
+  "solar_entry_xz": [
+    15,
+    31.2
+  ],
+  "solar_entry_dia": 5.0,
+  "antenna_center_xz": [
+    51.5,
+    30.1
+  ],
+  "antenna_hole_dia": 6.6,
+  "coax_length": 100,
+  "module_center_pcb": [
+    17,
+    13
+  ],
+  "module_size": [
+    14,
+    20,
+    2.8
+  ],
+  "module_pose": "Ebyte drawing rotated 180 deg, receptacle in upper right",
+  "ipx_center_pcb": [
+    21.7,
+    5.3
+  ],
+  "swd_center_pcb": [
+    4.5,
+    12.65
+  ],
+  "swd_rotation_deg": -90,
+  "rx_led_center_pcb": [
+    31.6,
+    24.2
+  ],
+  "tx_led_center_pcb": [
+    37,
+    24.2
+  ],
+  "light_rod_dia": 3.175,
+  "light_bore_dia": 3.45,
+  "light_rod_length": 14.9,
+  "j3_solar_center_pcb": [
+    4.2,
+    44
+  ],
+  "j4_battery_center_pcb": [
+    4.5,
+    23.5
+  ],
+  "j5_exp_center_pcb": [
+    33.25,
+    9.7
+  ],
+  "sht40_center_pcb": [
+    27.25,
+    3.7
+  ],
+  "lps22_center_pcb": [
+    31.3,
+    3.7
+  ],
+  "pack_max": [
+    31,
+    78,
+    9.3
+  ],
+  "pack_origin_cad": [
+    17.5,
+    7,
+    5.4
+  ],
+  "deck_bottom": 18.0,
+  "deck_base_thickness": 2.8,
+  "magnet_size": [
+    12,
+    3
+  ],
+  "magnet_centers_cad": [
+    [
+      24.8,
+      22
+    ],
+    [
+      24.8,
+      70
+    ],
+    [
+      41.2,
+      22
+    ],
+    [
+      41.2,
+      70
+    ]
+  ],
+  "tether_holes_cad": [
+    [
+      13,
+      96.2
+    ],
+    [
+      45,
+      96.2
+    ]
+  ],
+  "mount": {
+    "slot_centers_y": [
+      10.2,
+      82.2
+    ],
+    "slot_width": 6.0,
+    "slot_floor": 2.0,
+    "slot_height": 2.2,
+    "exit_radius": 1.1,
+    "pole_diameter": 76.2,
+    "band_width": 4.8,
+    "band_thickness": 1.3
+  }
+}

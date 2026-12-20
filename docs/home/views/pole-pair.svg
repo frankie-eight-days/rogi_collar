@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2180" height="1200" viewBox="0 0 2180 1200">
+  <title>Rogi Home on a 76.2 mm pole, overall and front detail</title>
+  <desc>CAD render of the 93 mm station with its full 915 MHz whip, two cable ties passing through the tray, and removable front cover.</desc>
+  <rect width="2180" height="1200" fill="#fcfbf7"/>
+  <image xlink:href="pole-full.jpg" width="759" height="1200" preserveAspectRatio="xMidYMid slice"/>
+  <image xlink:href="pole.jpg" x="769" width="1411" height="1200" preserveAspectRatio="xMidYMid slice"/>
+</svg>

@@ -1,0 +1,139 @@
+{
+  "revision": "E",
+  "mechanical_status": "Draft. Nominal fits only. No sample assembly, spray, printed tolerance or loading tests.",
+  "body_mm": [
+    66,
+    93,
+    43
+  ],
+  "outer_mm": [
+    69.4,
+    102,
+    49.4
+  ],
+  "tests": 6296,
+  "max_pack_mm": [
+    31,
+    78,
+    9.3
+  ],
+  "above_pack_mm": 3.3,
+  "tested_pack_growth_mm": 2.5,
+  "interferences": [],
+  "prints": {
+    "tray": {
+      "dimensions_mm": [
+        67.153,
+        100.577,
+        40.6
+      ],
+      "qty": 1,
+      "bed": "flat",
+      "triangles": 27604,
+      "sha256": "ad8e21ed481aa2cd36f83da27feb5927d8c16770ea2b1fd8bf0e07943dc33cbd"
+    },
+    "cover": {
+      "dimensions_mm": [
+        70.834,
+        99.734,
+        14.95
+      ],
+      "qty": 1,
+      "bed": "invert",
+      "triangles": 16456,
+      "sha256": "f0fc147ba845929c0a0aa399ee220efbc06898addcc422cf9c8fda6b9d722f25"
+    },
+    "deck": {
+      "dimensions_mm": [
+        51.5,
+        75.0,
+        6.8
+      ],
+      "qty": 1,
+      "bed": "flat",
+      "triangles": 5460,
+      "sha256": "63caef8039fe540810926a3fac8352395bcb62bac4e385e57e033353b597ab95"
+    },
+    "hood": {
+      "dimensions_mm": [
+        21.727,
+        14.727,
+        6.4
+      ],
+      "qty": 1,
+      "bed": "invert",
+      "triangles": 6676,
+      "sha256": "ef30f9a5085a3ee9b21387f94724a4c57078934e372175faadbfa9585ab58c4f"
+    },
+    "keeper": {
+      "dimensions_mm": [
+        15.32,
+        15.32,
+        1.05
+      ],
+      "qty": 4,
+      "bed": "flat",
+      "triangles": 416,
+      "sha256": "1ba21f1497520be8696c0445f7d4645b043d3b163cd610f4ace52bc4242acebd"
+    },
+    "pcb-gauge": {
+      "dimensions_mm": [
+        40.0,
+        60.0,
+        1.6
+      ],
+      "qty": 1,
+      "bed": "flat",
+      "triangles": 2140,
+      "sha256": "47502697d4631e64b42eb8916d6e2b14a1ae93fd52f6a28441d6ad96961c1bf6"
+    },
+    "pack-gauge": {
+      "dimensions_mm": [
+        31.0,
+        78.0,
+        9.3
+      ],
+      "qty": 1,
+      "bed": "flat",
+      "triangles": 444,
+      "sha256": "2da70dc57f1129c3a685449e42b6cae0c37b2fe2a573c51f9b57b0e0531d1c1c"
+    }
+  },
+  "coax_centerline_mm": 100.0,
+  "minimum_coax_radius_mm": 7.0,
+  "pole_od_mm": 76.2,
+  "closed_tie_centerline_mm": 269.729,
+  "slot_clear_width_height_mm": [
+    6.0,
+    2.2
+  ],
+  "slot_floor_roof_mm": [
+    2.0,
+    1.2
+  ],
+  "nominal_band_width_thickness_mm": [
+    4.8,
+    1.3
+  ],
+  "slot_centers_y_mm": [
+    10.2,
+    82.2
+  ],
+  "pcba_sha256": "632da86a14b6fe31e93f4db5e85f2c4db8f35c4775b66420a6f7216448e24d8d",
+  "components": 82,
+  "seat_offset": [
+    12.0,
+    63.0,
+    24.845
+  ],
+  "mount_checks": 432,
+  "feed_gauge_mm": [
+    5.4,
+    1.8
+  ],
+  "step_solids": 245,
+  "doc_components": 146,
+  "mounted_fcstd_sha256": "a451acc9183507dd76602014bdc5f22c5002ddd0199f9ef654616944c0533ec5",
+  "assembled_step_sha256": "6c4978bdee735ad367666ca6118e8866b91eeafa0c227e6e09b80473a9b07cc8",
+  "check_manifest": "fit-pairs.txt"
+}

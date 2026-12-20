@@ -1,0 +1,1289 @@
+{
+  "date": "2026-12-20",
+  "revision": "E",
+  "kicad": "10.0.4",
+  "scope": "Station schematic and library audit. Board and enclosure verified separately.",
+  "source_sha256": {
+    "docs/home/assembly.csv": "0fc9e69c8cabd33e354e2089b7215becdb7b020b23eae0243669ae5544b575cf",
+    "docs/home/erc.json": "ac6023ccc8ef5bb6b8435dbfb731a7e6a51507990d9c211af7ab41332220dabf",
+    "docs/home/schematic.pdf": "9cfce9c6051c35d0c2c3f4548bc65b3741324e32df344340a83e28bf38749ba2",
+    "docs/home/sheets/charge-input.png": "8e13a7d8241cf1ec58736fe912e27b8598d644a8cc8c2fc55fb4a0d4ff10b2b6",
+    "docs/home/sheets/ebyte-fig-3-1.png": "03df599840085766fe8b2fea791f8c5cfee21c0843ad49d8e4f167c29ee4d683",
+    "docs/home/sheets/field.png": "28c044df079a933a037743cbecb6ac8e1aa3cbb1d63fd11bc6fd867cefacc426",
+    "docs/home/sheets/ina-registers.png": "433e1f2b95e81e40c0bb32f9d879c5208dd2c1bab362640f332b3ddc20608a27",
+    "docs/home/sheets/meter.png": "78edd58d101f8be8c4670f77187c532b5bb16fdd2413d642060b0367c583bed3",
+    "docs/home/sheets/mux-block.png": "d7e15b956b1117eb5f465c358b6cfbec19d4821eb60873b28bbe63a3d7ebc086",
+    "docs/home/sheets/pinout.png": "c5350334414612bf3ddd440be12dad40046edff5c251fdd7ec798b5f897106c5",
+    "docs/home/sheets/power.png": "58bf1251a3eaa18a505e385a6d022a9c312badde062a2b92ef326947f7960ada",
+    "docs/home/sheets/radio.png": "ff5a646d667fc447f1db5801018da6713aef030ad628feb15461e4e604a32d02",
+    "docs/home/sheets/rogi-home.png": "14a678d3a40c013a5a57b626752deb91d0790f15170bacdaba4d0bd87b185517",
+    "docs/home/stock.jsonl": "6768e5b8ac7cee738d8d8de66f139f1ac8634f6298e660389bfe5206a5eaeef1",
+    "hardware/home/RogiHome.kicad_sym": "3577f339f06886d3652b043ec9a4ef46bcffa84961eac428163baf87b7972a93",
+    "hardware/home/RogiHome.pretty/BQ24074_RGT.kicad_mod": "88be402870c4ea3254f7d9a93e5758566566821fc3f578c2b65190a8a2b45841",
+    "hardware/home/RogiHome.pretty/E77-900M22S.kicad_mod": "77c1cc42254dcd751fe70dc756772bf25b2e1f0cd063d3b52d191cd49d836198",
+    "hardware/home/RogiHome.pretty/INA3221_RGV.kicad_mod": "fb21f817bf85496c28ff7dfef4d895143c0793df1d818c11b84f6be95edb3962",
+    "hardware/home/RogiHome.pretty/Power_2016.kicad_mod": "c4ba8710b9e00a1e34d55834f2c0e2a30c8d8acffdfd3fa4e6b84908958ae1bc",
+    "hardware/home/RogiHome.pretty/TPS63900_DSK.kicad_mod": "83bd3d38800d319ab5d33367bda5f6f8cfffaf880ba28785ca43bef78e925b72",
+    "hardware/home/RogiHome.pretty/TXU0202_DCU.kicad_mod": "1cd2c8d4ce16c27eed04340dcb2a1a95a6f8e284e73b9a3af2778288b5856428",
+    "hardware/home/RogiHome.pretty/TYPE-C-31-M-12.kicad_mod": "6bc6cf3cbe8bd224b1f87ffdc069adde47f9be3c67c673d0c2daac9e3ba60b52",
+    "hardware/home/field.kicad_sch": "9814944c68149ef63027bafba503db8a322d43f9640697091058b218aab83bc0",
+    "hardware/home/fp-lib-table": "843c766bf269718811ddd6b13814093c3aa1c71c8a31690cb18c14d5f14b0010",
+    "hardware/home/meter.kicad_sch": "948eed3ae905b84f455ae6008abaa1e6f5e8edb0a86142b19b748102862c5219",
+    "hardware/home/power.kicad_sch": "09d13aa2fb4d856e1002243237f85add412fb885246d62af186eb507b570ada0",
+    "hardware/home/radio.kicad_sch": "80d302a31aa50e3a8cd9325aaf380c15c628b372c31c68fa30311c39eb46218d",
+    "hardware/home/rogi-home.kicad_sch": "f4b5e6c5ef21579db642352182d9813a48f27ac045214db51f318f2722cb729d",
+    "hardware/home/sym-lib-table": "5fe9dac5ef947d4987643bf6ad08655a53c1dcb18f92ba70c29aa1bcac60210b"
+  },
+  "images": [
+    {
+      "page": 1,
+      "source": "mux-block.png",
+      "figure": "TI TPS2116 SLVSFG1A p.10 §7.2",
+      "size": [
+        2040,
+        928
+      ],
+      "rgb_sha256": "4c2053ea5737f641e4884c16545c6668ad04c3fb93593563151f18a0ae470353"
+    },
+    {
+      "page": 2,
+      "source": "charge-input.png",
+      "figure": "TI BQ24074 SLUS810N p.9 Table 7-2",
+      "size": [
+        1048,
+        368
+      ],
+      "rgb_sha256": "2cb2b67439a0326cc8bb527d1af53d2ac22590185c172c179ef6af368f323a06"
+    },
+    {
+      "page": 3,
+      "source": "ina-registers.png",
+      "figure": "TI INA3221 SBOS576C p.24 Table 8-1 rows 00 to 06",
+      "size": [
+        2028,
+        578
+      ],
+      "rgb_sha256": "b318c6a004ef0c967d0714f58e62c496faa46743a32fee398cc4bbc658459f9f"
+    },
+    {
+      "page": 4,
+      "source": "ebyte-fig-3-1.png",
+      "figure": "Ebyte E77-xxxM22S v1.2 printed p.7 §3.1",
+      "size": [
+        1000,
+        508
+      ],
+      "rgb_sha256": "a94ccec6cca84884dd980f1e242af91b5790363be1dab447757d07104fd6fbb5"
+    },
+    {
+      "page": 5,
+      "source": "pinout.png",
+      "figure": "Winbond W25Q128JV rev. J printed p.5 fig.1a",
+      "size": [
+        1939,
+        740
+      ],
+      "rgb_sha256": "4119c1d8786dcb8e65a3538e21451a62e02b9e17cb30db65cdbf212720ac28cf"
+    }
+  ],
+  "schematic_checks": {
+    "interfaces": {
+      "issue_count": 0,
+      "issues": []
+    },
+    "power": {
+      "validate_wire_connections": {
+        "floating_count": 0,
+        "floating_endpoints": [],
+        "valid": true
+      },
+      "validate_component_connections": {
+        "unconnected_count": 0,
+        "unconnected_pins": [],
+        "valid": true
+      },
+      "find_shorted_nets": {
+        "short_count": 0,
+        "shorts": []
+      },
+      "check_schematic_overlaps": {
+        "bounds_resolved": 58,
+        "bounds_unresolved": [],
+        "overlap_count": 0,
+        "overlaps": []
+      },
+      "find_orphan_items": {
+        "orphan_count": 0,
+        "orphans": [],
+        "tolerance": 0.05
+      }
+    },
+    "meter": {
+      "validate_wire_connections": {
+        "floating_count": 0,
+        "floating_endpoints": [],
+        "valid": true
+      },
+      "validate_component_connections": {
+        "unconnected_count": 0,
+        "unconnected_pins": [],
+        "valid": true
+      },
+      "find_shorted_nets": {
+        "short_count": 0,
+        "shorts": []
+      },
+      "check_schematic_overlaps": {
+        "bounds_resolved": 39,
+        "bounds_unresolved": [],
+        "overlap_count": 0,
+        "overlaps": []
+      },
+      "find_orphan_items": {
+        "orphan_count": 0,
+        "orphans": [],
+        "tolerance": 0.05
+      }
+    },
+    "radio": {
+      "validate_wire_connections": {
+        "floating_count": 0,
+        "floating_endpoints": [],
+        "valid": true
+      },
+      "validate_component_connections": {
+        "unconnected_count": 0,
+        "unconnected_pins": [],
+        "valid": true
+      },
+      "find_shorted_nets": {
+        "short_count": 0,
+        "shorts": []
+      },
+      "check_schematic_overlaps": {
+        "bounds_resolved": 46,
+        "bounds_unresolved": [],
+        "overlap_count": 0,
+        "overlaps": []
+      },
+      "find_orphan_items": {
+        "orphan_count": 0,
+        "orphans": [],
+        "tolerance": 0.05
+      }
+    },
+    "field": {
+      "validate_wire_connections": {
+        "floating_count": 0,
+        "floating_endpoints": [],
+        "valid": true
+      },
+      "validate_component_connections": {
+        "unconnected_count": 0,
+        "unconnected_pins": [],
+        "valid": true
+      },
+      "find_shorted_nets": {
+        "short_count": 0,
+        "shorts": []
+      },
+      "check_schematic_overlaps": {
+        "bounds_resolved": 23,
+        "bounds_unresolved": [],
+        "overlap_count": 0,
+        "overlaps": []
+      },
+      "find_orphan_items": {
+        "orphan_count": 0,
+        "orphans": [],
+        "tolerance": 0.05
+      }
+    },
+    "rogi-home": {
+      "validate_wire_connections": {
+        "floating_count": 0,
+        "floating_endpoints": [],
+        "valid": true
+      },
+      "validate_component_connections": {
+        "unconnected_count": 0,
+        "unconnected_pins": [],
+        "valid": true
+      },
+      "find_shorted_nets": {
+        "short_count": 0,
+        "shorts": []
+      },
+      "check_schematic_overlaps": {
+        "bounds_resolved": 1,
+        "bounds_unresolved": [],
+        "overlap_count": 0,
+        "overlaps": []
+      },
+      "find_orphan_items": {
+        "orphan_count": 0,
+        "orphans": [],
+        "tolerance": 0.05
+      }
+    }
+  },
+  "erc_ignored": [
+    {
+      "description": "Global label only appears once in the schematic",
+      "key": "single_global_label"
+    },
+    {
+      "description": "Four connection points are joined together",
+      "key": "four_way_junction"
+    },
+    {
+      "description": "SPICE model issue",
+      "key": "simulation_model_issue"
+    },
+    {
+      "description": "Assigned footprint doesn't match footprint filters",
+      "key": "footprint_filter"
+    }
+  ],
+  "wired_nets": {
+    "+3V3": [
+      "C14.1",
+      "C15.1",
+      "C20.1",
+      "C22.1",
+      "C23.1",
+      "C24.1",
+      "C5.1",
+      "C6.1",
+      "C8.1",
+      "J2.1",
+      "J5.1",
+      "R15.1",
+      "R16.1",
+      "R22.1",
+      "R30.1",
+      "R31.1",
+      "R32.1",
+      "R33.1",
+      "R34.1",
+      "R5.1",
+      "U1.28",
+      "U11.3",
+      "U12.1",
+      "U12.10",
+      "U12.6",
+      "U13.8",
+      "U4.7",
+      "U6.6",
+      "U9.16",
+      "U9.4"
+    ],
+    "/Field/EXT_IO": [
+      "J5.5",
+      "U1.18"
+    ],
+    "/Field/IO2": [
+      "R33.2",
+      "U13.3"
+    ],
+    "/Field/IO3": [
+      "R34.2",
+      "U13.7"
+    ],
+    "/Field/LOG_CS_N": [
+      "R32.2",
+      "U1.11",
+      "U13.1"
+    ],
+    "/Field/LOG_MISO": [
+      "U1.20",
+      "U13.2"
+    ],
+    "/Field/LOG_MOSI": [
+      "U1.19",
+      "U13.5"
+    ],
+    "/Field/LOG_SCK": [
+      "U1.12",
+      "U13.6"
+    ],
+    "/Metering/BAT": [
+      "C11.1",
+      "R29.2",
+      "U5.2",
+      "U5.3",
+      "U9.1"
+    ],
+    "/Metering/BAT_SENSE": [
+      "C9.1",
+      "R6.2",
+      "R7.1",
+      "U1.23"
+    ],
+    "/Metering/PACK": [
+      "C21.1",
+      "J4.1",
+      "R29.1",
+      "R6.1",
+      "U10.2",
+      "U10.3",
+      "U9.2"
+    ],
+    "/Metering/PANEL_5V": [
+      "C17.1",
+      "R28.2",
+      "U8.6",
+      "U9.14"
+    ],
+    "/Metering/PANEL_RAW": [
+      "J3.1",
+      "R28.1",
+      "U9.15"
+    ],
+    "/Metering/TS": [
+      "J4.2",
+      "U5.1"
+    ],
+    "/Metering/USB_5V": [
+      "C1.1",
+      "C16.1",
+      "R20.1",
+      "R27.2",
+      "U3.1",
+      "U3.3",
+      "U8.3",
+      "U8.5",
+      "U9.11"
+    ],
+    "/Metering/USB_PROT": [
+      "C19.1",
+      "R27.1",
+      "U7.6",
+      "U9.12"
+    ],
+    "/Power/CE_N": [
+      "Q1.3",
+      "R11.2",
+      "U5.4"
+    ],
+    "/Power/CFG3": [
+      "R10.1",
+      "U6.5"
+    ],
+    "/Power/CHG_EN": [
+      "R23.1",
+      "U1.7"
+    ],
+    "/Power/CHG_EN1": [
+      "R17.1",
+      "U1.8",
+      "U5.6"
+    ],
+    "/Power/CHG_EN2": [
+      "Q3.1",
+      "R18.1",
+      "U1.16",
+      "U5.5"
+    ],
+    "/Power/CHG_N": [
+      "R16.2",
+      "U1.6",
+      "U5.9"
+    ],
+    "/Power/GATE": [
+      "Q1.1",
+      "Q2.3",
+      "R23.2",
+      "R24.1"
+    ],
+    "/Power/LX1": [
+      "L1.1",
+      "U6.9"
+    ],
+    "/Power/LX2": [
+      "L1.2",
+      "U6.7"
+    ],
+    "/Power/PGOOD_N": [
+      "R15.2",
+      "U1.26",
+      "U5.7"
+    ],
+    "/Power/PR1": [
+      "R20.2",
+      "R21.1",
+      "U8.4"
+    ],
+    "/Power/SYS_RAW": [
+      "C12.1",
+      "C13.1",
+      "U5.10",
+      "U5.11",
+      "U6.1",
+      "U6.10"
+    ],
+    "/Power/USB_HOLD": [
+      "Q2.1",
+      "Q3.3",
+      "R25.2",
+      "R26.1"
+    ],
+    "/Power/USB_SELECTED": [
+      "R22.2",
+      "U1.22",
+      "U8.8"
+    ],
+    "/Power/VIN_CHG": [
+      "C10.1",
+      "R11.1",
+      "U5.13",
+      "U8.2",
+      "U8.7"
+    ],
+    "/Radio/BRIDGE_RX": [
+      "U2.3",
+      "U4.4"
+    ],
+    "/Radio/BRIDGE_TX": [
+      "U2.2",
+      "U4.5"
+    ],
+    "/Radio/CC1": [
+      "J1.A5",
+      "R12.1",
+      "R2.1"
+    ],
+    "/Radio/CC1_ADC": [
+      "R12.2",
+      "U1.21"
+    ],
+    "/Radio/CC2": [
+      "J1.B5",
+      "R1.1",
+      "R13.1"
+    ],
+    "/Radio/CC2_ADC": [
+      "R13.2",
+      "U1.25"
+    ],
+    "/Radio/LED_A": [
+      "D1.2",
+      "R3.2"
+    ],
+    "/Radio/NRST": [
+      "J2.3",
+      "U1.17"
+    ],
+    "/Radio/RX_ACTIVE": [
+      "R3.1",
+      "U1.2"
+    ],
+    "/Radio/SWCLK": [
+      "J2.4",
+      "U1.30"
+    ],
+    "/Radio/SWDIO": [
+      "J2.2",
+      "U1.29"
+    ],
+    "/Radio/SWO": [
+      "J2.6",
+      "U1.1"
+    ],
+    "/Radio/TX_ACTIVE": [
+      "R4.1",
+      "U1.3"
+    ],
+    "/Radio/TX_LED_A": [
+      "D3.2",
+      "R4.2"
+    ],
+    "/Radio/UART_RX": [
+      "R5.2",
+      "U1.10",
+      "U4.8"
+    ],
+    "/Radio/UART_TX": [
+      "U1.9",
+      "U4.1"
+    ],
+    "/Radio/USB_3V3": [
+      "C2.1",
+      "C3.1",
+      "C4.1",
+      "C7.1",
+      "U2.16",
+      "U2.4",
+      "U3.5",
+      "U4.3",
+      "U4.6"
+    ],
+    "/Radio/USB_DM": [
+      "D2.3",
+      "D2.4",
+      "J1.A7",
+      "J1.B7",
+      "U2.6"
+    ],
+    "/Radio/USB_DP": [
+      "D2.1",
+      "D2.6",
+      "J1.A6",
+      "J1.B6",
+      "U2.5"
+    ],
+    "/SCL": [
+      "J5.3",
+      "R30.2",
+      "U1.4",
+      "U10.7",
+      "U11.2",
+      "U12.2",
+      "U9.6"
+    ],
+    "/SDA": [
+      "J5.4",
+      "R31.2",
+      "U1.5",
+      "U10.8",
+      "U11.1",
+      "U12.4",
+      "U9.7"
+    ],
+    "/VBUS": [
+      "C18.1",
+      "D2.5",
+      "J1.A4",
+      "J1.A9",
+      "J1.B4",
+      "J1.B9",
+      "R25.1",
+      "U7.1",
+      "U7.3"
+    ],
+    "GND": [
+      "C1.2",
+      "C10.2",
+      "C11.2",
+      "C12.2",
+      "C13.2",
+      "C14.2",
+      "C15.2",
+      "C16.2",
+      "C17.2",
+      "C18.2",
+      "C19.2",
+      "C2.2",
+      "C20.2",
+      "C21.2",
+      "C22.2",
+      "C23.2",
+      "C24.2",
+      "C3.2",
+      "C4.2",
+      "C5.2",
+      "C6.2",
+      "C7.2",
+      "C8.2",
+      "C9.2",
+      "D1.1",
+      "D2.2",
+      "D3.1",
+      "J1.A1",
+      "J1.A12",
+      "J1.B1",
+      "J1.B12",
+      "J1.SH",
+      "J2.5",
+      "J3.2",
+      "J4.3",
+      "J5.2",
+      "Q1.2",
+      "Q2.2",
+      "Q3.2",
+      "R1.2",
+      "R10.2",
+      "R14.2",
+      "R17.2",
+      "R18.2",
+      "R19.2",
+      "R2.2",
+      "R21.2",
+      "R24.2",
+      "R26.2",
+      "R7.2",
+      "R8.2",
+      "R9.2",
+      "U1.13",
+      "U1.15",
+      "U1.27",
+      "U10.1",
+      "U10.4",
+      "U10.6",
+      "U10.9",
+      "U11.4",
+      "U12.3",
+      "U12.5",
+      "U12.8",
+      "U12.9",
+      "U13.4",
+      "U2.1",
+      "U2.15",
+      "U3.2",
+      "U4.2",
+      "U5.17",
+      "U5.8",
+      "U6.11",
+      "U6.2",
+      "U6.3",
+      "U6.4",
+      "U6.8",
+      "U7.2",
+      "U8.1",
+      "U9.17",
+      "U9.3",
+      "U9.5"
+    ],
+    "Net-(U5-ILIM)": [
+      "R8.1",
+      "U5.12"
+    ],
+    "Net-(U5-ISET)": [
+      "R9.1",
+      "U5.16"
+    ],
+    "Net-(U5-TMR)": [
+      "R14.1",
+      "U5.14"
+    ],
+    "Net-(U7-ILIM)": [
+      "R19.1",
+      "U7.5"
+    ]
+  },
+  "no_connects": {
+    "unconnected-(J1-SBU1-PadA8)": "J1.A8",
+    "unconnected-(J1-SBU2-PadB8)": "J1.B8",
+    "unconnected-(U1-ANT-Pad14)": "U1.14",
+    "unconnected-(U1-PB0/TCXO-Pad24)": "U1.24",
+    "unconnected-(U10-~{ALRT}-Pad5)": "U10.5",
+    "unconnected-(U12-INT-Pad7)": "U12.7",
+    "unconnected-(U2-CTS#-Pad9)": "U2.9",
+    "unconnected-(U2-DCD#-Pad12)": "U2.12",
+    "unconnected-(U2-DSR#-Pad10)": "U2.10",
+    "unconnected-(U2-DTR#-Pad13)": "U2.13",
+    "unconnected-(U2-NC-Pad7)": "U2.7",
+    "unconnected-(U2-OUT#-Pad8)": "U2.8",
+    "unconnected-(U2-RI#-Pad11)": "U2.11",
+    "unconnected-(U2-RTS#-Pad14)": "U2.14",
+    "unconnected-(U3-NC-Pad4)": "U3.4",
+    "unconnected-(U5-ITERM-Pad15)": "U5.15",
+    "unconnected-(U7-~{FAULT}-Pad4)": "U7.4",
+    "unconnected-(U9-CRIT-Pad9)": "U9.9",
+    "unconnected-(U9-PV-Pad10)": "U9.10",
+    "unconnected-(U9-TC-Pad13)": "U9.13",
+    "unconnected-(U9-WARN-Pad8)": "U9.8"
+  },
+  "fitted": {
+    "C10": {
+      "value": "4u7",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "LCSC": "C1779",
+      "MPN": "CL21A475KAQNNNE",
+      "source": "https://www.lcsc.com/datasheet/C1779.pdf"
+    },
+    "C11": {
+      "value": "22u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "LCSC": "C2762594",
+      "MPN": "CL10A226MO7JZNC",
+      "source": "https://www.lcsc.com/datasheet/C2762594.pdf"
+    },
+    "C12": {
+      "value": "22u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "LCSC": "C2762594",
+      "MPN": "CL10A226MO7JZNC",
+      "source": "https://www.lcsc.com/datasheet/C2762594.pdf"
+    },
+    "C13": {
+      "value": "22u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "LCSC": "C2762594",
+      "MPN": "CL10A226MO7JZNC",
+      "source": "https://www.lcsc.com/datasheet/C2762594.pdf"
+    },
+    "C14": {
+      "value": "22u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "LCSC": "C2762594",
+      "MPN": "CL10A226MO7JZNC",
+      "source": "https://www.lcsc.com/datasheet/C2762594.pdf"
+    },
+    "C15": {
+      "value": "22u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "LCSC": "C2762594",
+      "MPN": "CL10A226MO7JZNC",
+      "source": "https://www.lcsc.com/datasheet/C2762594.pdf"
+    },
+    "C16": {
+      "value": "1u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "LCSC": "C15849",
+      "MPN": "CL10A105KB8NNNC",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
+    },
+    "C17": {
+      "value": "1u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "LCSC": "C15849",
+      "MPN": "CL10A105KB8NNNC",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
+    },
+    "L1": {
+      "value": "2u2",
+      "footprint": "RogiHome:Power_2016",
+      "LCSC": "C337893",
+      "MPN": "DFE201612E-2R2M=P2",
+      "source": "https://www.lcsc.com/datasheet/C337893.pdf"
+    },
+    "Q1": {
+      "value": "AO3400A",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "LCSC": "C20917",
+      "MPN": "AO3400A",
+      "source": "https://www.aosmd.com/res/datasheets/AO3400A.pdf"
+    },
+    "Q2": {
+      "value": "AO3400A",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "LCSC": "C20917",
+      "MPN": "AO3400A",
+      "source": "https://www.aosmd.com/res/datasheets/AO3400A.pdf"
+    },
+    "Q3": {
+      "value": "AO3400A",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "LCSC": "C20917",
+      "MPN": "AO3400A",
+      "source": "https://www.aosmd.com/res/datasheets/AO3400A.pdf"
+    },
+    "R8": {
+      "value": "2k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "LCSC": "C22975",
+      "MPN": "0603WAF2001T5E",
+      "source": "https://www.lcsc.com/datasheet/C22975.pdf"
+    },
+    "R9": {
+      "value": "1k50",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "LCSC": "C22843",
+      "MPN": "0603WAF1501T5E",
+      "source": "https://www.lcsc.com/datasheet/C22843.pdf"
+    },
+    "R10": {
+      "value": "16k2",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "LCSC": "C22885",
+      "MPN": "0603WAF1622T5E",
+      "source": "https://www.lcsc.com/datasheet/C22885.pdf"
+    },
+    "R11": {
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25744",
+      "MPN": "0402WGF1002TCE",
+      "source": "https://www.lcsc.com/datasheet/C25744.pdf"
+    },
+    "R14": {
+      "value": "68k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "LCSC": "C23231",
+      "MPN": "0603WAF6802T5E",
+      "source": "https://www.lcsc.com/datasheet/C23231.pdf"
+    },
+    "R15": {
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25744",
+      "MPN": "0402WGF1002TCE",
+      "source": "https://www.lcsc.com/datasheet/C25744.pdf"
+    },
+    "R16": {
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25744",
+      "MPN": "0402WGF1002TCE",
+      "source": "https://www.lcsc.com/datasheet/C25744.pdf"
+    },
+    "R17": {
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25741",
+      "MPN": "0402WGF1003TCE",
+      "source": "https://www.lcsc.com/datasheet/C25741.pdf"
+    },
+    "R18": {
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25741",
+      "MPN": "0402WGF1003TCE",
+      "source": "https://www.lcsc.com/datasheet/C25741.pdf"
+    },
+    "R20": {
+      "value": "27k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25771",
+      "MPN": "0402WGF2702TCE",
+      "source": "https://www.lcsc.com/datasheet/C25771.pdf"
+    },
+    "R21": {
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25744",
+      "MPN": "0402WGF1002TCE",
+      "source": "https://www.lcsc.com/datasheet/C25744.pdf"
+    },
+    "R22": {
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25744",
+      "MPN": "0402WGF1002TCE",
+      "source": "https://www.lcsc.com/datasheet/C25744.pdf"
+    },
+    "R23": {
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25744",
+      "MPN": "0402WGF1002TCE",
+      "source": "https://www.lcsc.com/datasheet/C25744.pdf"
+    },
+    "R24": {
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25741",
+      "MPN": "0402WGF1003TCE",
+      "source": "https://www.lcsc.com/datasheet/C25741.pdf"
+    },
+    "R25": {
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25744",
+      "MPN": "0402WGF1002TCE",
+      "source": "https://www.lcsc.com/datasheet/C25744.pdf"
+    },
+    "R26": {
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25741",
+      "MPN": "0402WGF1003TCE",
+      "source": "https://www.lcsc.com/datasheet/C25741.pdf"
+    },
+    "U5": {
+      "value": "BQ24074RGTR",
+      "footprint": "RogiHome:BQ24074_RGT",
+      "LCSC": "C54313",
+      "MPN": "BQ24074RGTR",
+      "source": "https://www.ti.com/lit/ds/symlink/bq24074.pdf"
+    },
+    "U6": {
+      "value": "TPS63900DSKR",
+      "footprint": "RogiHome:TPS63900_DSK",
+      "LCSC": "C1518762",
+      "MPN": "TPS63900DSKR",
+      "source": "https://www.ti.com/lit/ds/symlink/tps63900.pdf"
+    },
+    "U8": {
+      "value": "TPS2116DRLR",
+      "footprint": "Package_TO_SOT_SMD:SOT-583-8",
+      "LCSC": "C3235557",
+      "MPN": "TPS2116DRLR",
+      "source": "https://www.ti.com/lit/ds/symlink/tps2116.pdf"
+    },
+    "C1": {
+      "value": "1u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "LCSC": "C15849",
+      "MPN": "CL10A105KB8NNNC",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
+    },
+    "C2": {
+      "value": "1u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "LCSC": "C15849",
+      "MPN": "CL10A105KB8NNNC",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
+    },
+    "C9": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "C18": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "C19": {
+      "value": "1u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "LCSC": "C15849",
+      "MPN": "CL10A105KB8NNNC",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849"
+    },
+    "C20": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "C21": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "J3": {
+      "value": "BM02B-SRSS-TB",
+      "footprint": "Connector_JST:JST_SH_BM02B-SRSS-TB_1x02-1MP_P1.00mm_Vertical",
+      "LCSC": "C160388",
+      "MPN": "BM02B-SRSS-TB(LF)(SN)",
+      "source": "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
+    },
+    "J4": {
+      "value": "BM03B-SRSS-TB",
+      "footprint": "Connector_JST:JST_SH_BM03B-SRSS-TB_1x03-1MP_P1.00mm_Vertical",
+      "LCSC": "C160389",
+      "MPN": "BM03B-SRSS-TB(LF)(SN)",
+      "source": "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
+    },
+    "R6": {
+      "value": "1M",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C26083",
+      "MPN": "0402WGF1004TCE",
+      "source": "https://www.lcsc.com/datasheet/C26083.pdf"
+    },
+    "R7": {
+      "value": "1M",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C26083",
+      "MPN": "0402WGF1004TCE",
+      "source": "https://www.lcsc.com/datasheet/C26083.pdf"
+    },
+    "R19": {
+      "value": "24k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "LCSC": "C23352",
+      "MPN": "0603WAF2402T5E",
+      "source": "https://www.lcsc.com/datasheet/C23352.pdf"
+    },
+    "R27": {
+      "value": "100m",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "LCSC": "C25334",
+      "MPN": "1206W4F100LT5E",
+      "source": "https://www.lcsc.com/datasheet/C25334.pdf"
+    },
+    "R28": {
+      "value": "100m",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "LCSC": "C25334",
+      "MPN": "1206W4F100LT5E",
+      "source": "https://www.lcsc.com/datasheet/C25334.pdf"
+    },
+    "R29": {
+      "value": "100m",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "LCSC": "C25334",
+      "MPN": "1206W4F100LT5E",
+      "source": "https://www.lcsc.com/datasheet/C25334.pdf"
+    },
+    "U3": {
+      "value": "ME6211C33M5G-N",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "LCSC": "C82942",
+      "MPN": "ME6211C33M5G-N",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/d15331d096a848ac81a26b001a32d4e3.pdf?productCode=C82942"
+    },
+    "U7": {
+      "value": "TPS2553DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "LCSC": "C55266",
+      "MPN": "TPS2553DBVR",
+      "source": "https://www.ti.com/lit/ds/symlink/tps2553.pdf"
+    },
+    "U9": {
+      "value": "INA3221AIRGVR",
+      "footprint": "RogiHome:INA3221_RGV",
+      "LCSC": "C181255",
+      "MPN": "INA3221AIRGVR",
+      "source": "https://www.ti.com/lit/ds/symlink/ina3221.pdf"
+    },
+    "U10": {
+      "value": "MAX17048G+T10",
+      "footprint": "Package_DFN_QFN:TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm",
+      "LCSC": "C2682616",
+      "MPN": "MAX17048G+T10",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/max17048-max17049.pdf"
+    },
+    "C3": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "C4": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "C5": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "C6": {
+      "value": "4u7",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "LCSC": "C19666",
+      "MPN": "CL10A475KO8NNNC",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C19666"
+    },
+    "C7": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "C8": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "D1": {
+      "value": "Green",
+      "footprint": "LED_SMD:LED_0805_2012Metric",
+      "LCSC": "C2297",
+      "MPN": "KT-0805G",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/de342fde3322df0797012cd7a04e2194.pdf?productCode=C2297"
+    },
+    "D2": {
+      "value": "USBLC6-2SC6",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "LCSC": "C7519",
+      "MPN": "USBLC6-2SC6",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/0d3a2ab954b34651a0695e7ccf534db0.pdf?productCode=C7519"
+    },
+    "D3": {
+      "value": "Yellow",
+      "footprint": "LED_SMD:LED_0805_2012Metric",
+      "LCSC": "C2296",
+      "MPN": "KT-0805Y",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/3f6a14f9ea2fc39f6e05d2ab0fa53e2b.pdf?productCode=C2296"
+    },
+    "J1": {
+      "value": "TYPE-C-31-M-12",
+      "footprint": "RogiHome:TYPE-C-31-M-12",
+      "LCSC": "C165948",
+      "MPN": "TYPE-C-31-M-12",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf?productCode=C165948"
+    },
+    "R1": {
+      "value": "5k1",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25905",
+      "MPN": "0402WGF5101TCE",
+      "source": "https://www.lcsc.com/datasheet/C25905.pdf"
+    },
+    "R2": {
+      "value": "5k1",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25905",
+      "MPN": "0402WGF5101TCE",
+      "source": "https://www.lcsc.com/datasheet/C25905.pdf"
+    },
+    "R3": {
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C11702",
+      "MPN": "0402WGF1001TCE",
+      "source": "https://www.lcsc.com/datasheet/C11702.pdf"
+    },
+    "R4": {
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C11702",
+      "MPN": "0402WGF1001TCE",
+      "source": "https://www.lcsc.com/datasheet/C11702.pdf"
+    },
+    "R5": {
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25741",
+      "MPN": "0402WGF1003TCE",
+      "source": "https://www.lcsc.com/datasheet/C25741.pdf"
+    },
+    "R12": {
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25741",
+      "MPN": "0402WGF1003TCE",
+      "source": "https://www.lcsc.com/datasheet/C25741.pdf"
+    },
+    "R13": {
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25741",
+      "MPN": "0402WGF1003TCE",
+      "source": "https://www.lcsc.com/datasheet/C25741.pdf"
+    },
+    "U1": {
+      "value": "E77-900M22S",
+      "footprint": "RogiHome:E77-900M22S",
+      "LCSC": "C5124422",
+      "MPN": "E77-900M22S",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/7bbcad7506ab0c3fe9d5c6ca821e3409.pdf?productCode=C5124422#page=9"
+    },
+    "U2": {
+      "value": "CH340C",
+      "footprint": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+      "LCSC": "C84681",
+      "MPN": "CH340C",
+      "source": "https://www.lcdwiki.com/res/PublicFile/CH340C_en.pdf"
+    },
+    "U4": {
+      "value": "TXU0202DCUR",
+      "footprint": "RogiHome:TXU0202_DCU",
+      "LCSC": "C5186957",
+      "MPN": "TXU0202DCUR",
+      "source": "https://www.ti.com/lit/ds/symlink/txu0202.pdf"
+    },
+    "C22": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "C23": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "C24": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "J5": {
+      "value": "BM05B-SRSS-TB",
+      "footprint": "Connector_JST:JST_SH_BM05B-SRSS-TB_1x05-1MP_P1.00mm_Vertical",
+      "LCSC": "C160391",
+      "MPN": "BM05B-SRSS-TB(LF)(SN)",
+      "source": "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
+    },
+    "R30": {
+      "value": "4k7",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25900",
+      "MPN": "0402WGF4701TCE",
+      "source": "https://www.lcsc.com/datasheet/C25900.pdf"
+    },
+    "R31": {
+      "value": "4k7",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25900",
+      "MPN": "0402WGF4701TCE",
+      "source": "https://www.lcsc.com/datasheet/C25900.pdf"
+    },
+    "R32": {
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25744",
+      "MPN": "0402WGF1002TCE",
+      "source": "https://www.lcsc.com/datasheet/C25744.pdf"
+    },
+    "R33": {
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25744",
+      "MPN": "0402WGF1002TCE",
+      "source": "https://www.lcsc.com/datasheet/C25744.pdf"
+    },
+    "R34": {
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "LCSC": "C25744",
+      "MPN": "0402WGF1002TCE",
+      "source": "https://www.lcsc.com/datasheet/C25744.pdf"
+    },
+    "U11": {
+      "value": "SHT40-AD1B-R3",
+      "footprint": "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad",
+      "LCSC": "C2848306",
+      "MPN": "SHT40-AD1B-R3",
+      "source": "https://sensirion.com/products/catalog/SHT40"
+    },
+    "U12": {
+      "value": "LPS22HHTR",
+      "footprint": "Package_LGA:ST_HLGA-10_2x2mm_P0.5mm_LayoutBorder3x2y",
+      "LCSC": "C2827824",
+      "MPN": "LPS22HHTR",
+      "source": "https://www.st.com/resource/en/datasheet/lps22hh.pdf"
+    },
+    "U13": {
+      "value": "W25Q128JVSIQ",
+      "footprint": "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm",
+      "LCSC": "C97521",
+      "MPN": "W25Q128JVSIQ",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/d009d960f1daec6149edaa35b7dae856.pdf?productCode=C97521"
+    }
+  },
+  "compared_to_D": {
+    "removed": [
+      "C25",
+      "C26",
+      "C27",
+      "C28",
+      "J6",
+      "L2",
+      "R35",
+      "R36",
+      "R37",
+      "U14",
+      "U15"
+    ],
+    "added": [],
+    "changed_value_or_footprint": {},
+    "new_instance_ids": [],
+    "unchanged_physical_wired_groups": 52,
+    "previous_wired_groups": 63,
+    "current_wired_groups": 58,
+    "net_aliases": {
+      "/SYS_RAW": "/Power/SYS_RAW",
+      "/EXT_IO": "/Field/EXT_IO"
+    },
+    "remaining_terminal_changes": []
+  }
+}
