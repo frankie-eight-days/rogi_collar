@@ -1327,6 +1327,380 @@
 			)
 			(embedded_fonts no)
 		)
+	
+		(symbol
+		  "Rogi:XB6166IS"
+		  (pin_names
+		    (offset 1.016)
+		  )
+		  (exclude_from_sim no)
+		  (in_bom yes)
+		  (on_board yes)
+		  (in_pos_files yes)
+		  (duplicate_pin_numbers_are_jumpers no)
+		  (property "Reference" "U"
+		    (at 0 12.7000 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (property "Value" "XB6166IS"
+		    (at 0 -13.9700 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (property "Footprint" ""
+		    (at 0 0 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (hide yes)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/fb54fa59b6066619a307bc28c0f3cd58.pdf?productCode=C94310"
+		    (at 0 0 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (hide yes)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (property "Description" ""
+		    (at 0 0 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (hide yes)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (symbol "XB6166IS_0_1"
+		    (rectangle
+		      (start -12.7000 -11.4300)
+		      (end 12.7000 10.1600)
+		      (stroke
+		        (width 0.254)
+		        (type default)
+		      )
+		      (fill
+		        (type background)
+		      )
+		    )
+		    (pin input line
+		      (at -15.24 7.62 0)
+		      (length 2.54)
+		      (name "VDD"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "1"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		    (pin passive line
+		      (at -15.24 -2.54 0)
+		      (length 2.54)
+		      (name "VSS"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "2"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		    (pin passive line
+		      (at -15.24 -7.62 0)
+		      (length 2.54)
+		      (name "VSS"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "3"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		    (pin power_out line
+		      (at 15.24 7.62 180)
+		      (length 2.54)
+		      (name "VM"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "6"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		    (pin passive line
+		      (at 15.24 0 180)
+		      (length 2.54)
+		      (name "VM"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "5"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		    (pin passive line
+		      (at 15.24 -7.62 180)
+		      (length 2.54)
+		      (name "VM"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "4"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		    (pin passive line
+		      (at 0 -13.97 90)
+		      (length 2.54)
+		      (name "EP"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "7"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		  )
+		  (embedded_fonts no)
+		)
+	
+		(symbol
+		  "Rogi:TPS7A20"
+		  (pin_names
+		    (offset 1.016)
+		  )
+		  (exclude_from_sim no)
+		  (in_bom yes)
+		  (on_board yes)
+		  (in_pos_files yes)
+		  (duplicate_pin_numbers_are_jumpers no)
+		  (property "Reference" "U"
+		    (at 0 10.1600 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (property "Value" "TPS7A20"
+		    (at 0 -11.4300 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (property "Footprint" ""
+		    (at 0 0 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (hide yes)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a20.pdf"
+		    (at 0 0 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (hide yes)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (property "Description" ""
+		    (at 0 0 0)
+		    (show_name no)
+		    (do_not_autoplace no)
+		    (hide yes)
+		    (effects
+		      (font
+		        (size 1.27 1.27)
+		      )
+		    )
+		  )
+		  (symbol "TPS7A20_0_1"
+		    (rectangle
+		      (start -11.4300 -8.8900)
+		      (end 11.4300 7.6200)
+		      (stroke
+		        (width 0.254)
+		        (type default)
+		      )
+		      (fill
+		        (type background)
+		      )
+		    )
+		    (pin power_in line
+		      (at -13.97 5.08 0)
+		      (length 2.54)
+		      (name "IN"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "1"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		    (pin input line
+		      (at -13.97 -5.08 0)
+		      (length 2.54)
+		      (name "EN"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "3"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		    (pin power_out line
+		      (at 13.97 5.08 180)
+		      (length 2.54)
+		      (name "OUT"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "5"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		    (pin no_connect line
+		      (at 13.97 -5.08 180)
+		      (length 2.54)
+		      (name "NC"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "4"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		    (pin power_in line
+		      (at 0 -11.43 90)
+		      (length 2.54)
+		      (name "GND"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		      (number "2"
+		        (effects
+		          (font
+		            (size 1.27 1.27)
+		          )
+		        )
+		      )
+		    )
+		  )
+		  (embedded_fonts no)
+		)
 	)
   (junction
 		(at 55.88 60.96)
@@ -1941,17 +2315,6 @@
 		)
 		(uuid "87ee73d2-54a8-4277-ab05-0a2e0018a022")
 	)
-  (text "Rev A     /     Electrical prototype"
-		(at 278.13 26.67 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 64 87 96 1)
-			)
-			(justify right)
-		)
-		(uuid "91656eb8-0e22-45eb-8fab-b68e9488c255")
-	)
   (text "01    /    CELL AND RETURN PROTECTION"
 		(at 20.32 38.1 0)
 		(effects
@@ -2010,17 +2373,6 @@
 			(justify left)
 		)
 		(uuid "48a411f8-fba6-4aed-a414-09be650067cc")
-	)
-  (text "1.40 V at BAT_MON for a 4.20 V cell."
-		(at 93.98 113.03 0)
-		(effects
-			(font
-				(size 1.28 1.28)
-				(color 64 87 96 1)
-			)
-			(justify left)
-		)
-		(uuid "a7e8f7bd-adf5-4144-a133-414e46bf73a5")
 	)
   (text "OUTPUT DISCHARGE"
 		(at 106.68 165.1 0)
@@ -2195,6 +2547,16 @@
 		)
 		(uuid "9cf99ba9-16f4-4fef-a94b-700b22385b93")
 	)
+  (text "Rev B     /     Electrical prototype"
+    (at 278.13 26.67 0)
+    (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
+    (uuid "4dd486a6-742a-4e81-ab01-ba828f4933bd")
+  )
+  (text "1.343 V at BAT_MON for a 4.20 V cell."
+    (at 93.98 113.03 0)
+    (effects (font (size 1.28 1.28) (color 64 87 96 1)) (justify left))
+    (uuid "6d3ae4a5-9473-45bb-8407-04e8bd35cdb5")
+  )
   (symbol
 		(lib_id "Device:Battery_Cell")
 		(at 33.02 76.2 0)
@@ -2276,7 +2638,7 @@
 		)
 	)
   (symbol
-		(lib_id "Rogi:XB6096I2S")
+		(lib_id "Rogi:XB6166IS")
 		(at 102.87 76.2 0)
 		(unit 1)
 		(in_bom yes)
@@ -2291,7 +2653,7 @@
 				)
 			)
 		)
-		(property "Value" "XB6096I2S"
+		(property "Value" "XB6166IS"
 			(at 102.87 54.9275 0)
 			(effects
 				(font
@@ -2299,7 +2661,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Rogi:XB6096I2S"
+		(property "Footprint" "Rogi:XB6166IS"
 			(at 102.87 76.2 0)
 			(hide yes)
 			(effects
@@ -2308,7 +2670,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/fb54fa59b6066619a307bc28c0f3cd58.pdf?productCode=C94310"
 			(at 102.87 76.2 0)
 			(hide yes)
 			(effects
@@ -2334,7 +2696,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "LCSC" "C94310"
+			(at 102.87 76.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XB6166IS"
+			(at 102.87 76.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
   (symbol
 		(lib_id "Device:R_Small")
 		(at 55.88 64.77 0)
@@ -2351,7 +2731,7 @@
 				)
 			)
 		)
-		(property "Value" "100R"
+		(property "Value" "1k"
 			(at 60.1345 66.167 0)
 			(effects
 				(font
@@ -2394,7 +2774,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "LCSC" "C11702"
+			(at 55.88 64.77 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1001TCE"
+			(at 55.88 64.77 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
   (symbol
 		(lib_id "Device:C_Small")
 		(at 68.58 76.2 0)
@@ -2458,7 +2856,7 @@
 		)
 	)
   (symbol
-		(lib_id "Rogi:TPS7A02")
+		(lib_id "Rogi:TPS7A20")
 		(at 194.31 66.04 0)
 		(unit 1)
 		(in_bom yes)
@@ -2473,7 +2871,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A0230PDBVR"
+		(property "Value" "TPS7A2030PDBVR"
 			(at 194.31 48.5775 0)
 			(effects
 				(font
@@ -2490,7 +2888,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a20.pdf"
 			(at 194.31 66.04 0)
 			(hide yes)
 			(effects
@@ -2516,7 +2914,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "LCSC" "C963429"
+			(at 194.31 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS7A2030PDBVR"
+			(at 194.31 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
   (symbol
 		(lib_id "Device:C_Small")
 		(at 158.75 72.39 0)
@@ -2777,7 +3193,7 @@
 				)
 			)
 		)
-		(property "Value" "200k"
+		(property "Value" "100k"
 			(at 110.49 126.0475 90)
 			(effects
 				(font
@@ -2820,7 +3236,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "LCSC" "C25741"
+			(at 110.49 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 110.49 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
   (symbol
 		(lib_id "Device:R_Small")
 		(at 120.65 144.78 0)
@@ -2837,7 +3271,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "47k"
 			(at 124.9045 146.177 0)
 			(effects
 				(font
@@ -2880,7 +3314,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "LCSC" "C25792"
+			(at 120.65 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF4702TCE"
+			(at 120.65 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
   (symbol
 		(lib_id "Device:C_Small")
 		(at 137.16 144.78 0)

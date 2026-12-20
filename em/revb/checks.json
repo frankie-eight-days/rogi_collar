@@ -1,0 +1,7 @@
+{
+  "max_forward_reverse_abs_diff": 3.6844357832499264e-09,
+  "peak_singular_value": 0.994587824303658,
+  "absorption_replay_max_V_error": 0.0,
+  "max_transient_probe_delta_V": 0.0,
+  "block_loss_fraction": 0.8320891743378148
+}

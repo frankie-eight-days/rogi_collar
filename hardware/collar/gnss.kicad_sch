@@ -2967,17 +2967,6 @@
 		)
 		(uuid "a36b4d0c-68cd-426b-8b4d-742b137adecd")
 	)
-  (text "Rev A     /     Electrical prototype"
-		(at 278.13 26.67 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 64 87 96 1)
-			)
-			(justify right)
-		)
-		(uuid "0b65ccfa-d66f-4c39-97ad-b4c720e2d5ea")
-	)
   (text "01    /    GPS L1   /   TUNING"
 		(at 20.32 39.37 0)
 		(effects
@@ -3214,6 +3203,11 @@
 		)
 		(uuid "be7222c0-1f6c-4821-8b70-5c80990affa9")
 	)
+  (text "Rev B     /     Electrical prototype"
+    (at 278.13 26.67 0)
+    (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
+    (uuid "9222f841-c7ba-46e8-84bf-8ea111d702e3")
+  )
   (symbol
 		(lib_id "Rogi:ZOE-M8Q")
 		(at 156.21 97.79 0)

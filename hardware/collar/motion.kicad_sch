@@ -1095,17 +1095,6 @@
 		)
 		(uuid "06438f83-b2a9-480e-984a-aa4538606dd2")
 	)
-  (text "Rev A     /     Electrical prototype"
-		(at 278.13 26.67 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 64 87 96 1)
-			)
-			(justify right)
-		)
-		(uuid "ff2a61c4-512a-4a78-a01a-5599b3463cae")
-	)
   (text "01    /    BUS AND PULL-UPS"
 		(at 26.67 45.72 0)
 		(effects
@@ -1319,6 +1308,11 @@
 		)
 		(uuid "6f06f339-d877-410e-8412-c26b4cc6f964")
 	)
+  (text "Rev B     /     Electrical prototype"
+    (at 278.13 26.67 0)
+    (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
+    (uuid "4e06a7b2-26ab-4216-8fe2-2310277b4e2d")
+  )
   (symbol
 		(lib_id "Rogi:LIS2DW12")
 		(at 146.05 104.14 0)

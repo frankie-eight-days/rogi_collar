@@ -1823,17 +1823,6 @@
 		)
 		(uuid "34f721d4-6cee-4fa1-b4d6-65ea382d9215")
 	)
-  (text "Rev A     /     Electrical prototype"
-		(at 278.13 26.67 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 64 87 96 1)
-			)
-			(justify right)
-		)
-		(uuid "37088265-f69c-4086-9f24-fd08e068f042")
-	)
   (text "01    /    MICROPHONE SUPPLY"
 		(at 22.86 35.56 0)
 		(effects
@@ -2107,6 +2096,11 @@
 		)
 		(uuid "f3f05ab2-9744-401e-898f-a1e721b5f951")
 	)
+  (text "Rev B     /     Electrical prototype"
+    (at 278.13 26.67 0)
+    (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
+    (uuid "222513ef-8aa3-4354-ace5-0082ccd439d8")
+  )
   (symbol
 		(lib_id "Rogi:TPS7A02")
 		(at 78.74 60.96 0)

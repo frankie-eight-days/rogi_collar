@@ -580,17 +580,6 @@
 		)
 		(uuid "2b459e28-dbb9-479a-94dc-2538fed27548")
 	)
-  (text "Rev A     /     Electrical prototype"
-		(at 278.13 26.67 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 64 87 96 1)
-			)
-			(justify right)
-		)
-		(uuid "d73868c0-e0f3-4e92-97b7-5be023914b82")
-	)
   (text "01    /    TARGET CONNECTION"
 		(at 38.1 53.34 0)
 		(effects
@@ -969,6 +958,11 @@
 		)
 		(uuid "cc243019-0aed-49e8-b442-1d755a6970fa")
 	)
+  (text "Rev B     /     Electrical prototype"
+    (at 278.13 26.67 0)
+    (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
+    (uuid "c0b382fd-4849-4cca-a090-6f28bea54bb1")
+  )
   (symbol
 		(lib_id "Rogi:TC2030-CTX")
 		(at 132.08 102.87 0)

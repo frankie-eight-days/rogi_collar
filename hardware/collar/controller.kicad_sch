@@ -2527,17 +2527,6 @@
 		)
 		(uuid "89fed9c5-bcfd-4bc2-9141-cc85b3db55ae")
 	)
-  (text "Rev A     /     Electrical prototype"
-		(at 278.13 26.67 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 64 87 96 1)
-			)
-			(justify right)
-		)
-		(uuid "d5468648-6b44-4614-ba1a-228d4b8ea484")
-	)
   (text "01    /    3.0 V   /   DIGITAL AND RADIO SUPPLIES"
 		(at 20.32 35.56 0)
 		(effects
@@ -3094,6 +3083,11 @@
 		)
 		(uuid "d707c07d-d30b-4256-a6ee-86e65e78879e")
 	)
+  (text "Rev B     /     Electrical prototype"
+    (at 278.13 26.67 0)
+    (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
+    (uuid "ff155204-21bf-41d3-9a0c-8670634413db")
+  )
   (symbol
 		(lib_id "Rogi:STM32WLE5CC")
 		(at 142.24 96.52 0)

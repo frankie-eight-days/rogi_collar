@@ -1601,17 +1601,6 @@
 		)
 		(uuid "3cd0c126-732b-4905-b749-7d776c684b32")
 	)
-  (text "Rev A     /     Electrical prototype"
-		(at 278.13 26.67 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 64 87 96 1)
-			)
-			(justify right)
-		)
-		(uuid "29cfd43a-2d66-4d42-85d0-2f95a6a7eb10")
-	)
   (text "01    /    PA BIAS AND TRANSMIT MATCH"
 		(at 20.32 40.64 0)
 		(effects
@@ -1814,6 +1803,11 @@
 		)
 		(uuid "938a7715-d99c-414c-9740-3148ca73fd9c")
 	)
+  (text "Rev B     /     Electrical prototype"
+    (at 278.13 26.67 0)
+    (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
+    (uuid "c510d1b5-0de1-4021-bdaa-07647ae6389a")
+  )
   (symbol
 		(lib_id "Rogi:BGS12SN6")
 		(at 184.15 100.33 0)
@@ -2086,7 +2080,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3n9"
+		(property "Value" "3n3"
 			(at 54.61 89.2175 90)
 			(effects
 				(font
@@ -2130,7 +2124,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "LCSC" "C341785"
+			(at 54.61 92.71 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LQW15AN3N3B80D"
+			(at 54.61 92.71 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
   (symbol
 		(lib_id "Device:C_Small")
 		(at 73.66 100.33 0)
@@ -2148,7 +2160,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "6p8"
+		(property "Value" "5p1"
 			(at 77.9145 101.727 0)
 			(effects
 				(font
@@ -2192,7 +2204,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "LCSC" "C437506"
+			(at 73.66 100.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GJM1555C1H5R1WB01D"
+			(at 73.66 100.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
   (symbol
 		(lib_id "Device:L_Small")
 		(at 95.25 92.71 90)
@@ -2520,7 +2550,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3p3"
+		(property "Value" "2p7"
 			(at 157.9245 99.187 0)
 			(effects
 				(font
@@ -2564,7 +2594,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "LCSC" "C88890"
+			(at 153.67 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GJM1555C1H2R7WB01D"
+			(at 153.67 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
   (symbol
 		(lib_id "Device:R_Small")
 		(at 140.97 57.15 90)
@@ -3130,7 +3178,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "11nH"
+		(property "Value" "10nH"
 			(at 76.6445 142.367 0)
 			(effects
 				(font
@@ -3174,7 +3222,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "LCSC" "C90642"
+			(at 72.39 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LQW15AN10NG00D"
+			(at 72.39 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
   (symbol
 		(lib_id "Device:C_Small")
 		(at 99.06 132.08 90)
@@ -3316,7 +3382,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3p0"
+		(property "Value" "3p3"
 			(at 76.6445 151.257 0)
 			(effects
 				(font
@@ -3360,7 +3426,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "LCSC" "C88892"
+			(at 72.39 149.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GJM1555C1H3R3WB01D"
+			(at 72.39 149.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
   (symbol
 		(lib_id "power:GND")
 		(at 41.91 67.31 0)

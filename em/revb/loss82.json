@@ -1,0 +1,37 @@
+{
+  "board_sha256": "f7611c22c11b3e5e30a5607c761d90ff22285ba2754161213ba55791dc707cf0",
+  "name": "loss82",
+  "options": {
+    "load": true,
+    "absorption": true
+  },
+  "port": 0,
+  "f0_MHz": 915.0,
+  "mesh": [
+    87,
+    113,
+    51
+  ],
+  "steps": 82703,
+  "dt_ps": 0.26601335157722555,
+  "time_ns": 22.0,
+  "ground_via_sites": 73,
+  "retained_ground_nodes": 4589,
+  "peak_V": 0.4641614166259766,
+  "last_ns_max_V": 0.0002216413313522935,
+  "z_ohm": [
+    49.238038978256455,
+    -0.6883365327949063
+  ],
+  "db_own_through": [
+    -39.7037522930531,
+    -37.601315448869244
+  ],
+  "dS_75pct": [
+    0.004378548371320102,
+    0.0007694202675014564
+  ],
+  "block_fraction_of_accepted": 0.8320891743378148,
+  "block_fraction_of_available": 0.8320000913771228,
+  "loss_edges": 123500
+}
