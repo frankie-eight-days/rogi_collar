@@ -1,5 +1,9 @@
 # Rogi Collar
 
+https://github.com/user-attachments/assets/75df0325-6d82-4bf4-9ce9-e815e97065f5
+
+**A little closer to home** · 1:20 · Unmute for the original score · [Download 1080p at 60 fps](https://github.com/frankie-eight-days/rogi_collar/releases/download/rogi-film-v1/Rogi-1080p60.mp4)
+
 A GPS collar for Pierogi and a 915 MHz LoRa station for the Mac mini at home. **Both boards are bench prototypes.** The first field goal is a fresh location while he’s still out, about once every five minutes.
 
 | Hardware | Schematics | Design files | Download STEP | Download FreeCAD |
