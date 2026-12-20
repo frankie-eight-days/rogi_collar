@@ -3083,10 +3083,10 @@
 		)
 		(uuid "d707c07d-d30b-4256-a6ee-86e65e78879e")
 	)
-  (text "Rev B     /     Electrical prototype"
+  (text "Rev C     /     Electrical prototype"
     (at 278.13 26.67 0)
     (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
-    (uuid "ff155204-21bf-41d3-9a0c-8670634413db")
+    (uuid "938459a9-f00d-40f3-9603-6efeae7f4702")
   )
   (symbol
 		(lib_id "Rogi:STM32WLE5CC")

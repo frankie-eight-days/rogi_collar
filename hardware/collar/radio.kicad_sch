@@ -1803,10 +1803,10 @@
 		)
 		(uuid "938a7715-d99c-414c-9740-3148ca73fd9c")
 	)
-  (text "Rev B     /     Electrical prototype"
+  (text "Rev C     /     Electrical prototype"
     (at 278.13 26.67 0)
     (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
-    (uuid "c510d1b5-0de1-4021-bdaa-07647ae6389a")
+    (uuid "4dccd1a6-da46-45ab-bab1-ab7f6519f384")
   )
   (symbol
 		(lib_id "Rogi:BGS12SN6")

@@ -1,4 +1,4 @@
-"""Re-export Rev B and cross-check the package nets and a frozen physical connectivity baseline."""
+"""Re-export Rev C and cross-check the package nets and a frozen physical connectivity baseline."""
 import argparse, csv, json, subprocess, tempfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -36,8 +36,10 @@ def verify(args):
     named('V_SYS','U301.11')
     named('GND','U301.49')
     named('V_RF15','U301.45')
-    for s in ('BT201.2 U201.2 U201.3 U201.7 C201.2','BT201.1 U202.1 U202.3 U203.1',
-              'U201.4 U201.5 U201.6 J801.5','U202.5 J801.1 U204.1 U701.1',
+    for s in ('BT201.2 U201.2 U201.3 U201.7 C201.2','BT201.1 U202.1 U202.10 C202.1 U203.1',
+              'U201.4 U201.5 U201.6 J801.5','U202.6 C203.1 C603.1 J801.1 U204.1 U701.1',
+              'U202.2 U202.3 U202.8 U202.11 R205.2 R206.2 C202.2 C203.2 J801.5',
+              'U202.4 R205.1','U202.5 R206.1','U202.7 L201.2','U202.9 L201.1',
               'U204.6 U501.J1 U501.J2','U501.H9 R202.2','U501.H1 L501.2','U501.G1 C504.1 L501.1',
               'U501.A4 R501.2 C503.1','R501.1 AE501.1 C502.1','U501.J7 Y501.1','U501.J8 Y501.2',
               'U301.24 C409.1 C410.1 L406.1','U301.22 L401.1','L406.2 L401.2 C401.1 C402.1 L402.1',
@@ -59,8 +61,8 @@ def verify(args):
                 named(lead['net'],pin)
             elif not lead['net']:
                 check(by_pin[pin].startswith('unconnected-'),f'{pin} should be open')
-    check(len(root.findall('design/sheet'))==8 and len(refs)==82, 'Rev B sheet or reference count changed')
-    check(len(by_pin)==317, 'Electrical lead count changed')
+    check(len(root.findall('design/sheet'))==8 and len(refs)==85, 'Rev C sheet or reference count changed')
+    check(len(by_pin)==329, 'Electrical lead count changed')
     check({r for r,c in refs.items() if c.findtext('value')=='DNP'} == {'C407','C408','C413','C502','C503'}, 'DNP list changed')
     baseline=HW/'verification'/'connectivity.json'
     if args.write_baseline:
@@ -77,7 +79,7 @@ def verify(args):
             for ref in batch:
                 check(ref not in bom, f'Duplicate BOM site {ref}')
                 bom[ref]=row
-                if ref in {'U201','U202','R201','R203','R204','C401','C405','C412','L401','L405'}:
+                if ref in {'U201','U202','L201','C202','C203','R205','R206','R201','R203','R204','C401','C405','C412','L401','L405'}:
                     for field,column in [('MPN','proposed_mpn'),('LCSC','lcsc_code')]:
                         assigned = refs[ref].findtext(f'fields/field[@name="{field}"]')
                         check(assigned and assigned==row[column], f'Wrong {field} for {ref}')
@@ -85,7 +87,7 @@ def verify(args):
                 check(row['kicad_footprint']==refs[ref].findtext('footprint'),f'Wrong footprint for {ref}')
     check(set(bom)==set(refs),'BOM and schematic references disagree')
     expected={ref for ref,row in bom.items() if row['review_status'] in {'CANDIDATE','HOLD'}}
-    check(len(expected)==74, 'Review fitted site count')
+    check(len(expected)==77, 'Review fitted site count')
     with tempfile.TemporaryDirectory() as tmp:
         target=Path(tmp)/'positions.csv'
         subprocess.run(['kicad-cli','pcb','export','pos','--format','csv','--side','both',
@@ -99,7 +101,7 @@ def verify(args):
         check(pos['Side']=={'F':'top','B':'bottom'}[row['side']],f'Wrong side on {ref}')
         check(pos['Val']==row['value'] and pos['Package']==row['kicad_footprint'].split(':')[-1],
               f'Board package or value differs on {ref}')
-    print('Placement export agrees with the BOM on all 74 intended sites, including sourcing holds.')
+    print('Placement export agrees with the BOM on all 77 intended sites, including sourcing holds.')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

@@ -1,10 +1,10 @@
-"""Use Blender in background with mechanical/rogi-revb.blend as the input file.
-Draw the real FreeCAD mesh pair with the original Rev B assembly, in millimetres.
+"""Use Blender in background with mechanical/rogi-revc.blend as the input file.
+Draw the real FreeCAD mesh pair with the original Rev C assembly, in millimetres.
 """
 import bpy,math,sys
 from mathutils import Vector
 from pathlib import Path
-D=Path(__file__).resolve().parents[2]/'mechanical'/'revb'
+D=Path(__file__).resolve().parents[2]/'mechanical'/'revc'
 scene=bpy.context.scene
 roots=[ob for ob in scene.objects if ob.type=='EMPTY']
 assert len(roots)==2

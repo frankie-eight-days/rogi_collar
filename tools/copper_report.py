@@ -1,7 +1,7 @@
-"""Plot Rev B at one scale and measure Cu coverage on the drilled substrate.
+"""Plot Rev C at one scale and measure Cu coverage on the drilled substrate.
 
 Needs KiCad 10 CLI, rsvg-convert, numpy, Pillow and matplotlib. The outline and
-bore checks deliberately refer to Rev B. Revisit them for an outline change.
+bore checks deliberately refer to Rev C. Revisit them for an outline change.
 """
 from pathlib import Path
 import csv, re, subprocess, tempfile
@@ -29,7 +29,7 @@ def report(folder):
     if not all('width="29.0830mm" height="28.7782mm"' in s for s in plots):
         raise ValueError('Changed plot bounds. Recheck board and origin.')
     holes = [tuple(map(float,h)) for h in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="(0\.1000|0\.4953|0\.2500)"',plots[0])]
-    if len(holes)!=175 or (6.1907,5.2,.25) not in holes:
+    if len(holes)!=179 or (6.1907,5.2,.25) not in holes:
         raise ValueError('Drill table or origin has changed.')
     w,h=Image.open(folder/'F.Cu.png').size
     dx=29.0830/w
@@ -49,7 +49,7 @@ def report(folder):
     all_cu=[]
     plt.rcParams.update({'font.family':'DejaVu Sans','text.color':'#162f40'})
     fig=plt.figure(figsize=(11,12.4),facecolor='white')
-    fig.text(.055,.963,'ROGI    /    COLLAR                                     REV B     •     COPPER REVIEW',weight='bold',color='#167678',fontsize=11)
+    fig.text(.055,.963,'ROGI    /    COLLAR                                     REV C     •     COPPER REVIEW',weight='bold',color='#167678',fontsize=11)
     fig.text(.055,.916,'Four copper layers',weight='bold',fontsize=26)
     fig.text(.055,.888,'All layers viewed from above    /    29.10 × 28.80 mm    /    0.80 mm nominal stack',fontsize=11)
     names=['Components, RF and ground','Ground reference','3.0 V and signal routing','Cell contacts, signals and ground']
@@ -71,12 +71,12 @@ def report(folder):
         ax=fig.add_axes([left,top-.382,.417,.344])
         ax.imshow(rgb,interpolation='lanczos')
         ax.axis('off')
-    fig.text(.055,.031,'Coverage excludes the 171 via drills, three guide holes and microphone bore. Grid values are in copper.csv.',fontsize=9)
+    fig.text(.055,.031,'Coverage excludes the 175 via drills, three guide holes and microphone bore. Grid values are in copper.csv.',fontsize=9)
     fig.savefig(BASE/'docs/collar-copper.png',dpi=180)
     plt.close(fig)
     d=np.array(all_cu)
     with (HW/'verification/copper.csv').open('w',newline='') as out:
-        writer=csv.writer(out)
+        writer=csv.writer(out,lineterminator='\n')
         writer.writerow(['cell_from_top_left','substrate_mm2',*[s+'_pct' for s in LAYERS],'outer_delta_pp','inner_delta_pp'])
         for k in range(area.size):
             a,b,c,e=d[:,k]

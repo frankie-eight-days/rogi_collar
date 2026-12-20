@@ -258,16 +258,6 @@
 		)
 		(uuid "7609399c-3235-4f26-be78-1e25cc99aea9")
 	)
-  (text "LIR2032  /  protection"
-		(at 60.96 59.69 0)
-		(effects
-			(font
-				(size 1.13 1.13)
-				(color 64 87 96 1)
-			)
-		)
-		(uuid "2fd3466b-2b46-44a0-a2a1-4df1cb9ff2a2")
-	)
   (text "03"
 		(at 148.59 92.075 0)
 		(effects
@@ -1124,9 +1114,14 @@
     (effects (font (size 1.2 1.2) (color 23 58 74 1)) (justify left))
     (uuid "ea64b8ab-bc3a-435f-8133-afcfbdf889f4")
   )
-  (text "Rev B     /     Electrical prototype"
+  (text "LIR2032  /  buck-boost"
+    (at 60.96 59.69 0)
+    (effects (font (size 1.13 1.13) (color 64 87 96 1)))
+    (uuid "4abd171f-471c-40bd-a10d-5e8f9e94b992")
+  )
+  (text "Rev C     /     Electrical prototype"
     (at 278.13 26.67 0)
     (effects (font (size 1.6 1.6) (color 64 87 96 1)) (justify right))
-    (uuid "2237a73f-4ec4-46f9-9a5b-f458e5e44ba4")
+    (uuid "eae146e8-e0c1-43df-a8ef-7d33d8de671c")
   )
 )

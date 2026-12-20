@@ -1,0 +1,29 @@
+Rev C GNSS enable. Lag in us, current in A.
+.param tau=10u cap=13.6u efficiency=0.9 ilim=100m
+Vcell oc 0 3.0
+Rcell oc cell 4
+Rseries cell vin 0.1
+C202 vin 0 6.62u
+Brequest demand 0 V=max(0,min(.25,i(Vsense)+(3-v(sys))*cap/tau))
+Rresponse demand ctrl 1k
+Cresponse ctrl 0 {tau/1000}
+Binput vin 0 I=min(ilim,max(0,v(ctrl))*max(v(sys),.5)/max(v(vin),1)/efficiency)
+Boutput 0 sys I=min(max(0,v(ctrl)),ilim*efficiency*max(v(vin),1)/max(v(sys),.5))
+Cout sys 0 {cap}
+Vsense sys bus 0
+Ihost bus 0 5m
+Ven ramp 0 PWL(0 0 .60m 0 1.85m 3)
+Bswitch bus gps I=max(0,min(.30,min((v(bus)-v(gps))/.25,(v(ramp)-v(gps))/.02)))
+Cgps gps 0 1.1u
+Rbleed gps 0 100meg
+Igps gps 0 PWL(0 0 2.05m 0 2.051m 67m 12.051m 67m 12.052m 28m)
+Iradio bus 0 PWL(0 0 2.05m 0 2.051m 0m 12.051m 0m 12.052m 0)
+.ic v(vin)=2.9770466027403018 v(ctrl)=.005 v(sys)=3 v(gps)=0
+.options method=gear maxord=1 reltol=.00005
+.control
+set wr_singlescale
+tran 1u 13m 0 1u uic
+wrdata data v(cell) v(vin) v(sys) v(gps) i(Vcell)
+quit
+.endc
+.end

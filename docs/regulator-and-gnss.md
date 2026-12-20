@@ -1,10 +1,10 @@
 # More usable charge and a cleaner GNSS signal
 
-**Retain the internal GNSS amplifier. Keep the power decision open.** Rev B still contains a 3 V LDO. The [startup simulation](gnss-wake.md) found low-voltage failures and a current-limited source can also defeat the buck-boost. Qualify the cell and receiver together before ordering. Neither alternative below has been fitted.
+**Rev C implements the [3.0 V buck-boost](power-c/README.md) and retains the internal GNSS amplifier.** The power comparison below describes Rev B. For actual Rev C resistor values and wiring use the [new power sheet](collar-hierarchy.pdf#page=2). SEL and CFG1 are grounded, CFG2 is 511 Ω and CFG3 is 13.3 kΩ.
 
 ## Where would a buck-boost help?
 
-The [power sheet](collar-hierarchy.pdf#page=2) has two separate jobs. U201 isolates the negative terminal during certain faults. U202 turns the protected battery voltage into a quiet 3.0 V system rail. The TPS7A20 can regulate while its input has enough headroom. Once it drops out, the voltage falls with the cell. The ZOE-M8Q needs at least 2.70 V at its switched supply. A buck-boost could hold 3.0 V through that drop and waste less energy at high battery voltage. It still needs independent cell protection.
+The [Rev B power sheet](https://github.com/frankie-eight-days/rogi_collar/blob/b36f775/docs/collar-hierarchy.pdf#page=2) has two separate jobs. U201 isolates the negative terminal during certain faults. U202 turns the protected battery voltage into a quiet 3.0 V system rail. The TPS7A20 can regulate while its input has enough headroom. Once it drops out, the voltage falls with the cell. The ZOE-M8Q needs at least 2.70 V at its switched supply. A buck-boost could hold 3.0 V through that drop and waste less energy at high battery voltage. It still needs independent cell protection.
 
 ![Charge and pulse demand at different loaded cell voltages](regulator-options.png)
 
@@ -20,7 +20,7 @@ The [calculation](../tools/regulator_options.py) reuses the [16-hour duty cycle]
 
 These are constant-voltage comparisons. A real cell spends different amounts of time at each voltage, and the LDO may have lost regulation at the lower points. The nominal break-even input is 3.33 V. Below that point a converter needs more input current for the same regulated load. Additional sag can trigger shutdown sooner. Efficiency at sleep, startup, protection drop, temperature and the discharge curve all affect **successful fixes per charge**.
 
-### What a converter version would look like
+### Earlier converter option, superseded by Rev C
 
 ![Texas Instruments TPS63900 application circuit from the manufacturer datasheet](buck-boost-reference.png)
 
@@ -34,7 +34,7 @@ Original circuit excerpt from [Texas Instruments TPS63900, SLVSET3D, page 1](htt
 
 U501 already contains a SAW filter followed by a low-noise amplifier. The [u-blox integration manual, §2.5.1, pp. 12–13](https://content.u-blox.com/sites/default/files/ZOE-M8_HIM_UBX-16030136.pdf#page=12) supports a passive antenna and discusses the trade between additional gain and interference. Rev B has a short feed to the Pulse chip. An amplifier after a badly detuned antenna cannot restore the signal-to-noise ratio already lost there.
 
-1. Tune the installed antenna on the assembled pod. The [field solver](../em/revb/README.md) stops at the open feed and omits the ceramic resonator. It cannot predict fix rate or decide this question.
+1. Tune the installed antenna on the assembled pod. The [field solver](../em/revc/README.md) stops at the open feed and omits the ceramic resonator. It cannot predict fix rate or decide this question.
 2. In matched sky conditions and orientations, log satellite C/N₀, cold-start time, failures and current. Compare a quiet receiver, nearby electronics on, and scheduled LoRa transmissions. A drop during TX suggests interference. Try separating acquisition and transmit and evaluating filtering before adding gain.
 3. If sensitivity still limits acquisition, compare a second RF coupon with a switched LNA directly beside the antenna. [BGA824N6, JLC C534176](https://jlcpcb.com/partdetail/C534176) is a candidate. Check its input network, blocking, bias, shutdown and ESD protection, plus any prefilter loss. Test the existing and amplified paths against the same sky or calibrated source.
 

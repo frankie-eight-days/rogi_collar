@@ -8,7 +8,7 @@ import csv, hashlib, itertools, json, math, os, re, subprocess, sys
 
 ROOT=Path(__file__).resolve().parents[2]
 PCB=ROOT/'hardware/collar/rogi-collar.kicad_pcb'
-ASM=ROOT/'mechanical/rogi-revb.step'
+ASM=ROOT/'mechanical/rogi-revc.step'
 DEST=PCB.parent/'verification'
 
 def board_data():
@@ -83,7 +83,7 @@ def audit():
     # KiCad 10 emits reference designators in root usage order. Verify by
     # independently transforming each original STEP to the board position.
     refs=re.findall(r"NEXT_ASSEMBLY_USAGE_OCCURRENCE\('\d+','([A-Z]+\d+)'",ASM.read_text(errors='replace'))
-    assert len(refs)==len(sites)==74 and set(parts)==set(sites)==set(refs)
+    assert len(refs)==len(sites)==77 and set(parts)==set(sites)==set(refs)
     assembly=load(ASM)
     children=list(contents(assembly))
     assert len(children)==len(refs)+1
@@ -120,7 +120,7 @@ def audit():
         brepgprop.VolumeProperties(common.Shape(),props)
         checks.append([a,b,round(props.Mass(),8)])
         assert abs(props.Mass())<1e-6,(a,b,props.Mass())
-    assert len(cache)==19
+    assert len(cache)==21
     report=dict(pcb_sha256=hashlib.sha256(PCB.read_bytes()).hexdigest(),
                 assembly_sha256=hashlib.sha256(ASM.read_bytes()).hexdigest(),
                 assembly_bounds_mm=box(assembly),substrate_bounds_mm=pcb_box,

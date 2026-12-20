@@ -1,6 +1,6 @@
 {
-  "pcb_sha256": "9142adb9f02286d813e94ace5d67c5bcb1d688f3d1250c8124cd683928fc6b2d",
-  "assembly_sha256": "82e0c1667d6119de6804b89d3822ca5049e63043dcbf69091977ce3b9e889919",
+  "pcb_sha256": "a38cc3afb9dfbd9f884debbf8b9036a254fadc620c8c66d6a8be00def47f20ff",
+  "assembly_sha256": "66218fe23391f639451abd848ac96916add7d6799c89f6d316454f046ac3b336",
   "assembly_bounds_mm": [
     -14.55,
     -14.55,
@@ -17,10 +17,10 @@
     14.25,
     0.7292
   ],
-  "assembly_solids": 344,
-  "placements": 74,
-  "step_types": 19,
-  "pairs": 2701,
+  "assembly_solids": 359,
+  "placements": 77,
+  "step_types": 21,
+  "pairs": 2926,
   "intersecting_boxes_and_common_mm3": [],
   "excluded": "Removable cell, strap wire, enclosure, potting, solder fillets, tolerances and spring deflection"
 }

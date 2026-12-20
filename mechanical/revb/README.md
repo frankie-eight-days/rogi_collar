@@ -1,5 +1,7 @@
 # Rev B · 7.90 mm enclosure trial
 
+> The [current Rev C case](../revc/README.md) uses the revised power-stage geometry. Rebuild this older trial from the [Rev B snapshot](https://github.com/frankie-eight-days/rogi_collar/tree/b36f775).
+
 [FreeCAD assembly](rogi-case.FCStd) · [Assembly STEP](rogi-case.step) · [Adventurer 5M Pro plate](rogi-fit-5m-pro.3mf) · [Dimensions and intersection checks](fit.json)
 
 ![Empty cup, Rev B board seated in a second cup, and cap facing up](enclosure.jpg)

@@ -153,8 +153,10 @@ with (work/'rogi.glb').open('rb') as fd:
     n,kind=struct.unpack('<II',fd.read(8))
     raw=fd.read(n)
 assert len(data['materials'])==len(pal)
+# Preserve the same finishes after KiCad moved the first occurrence of resin and ink.
+pal = [pal[k] for k in [0, 1, 2, 3, 7, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 4, 5, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]]
 with (root/'hardware/collar/verification/models.csv').open() as f:refs={r['reference']:r for r in csv.DictReader(f)}
-assert len(refs)==74
+assert len(refs)==77
 def arr(idx):
     acc=data['accessors'][idx]
     view=data['bufferViews'][acc['bufferView']]
@@ -206,7 +208,7 @@ def empty(name):
     ob=bpy.data.objects.new(name,None)
     scene.collection.objects.link(ob)
     return ob
-a=empty('Front · 74 sites')
+a=empty('Front · 77 sites')
 b=empty('Back · same assembly')
 assembled=set()
 for i in data['nodes'][0]['children']:
@@ -233,7 +235,7 @@ for i in data['nodes'][0]['children']:
         ob.rotation_mode='QUATERNION'
         ob.rotation_quaternion=Quaternion((qw,qx,-qz,qy))
 assert assembled==set(refs)
-print('Confirmed all 74 placement IDs and XY locations',flush=True)
+print('Confirmed all 77 placement IDs and XY locations',flush=True)
 # The paste plot defines every solder footprint. The smooth meniscus is illustrative.
 def reflow(side):
     from xml.etree import ElementTree as ET

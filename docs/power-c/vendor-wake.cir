@@ -1,0 +1,27 @@
+* Rogi C, prepared for PSpice with TI SLVMDC0A TPS63900_TRANS.LIB. Not run here.
+* Extract the TI library beside this file. Set OCV and RSRC for each simulated supply.
+* No actual battery, no cell protection model, no temperature or RF injection.
+.LIB "TPS63900_TRANS.LIB"
+.PARAM OCV=3.7 RSRC=2
+Vbat oc 0 PWL(0 0 100us {OCV})
+Rcell oc cell {RSRC}
+Rpath cell vin 0.10
+Rcin vin ci .012
+C202 ci 0 6.62u
+XU202 vin 0 lx1 lx2 0 vin sys 0 cfg2 cfg3 0 TPS63900_TRANS PARAMS: ICL=100m Vo1=3 Vo2=1.8 Steady_State=0
+R205 cfg2 0 511
+R206 cfg3 0 13.3k
+L201 lx1 mid 2.2u
+Rdc mid lx2 .116
+Rcout sys co .012
+C203 co 0 9.21u
+Rmotion sys motion .028
+Lremote motion pad 3n
+C603 pad 0 4.39u
+* Verify V_SYS has settled before accepting a load transient. Synthetic U204 current.
+Ihost sys 0 PWL(0 0 10ms 0 10.1ms 5m)
+Igps sys 0 PWL(0 0 12ms 0 12.001ms 2.64m 13.25ms 2.64m 13.251ms 0
++ 13.45ms 0 13.451ms 67m 23.451ms 67m 23.452ms 28m)
+.TRAN 100ns 24ms 0 10ns
+.PROBE V(vin) V(sys) V(cell) I(Vbat) I(L201)
+.END

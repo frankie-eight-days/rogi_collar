@@ -1,8 +1,10 @@
 # Rev B · Can GPS start without losing power?
 
+> **Earlier revision.** The [current Rev C power design](power-c/README.md) uses a TPS63900. Reproduce this study with the [Rev B files](https://github.com/frankie-eight-days/rogi_collar/tree/b36f775).
+
 **Hold the order.** A weak source can take GPS out of specification while the LDO continues to conduct. The radio controller can also reset, depending on its brownout setting. Switching to a buck-boost does not by itself qualify the proposed rechargeable coin cell.
 
-[270 ngspice cases and comparison calculations](gnss-wake.csv) · [Raw traces](gnss-wake-traces.csv) · [Source](../tools/gnss_wake.py) · [Power sheet](collar-hierarchy.pdf#page=2) · [GNSS sheet](collar-hierarchy.pdf#page=5) · [Fault and inrush review](power-rev-b.md)
+[270 ngspice cases and comparison calculations](gnss-wake.csv) · [Raw traces](gnss-wake-traces.csv) · [Source](../tools/gnss_wake.py) · [Power sheet](https://github.com/frankie-eight-days/rogi_collar/blob/b36f775/docs/collar-hierarchy.pdf#page=2) · [GNSS sheet](collar-hierarchy.pdf#page=5) · [Fault and inrush review](power-rev-b.md)
 
 ![GNSS soft ramp and a close-up of how the three rails respond to the receiver load](gnss-wake.png)
 

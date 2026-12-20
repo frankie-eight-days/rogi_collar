@@ -958,10 +958,10 @@
 		)
 		(uuid "cc243019-0aed-49e8-b442-1d755a6970fa")
 	)
-  (text "Rev B     /     Electrical prototype"
+  (text "Rev C     /     Electrical prototype"
     (at 278.13 26.67 0)
     (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
-    (uuid "c0b382fd-4849-4cca-a090-6f28bea54bb1")
+    (uuid "d993a103-051a-4a3f-a17e-348128ed2a98")
   )
   (symbol
 		(lib_id "Rogi:TC2030-CTX")

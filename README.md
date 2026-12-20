@@ -1,20 +1,20 @@
 # Rogi Collar
 
-![Blender render of the populated Rev B tracker and its reverse side with an empty coin-cell clip](docs/rogi-hero.jpg)
+![Blender render of the populated Rev C tracker and its reverse side with an empty coin-cell clip](docs/rogi-hero.jpg)
 
-*Two views of the same board, rendered in Blender Cycles from the [KiCad design](hardware/collar/rogi-collar.kicad_pcb). The clip is empty. The insulated antenna wire and enclosure are separate.* [Open the packed Blender scene](mechanical/rogi-revb.blend) · [Rebuild the render](docs/blender.md)
+*Two views of the same board, rendered in Blender Cycles from the [KiCad design](hardware/collar/rogi-collar.kicad_pcb). The clip is empty. The insulated antenna wire and enclosure are separate.* [Open the packed Blender scene](mechanical/rogi-revc.blend) · [Rebuild the render](docs/blender.md)
 
 Rogi is a GPS and LoRa tracker for Pierogi. The goal is to see his latest fix on the home Mac Mini while he's still out exploring, then fill in any gaps when radio coverage returns.
 
-**Rev B is ready for review. Fabrication is on hold.** The four-layer PCB measures 29.10 × 28.80 mm. All 74 planned placements have 3D models. Battery pulse limits, loaded enclosure fit and radio performance still need bench evidence.
+**Rev C uses a TPS63900 buck-boost. Fabrication is on hold.** The four-layer PCB measures 29.10 × 28.80 mm. All 77 planned placements have 3D models. Battery pulse limits, loaded enclosure fit and radio performance still need bench evidence.
 
-[KiCad 10 project](hardware/collar/rogi-collar.kicad_pro) · [Schematic PDF](docs/collar-hierarchy.pdf) · [Assembly STEP](mechanical/rogi-revb.step) · [Review BOM](docs/collar-bom.csv) · [Bring-up plan](docs/collar-review.md) · [Download repository](https://github.com/frankie-eight-days/rogi_collar/archive/refs/heads/main.zip)
+[KiCad 10 project](hardware/collar/rogi-collar.kicad_pro) · [Schematic PDF](docs/collar-hierarchy.pdf) · [Assembly STEP](mechanical/rogi-revc.step) · [Review BOM](docs/collar-bom.csv) · [Bring-up plan](docs/collar-review.md) · [Download repository](https://github.com/frankie-eight-days/rogi_collar/archive/refs/heads/main.zip)
 
 ## Inside the collar
 
-![Rev B rear cup, populated board in a cup, and cap from the FreeCAD print models](mechanical/revb/enclosure.jpg)
+![Rev C rear cup, populated board in a cup, and cap from the FreeCAD print models](mechanical/revc/enclosure.jpg)
 
-The new [FreeCAD case](mechanical/revb/rogi-case.FCStd) is **Ø31.70 × 7.90 mm**. The [five-part print plate](mechanical/revb/rogi-fit-5m-pro.3mf) includes inert stand-ins for the PCB and loaded battery so the [height and joint](mechanical/revb/README.md) can be tested before ordering. The trial has no secure closure, seal or wearable attachment.
+The new [FreeCAD case](mechanical/revc/rogi-case.FCStd) is **Ø31.70 × 7.90 mm**. The [five-part print plate](mechanical/revc/rogi-fit-5m-pro.3mf) includes inert stand-ins for the PCB and loaded battery so the [height and joint](mechanical/revc/README.md) can be tested before ordering. The trial has no secure closure, seal or wearable attachment.
 
 The STM32WLE5 sends fixes from the ZOE-M8Q over 915 MHz LoRa. A motion sensor and a digital microphone support event capture. Six exposed Tag-Connect pads provide programming access. A removable rechargeable LIR2032H candidate sits under the PCB. The strap carries a wire antenna soldered at TP401.
 
@@ -25,23 +25,21 @@ The STM32WLE5 sends fixes from the ZOE-M8Q over 915 MHz LoRa. A motion sensor an
 | [Eight schematic sheets](docs/sheets/README.md) · [Manufacturer excerpts](docs/datasheet-excerpts/README.md) | Each sheet embeds an original datasheet crop. Every crop matched its pixels in the exported PDF. |
 | [Electrical checks](docs/collar-review.md#verification) · [STM32 pins](hardware/collar/verification/stm32.csv) · [Copper](docs/collar-copper.png) | KiCad reported zero ERC and DRC violations, unrouted items or schematic differences under the saved rules. |
 
+## What happens when GPS wakes
+
+![Averaged simulation showing the receiver rail and loaded cell at a GPS current step](docs/power-c/wake.png)
+
+Rev C replaces the main LDO with a **3.0 V TPS63900**, a 2.2 µH inductor and two 22 µF capacitors. The regulator has a 100 mA average input setting. In the weak-source example, it would take **91.4 mA** from a 3.0 V, 4 Ω cell to keep the rail regulated. The resulting **2.634 V** at the cell could disconnect the collar. Keep GPS acquisition and LoRa transmit separate.
+
+[Power design and bench criteria](docs/power-c/README.md) · [Power sheet](docs/collar-hierarchy.pdf#page=2) · [Copper and AC plot](docs/power-c/layout.png) · [Capacitor bias curves](docs/power-c/capacitance.md) · [Earlier LDO study](docs/gnss-wake.md)
+
 ## How the strap changes the match
 
-![Electric field of a simulated pulse traveling from the PCB along the antenna wire](em/revb/pulse.gif)
+![Rev C wire launch in air and near a lossy load](em/revc/comparison.png)
 
-The [3D time-domain study](em/revb/README.md) compares four wire lengths on the routed PCB. In air, **92 mm** gave the lowest reflection at 915 MHz. Near the lossy test block, 82 mm looked better at the feed, but the block absorbed **83% of the accepted power**. Start long, measure the assembled pod and trim toward 87 mm before potting.
+The [Rev C field simulations](em/revc/README.md) give **−17.04 dB S11 in air** and **−5.08 dB near a lossy block** for the same 92 mm wire at 915 MHz. The GNSS run checks the empty antenna feed. Measure the installed wire and compare GNSS reception with the converter enabled before potting.
 
-The [cross-section model](em/stack-b/README.md) puts the revised 0.15 mm feeds at 48.81–51.13 Ω on JLC04081H-3313. Five component changes move both radio ports closer to their targets in the [AC analysis](em/ac-b/README.md). Some harmonic rejection gets worse. The ceramic GNSS resonator is absent from the field model, so reception remains an open test.
-
-[Modeled copper](em/revb/mesh.png) · [Launch fields](em/revb/launches.png) · [Wire sweep](em/revb/lengths.png) · [RF matching](em/ac-b/match.png) · [Harmonics](em/ac-b/harmonics.png) · [Simulation data](em/revb/results.csv)
-
-## Power and protection
-
-![Power margins, battery demand and fault simulations for Rev B](docs/power-rev-b.png)
-
-Rev B uses the XB6166IS protector with a 1 kΩ input resistor and a TPS7A20 3.0 V regulator. The [power study](docs/power-rev-b.md) estimates **33.61 mAh over 16 hours** in the middle scenario. A difficult GPS start or an electrical fault can exceed the cell's documented tests even when total charge is adequate. Start with a current-limited battery simulator.
-
-The [GPS switch-on study](docs/gnss-wake.md) found **2.653 V at the receiver** with a 3.0 V, 4 Ω source. That falls below 2.70 V even with TX off. A buck-boost would demand about 91 mA from the same weak source. The [regulator decision](docs/regulator-and-gnss.md) is open until the startup waveform and cell capability are established.
+The earlier Rev B studies cover [four wire lengths](em/revb/README.md), [a pulse traveling along the wire](em/revb/pulse.gif), [feed impedance](em/stack-b/README.md) and [RF matching](em/ac-b/README.md). Use [the Rev B snapshot](https://github.com/frankie-eight-days/rogi_collar/tree/b36f775) to reproduce those studies against the earlier board.
 
 ## Before ordering
 

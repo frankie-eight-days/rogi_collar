@@ -1,0 +1,34 @@
+{
+  "board_sha256": "a38cc3afb9dfbd9f884debbf8b9036a254fadc620c8c66d6a8be00def47f20ff",
+  "name": "long92_load",
+  "options": {
+    "length": 92,
+    "load": true
+  },
+  "port": 0,
+  "f0_MHz": 915.0,
+  "mesh": [
+    87,
+    116,
+    51
+  ],
+  "steps": 82703,
+  "dt_ps": 0.26601335157722555,
+  "time_ns": 22.0,
+  "ground_via_sites": 77,
+  "retained_ground_nodes": 4582,
+  "peak_V": 0.46415895195007323,
+  "last_ns_max_V": 0.00018106713427696377,
+  "z_ohm": [
+    166.5164540921245,
+    37.88761936936924
+  ],
+  "db_own_through": [
+    -5.0765490071576185,
+    -40.20514920624076
+  ],
+  "dS_75pct": [
+    0.0025831010490179216,
+    0.0005032746923042423
+  ]
+}

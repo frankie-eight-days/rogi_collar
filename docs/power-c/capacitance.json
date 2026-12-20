@@ -1,0 +1,89 @@
+{
+  "22uF": {
+    "url": "https://product.samsungsem.com/mlcc/CL10A226MO7JZN.do",
+    "temperature_C": 25.0,
+    "signal_Vrms": 0.5,
+    "frequency_Hz": 120
+  },
+  "10uF": {
+    "url": "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do",
+    "temperature_C": 25.0,
+    "signal_Vrms": 1.0,
+    "frequency_Hz": 1000
+  },
+  "description": "Linear interpolation of typical DC-bias curves, scaled separately to illustrate initial tolerance. No combined temperature or aging guarantee.",
+  "data": [
+    {
+      "V": 2.5,
+      "22uF_typ": 13.398374511108454,
+      "22uF_scaled_0.80": 10.718699608886764,
+      "10uF_typ": 5.748600470081269,
+      "10uF_scaled_0.90": 5.173740423073142,
+      "V_SYS_pair_typ": 19.14697498118972,
+      "V_SYS_pair_scaled": 15.892440031959907
+    },
+    {
+      "V": 2.7,
+      "22uF_typ": 12.620140058020972,
+      "22uF_scaled_0.80": 10.096112046416778,
+      "10uF_typ": 5.391408769361494,
+      "10uF_scaled_0.90": 4.852267892425345,
+      "V_SYS_pair_typ": 18.011548827382466,
+      "V_SYS_pair_scaled": 14.948379938842123
+    },
+    {
+      "V": 3.0,
+      "22uF_typ": 11.510491064438177,
+      "22uF_scaled_0.80": 9.208392851550542,
+      "10uF_typ": 4.884849491408404,
+      "10uF_scaled_0.90": 4.3963645422675635,
+      "V_SYS_pair_typ": 16.39534055584658,
+      "V_SYS_pair_scaled": 13.604757393818105
+    },
+    {
+      "V": 3.3,
+      "22uF_typ": 10.501018833905535,
+      "22uF_scaled_0.80": 8.400815067124428,
+      "10uF_typ": 4.4288310874405115,
+      "10uF_scaled_0.90": 3.9859479786964602,
+      "V_SYS_pair_typ": 14.929849921346047,
+      "V_SYS_pair_scaled": 12.386763045820889
+    },
+    {
+      "V": 3.6,
+      "22uF_typ": 9.645087081507194,
+      "22uF_scaled_0.80": 7.716069665205755,
+      "10uF_typ": 4.052122280878408,
+      "10uF_scaled_0.90": 3.6469100527905676,
+      "V_SYS_pair_typ": 13.697209362385603,
+      "V_SYS_pair_scaled": 11.362979717996323
+    },
+    {
+      "V": 3.7,
+      "22uF_typ": 9.396167734681823,
+      "22uF_scaled_0.80": 7.516934187745459,
+      "10uF_typ": 3.944428457940503,
+      "10uF_scaled_0.90": 3.549985612146453,
+      "V_SYS_pair_typ": 13.340596192622327,
+      "V_SYS_pair_scaled": 11.066919799891913
+    },
+    {
+      "V": 4.0,
+      "22uF_typ": 8.70603363175274,
+      "22uF_scaled_0.80": 6.964826905402193,
+      "10uF_typ": 3.6450238727739235,
+      "10uF_scaled_0.90": 3.280521485496531,
+      "V_SYS_pair_typ": 12.351057504526665,
+      "V_SYS_pair_scaled": 10.245348390898723
+    },
+    {
+      "V": 4.2,
+      "22uF_typ": 8.272222228618126,
+      "22uF_scaled_0.80": 6.6177777828945015,
+      "10uF_typ": 3.4552100621583537,
+      "10uF_scaled_0.90": 3.1096890559425185,
+      "V_SYS_pair_typ": 11.72743229077648,
+      "V_SYS_pair_scaled": 9.727466838837021
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 # Ø31.60 × 7.92 mm tracker study
 
-**Current Rev B fit trial** · [FreeCAD assembly and tolerance budget](revb/README.md) · [Adventurer 5M Pro inert print](revb/rogi-fit-5m-pro.3mf)
+**Current Rev C fit trial** · [FreeCAD assembly and tolerance budget](revc/README.md) · [Adventurer 5M Pro inert print](revc/rogi-fit-5m-pro.3mf)
 
-**This page covers an earlier fit study.** The [current populated STEP](rogi-revb.step) and [removable cell](LIR2032H.step) have separate [model and fit notes](../docs/models.md).
+**This page covers an earlier fit study.** The [current populated STEP](rogi-revc.step) and [removable cell](LIR2032H.step) have separate [model and fit notes](../docs/models.md).
 
 **Status after footprint review.** The [electrical placement check](../docs/pcb-feasibility.md) rejects this arrangement. Use the model for housing and battery fit trials only. The receiver lands, microphone port and radio support parts require changes.
 

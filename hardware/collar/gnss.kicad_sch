@@ -3203,10 +3203,10 @@
 		)
 		(uuid "be7222c0-1f6c-4821-8b70-5c80990affa9")
 	)
-  (text "Rev B     /     Electrical prototype"
+  (text "Rev C     /     Electrical prototype"
     (at 278.13 26.67 0)
     (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
-    (uuid "9222f841-c7ba-46e8-84bf-8ea111d702e3")
+    (uuid "1fc84da8-9f7d-490b-b850-4e31658a5297")
   )
   (symbol
 		(lib_id "Rogi:ZOE-M8Q")
