@@ -1,10 +1,22 @@
 # Rogi Collar
 
+Pierogi spends most of the day exploring the neighborhood. His AirTag relied on nearby devices to report a sighting. In a quiet backyard, we could be looking at an old location with no idea where he’d gone next.
+
+**Rogi is a GPS collar designed to answer two questions. Where is Pierogi now, and where did he go today?** The collar calculates its own position and sends it home over 915 MHz LoRa. The goal is to see a fresh fix while he's still out, without depending on a passing phone.
+
+## How a fix gets home
+
+![Planned system. The GPS collar sends fixes directly or through outdoor LoRa mesh relays to a home station. USB-C connects the station to an always-on Mac mini that stores the route and serves the local map.](docs/system.svg)
+
+The first link to prove is the direct radio path from the collar to the home station. The station plugs into an always-on Mac mini over USB-C. The Mac will keep a local trip history and show the time of the last fix, so an old position is easy to spot.
+
+For yards beyond direct range, the plan is to use the same station hardware outdoors as a **solar-powered mesh relay** with battery backup. If no receiver hears a packet, the collar will save the fix and send it when contact returns. The relays, map and automatic backfill are planned features.
+
+## Collar prototype
+
 ![Blender render of the populated Rev C tracker and its reverse side with an empty coin-cell clip](docs/rogi-hero.jpg)
 
 *Two views of the same board, rendered in Blender Cycles from the [KiCad design](hardware/collar/rogi-collar.kicad_pcb). The clip is empty. The insulated antenna wire and enclosure are separate.* [Open the packed Blender scene](mechanical/rogi-revc.blend) · [Rebuild the render](docs/blender.md)
-
-Rogi is a GPS and LoRa tracker for Pierogi. The goal is to see his latest fix on the home Mac Mini while he's still out exploring, then fill in any gaps when radio coverage returns.
 
 **Rev C uses a TPS63900 buck-boost. Fabrication is on hold.** The four-layer PCB measures 29.10 × 28.80 mm. All 77 planned placements have 3D models. Battery pulse limits, loaded enclosure fit and radio performance still need bench evidence.
 
