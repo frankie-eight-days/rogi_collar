@@ -11,14 +11,16 @@
       "keeper",
       "keeper",
       "keeper",
-      "keeper"
+      "keeper",
+      "saddle",
+      "saddle"
     ],
     "warnings": [],
     "estimates": [
-      "total layer number: 203",
-      "filament used [g] = 111.61",
-      "total filament used [g] = 111.61",
-      "estimated printing time (normal mode) = 2h 58m 30s"
+      "total layer number: 310",
+      "filament used [g] = 120.95",
+      "total filament used [g] = 120.95",
+      "estimated printing time (normal mode) = 3h 32m 29s"
     ]
   }
 ]

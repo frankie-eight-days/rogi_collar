@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2670" height="1950" viewBox="0 0 1780 1300" role="img" aria-labelledby="title desc">
-  <title id="title">Rogi Home Rev F · inside the base station</title>
+  <title id="title">Rogi Home Rev G · inside the base station</title>
   <desc id="desc">The protected battery sits behind the board. A coaxial cable connects the E77 LoRa module to the roof antenna socket. The white headers carry battery power, regulated solar input and external sensor signals. USB-C at the bottom connects to the home computer. Labels identify the weather sensors, charger, voltage regulator, power monitor, battery gauge, flash memory and serial bridge.</desc>
   <!-- Leader coordinates use the 1192 by 1300 view of open.jpg.
-       Rev F source SHA-256 282ceb012a0fedc2cd9994a32509cff31d62de4a2aab9fc720d7b6dbb8f63941
+       Rev G camera and assembly orientation from tools/render/home_e.py, open mode.
        From this directory run rsvg-convert open-callouts.svg -o open-callouts.png -->
   <defs>
     <style>
@@ -33,7 +33,7 @@
       <path d="M 48 1045 H 110 L 311 844"/>
       <path d="M 48 1203 H 206 L 386 1023 V 869"/>
       <path d="M 1144 97 H 1049 L 964 182"/>
-      <path d="M 1144 255 H 1028 L 748 535 H 603"/>
+      <path d="M 1144 255 H 1028 L 747 536 H 600"/>
       <path d="M 1144 413 H 1050 L 814 649 H 713"/>
       <path d="M 1144 571 H 995 L 819 747 H 494"/>
       <path d="M 1144 729 H 937 L 892 774 H 629"/>
@@ -124,7 +124,7 @@
       </g>
     </g>
     <g id="ref-J2">
-      <use xlink:href="#point" x="603" y="535"/>
+      <use xlink:href="#point" x="600" y="536"/>
       <g transform="translate(1294 255)">
         <use xlink:href="#bubble"/>
         <text y="-5">Programming</text>

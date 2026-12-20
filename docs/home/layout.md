@@ -1,12 +1,12 @@
-# Rogi station F · Placement and routing
+# Rogi station G · Placement and routing
 
 [Interactive board viewer](layout.html) · [Zoomable layout PDF](layout.pdf) · [Open the station project](../../hardware/home/rogi-home.kicad_pro)
 
-**[Electrical layout review](physics/review.pdf)** · [Measurements, open issues and sources](physics/README.md). Resolve the charger heat path, CC inputs and programming clearance before assembly.
+**[Electrical layout review](physics/review.pdf)** · [Measurements, open issues and sources](physics/README.md). Compare the Rev F and G simulations. Review U5 via capping, copper balance and the USB connector crossover before assembly.
 
 ![All station references at their KiCad positions beside the front and back routing](layout.png)
 
-Open the downloaded HTML file locally. Use **Longest**, **Most vias** and **Change** to rank routes. Select a component to see its pads, then select a pin to follow its net across the board. Try `U5` for the charger, `LX1` for the converter or `USB_DP` for the USB data path. The placement drawing uses simplified bodies centered on the saved placements. The routing overlay omits pours. The four individual copper views and both silkscreens use KiCad plots, all viewed from the component side.
+Open the downloaded HTML file locally. Switch between Rev F and Rev G at the same zoom and selected net. Use **Longest**, **Most vias** and **Change** to rank routes. Select a component to see its pads, then select a pin to follow its net across the board. Try `U5` for the charger, `LX1` for the converter or `USB_DP` for the USB data path. The placement drawing uses simplified bodies centered on the saved placements. The routing overlay omits pours. The four individual copper views and both silkscreens use KiCad plots, all viewed from the component side.
 
 [KiCad board](../../hardware/home/rogi-home.kicad_pcb) · [Five-sheet schematic](schematic.pdf) · [Component positions](placement.csv) · [Routed PCBA STEP](../../mechanical/home/rogi-home-pcba.step) · [KiCad checks](drc.json) · [Measured geometry](layout.json)
 
@@ -14,28 +14,28 @@ Open the downloaded HTML file locally. Use **Longest**, **Most vias** and **Chan
 
 ## Placement and route comparison
 
-![Rev E and Rev F at the same scale](views/placement.png)
+![Rev F and Rev G at the same scale](views/placement.png)
 
-[Rev E positions](rev-e/placement.csv) · [Rev F positions](placement.csv) · [Per-net measurements](routes.csv) · [Comparison record](layout-check.json) · [Connector guide](connectors.md)
+[Rev F positions](rev-f/placement.csv) · [Rev G positions](placement.csv) · [Per-net measurements](routes.csv) · [Comparison record](layout-check.json) · [Connector guide](connectors.md)
 
-The **38 × 54 × 1.6 mm** station keeps all 82 fitted parts on top. All 82 centers and the programming connector moved relative to checkpoint `c5cfd57`. The coordinates start at the upper left and increase rightward and downward. The review file includes the twelve probes, J2 and four mounting holes. Those 17 features are excluded from the assembly BOM and machine positions.
+The **38 × 54 × 1.6 mm** station keeps all 84 fitted components on top. Eight existing footprints moved from checkpoint `f001976`. C25 bypasses the USB clamp and C26 bridges the UART return references. The coordinates start at the upper left and increase rightward and downward. The twelve probes, J2 and four mounting holes are excluded from the assembly BOM and machine positions.
 
-| Measure | Rev E | Rev F | Reduction |
-|---|---:|---:|---:|
-| Rectangular area | 2,400 mm² | 2,052 mm² | 14.5% |
-| Straight-line connections for the same pads | 929.27 mm | 806.09 mm | 13.3% |
-| Routed tracks, including all branches | 1,334.69 mm | 1,226.73 mm | 8.1% |
-| Bottom tracks | 471.56 mm | 376.32 mm | 20.2% |
-| Vias excluding ground | 112 | 82 | 26.8% |
-| Vias excluding ground and 3.3 V | 93 | 64 | 31.2% |
-| All vias | 240 | 200 | 16.7% |
+| Measure | Rev F | Rev G |
+|---|---:|---:|
+| Area | 2,052 mm² | 2,052 mm² |
+| Straight-line tree between common pads | 806.09 mm | 804.55 mm |
+| Routed tracks, all branches | 1,226.73 mm | 1,226.60 mm |
+| Bottom tracks | 376.32 mm | 380.06 mm |
+| Vias excluding ground | 82 | 82 |
+| Vias excluding ground and 3.3 V | 64 | 63 |
+| All vias | 200 | 201 |
 
-The [comparison script](../../tools/home/compare_routes.py) matches 322 connected pad instances by reference, number and net. It sums the minimum spanning tree between pad centers on each net except the two planes, omitting new test points and mounting holes. This isolates placement from routing. Actual track sums include the new branches, exclude vertical barrel length and ignore copper in pours. The figures for a branched net include all branches.
+The [comparison](../../tools/home/compare_routes.py) matches 322 common pad instances by reference, number and net. It sums a minimum spanning tree between pad centers on each non-plane net, excluding the new capacitors, test points and mounting holes. Routed lengths count branches and exclude barrel length and pours.
 
-- **Radio and storage** — Rotating the E77 puts U13 beside its SPI pins. The flash clock fell from 16.06 to 10.59 mm, MOSI from 30.18 to 12.76 mm and MISO from 21.38 to 12.75 mm. Select grew from 8.82 to 22.47 mm to avoid two vias. All four stay on top. The alternate ANT land remains isolated. Verify that supplied modules select IPEX for the [roof jack](antenna.md).
-- **Weather and power** — Locating the sensors, J5 and gauge on the left shortened SDA and SCL together from 153.23 to 115.43 mm and reduced their via count from 12 to 9. USB_5V lost all four vias. USB_SELECTED went from six to two. Both converter switch runs remain 2.16 mm.
-- **USB and access** — J1, D2 and the serial bridge form a short data path at the bottom. J2 spans the top edge. The new posts, probe clearances, light pipes, weather hood and cable paths match the [93 mm enclosure](mechanical.md). Konnect flagged the deliberate 0.9 mm USB shell overhang and the distance from vertical J4 to the edge. Both have clear insertion paths in CAD. Verify the real plug and pack lead.
-- **Long routes left to inspect** — PACK is the longest non-ground net at 64.53 mm, up from 45.84 mm with its gauge, sensing, pack connector and TP11 branches. It dropped from six to four vias. SYS_RAW grew from 21.51 to 47.77 mm including the TP10 tap. CC1_ADC grew from 45.58 to 51.18 mm but lost two vias. VBUS and SCL still use six vias each, the most outside the planes. Review voltage drop and noise on a powered prototype.
+- **Radio and flash**. The clock now passes 3.36 mm from the modeled IPEX axis. Moving the bus around the module adds 1.69 mm to SCK and 4.34 mm to MOSI. All four SPI routes stay above L2 ground. Verify the IPEX selector and [roof jack](antenna.md).
+- **UART and converter**. Both main UART paths are on L1. The TP2 and TP3 branches use one via each. C13 and C14 now face the converter ground pad. The switch nodes stay short at 2.157 mm each.
+- **USB and debug**. J2 and its deck slot moved together to clear the SWDIO contact. Check the physical plug, rear guide pins and cable. J1 still overhangs the board by 0.9 mm. The plug and J4 have nominal access in the [93 mm enclosure](mechanical.md).
+- **Long runs**. PACK is the longest non-ground net at 64.78 mm including TP11 and the gauge. VBUS has five vias, down from six. SCL retains six. CC1_ADC and CC2_ADC are still 51.18 and 49.82 mm. Check noise, threshold margins and actual I²C rise time during bring-up.
 
 ## Probe access
 
@@ -57,33 +57,33 @@ H1–H4 have 3 mm plated holes and 6 mm exposed grounded lands on both faces for
 
 The working stack is [JLC04161H-3313](https://jlcpcb.com/blog/pcb-ground-loop-noise-reduction), four layers at 1.6 mm. The outer layers carry parts, signals, power and grounded pours. In1 is ground and In2 is 3.3 V. Neither internal plane carries signal traces. The project uses 0.127 mm minimum clearance, 0.13 mm minimum trace and 0.60/0.30 mm through vias. The actual signal minimum is 0.16 mm. The factory LPS22HH footprint has a 0.1291 mm corner gap. Confirm the [process limits](https://jlcpcb.com/capabilities/pcb-capabilities), mask web and stencil in the chosen assembly service.
 
-The USB-C A contacts to U2 measure **9.894 mm per line**, down from 11.494 mm. The 0.16 mm traces run at a 0.28 mm edge gap for just 0.030 mm. The [two-mode field calculation](physics/modes.csv) estimates 91.2–92.9 Ω differential there and 96.5–98.7 Ω for the wider 1.74 mm gap. The close pair represents only a small fraction of the route. The reversible ties measure 5.035 mm on D+ and 4.030 mm on D− between pad centers, with two additional via barrels on D−. Review the [actual USB geometry](physics/usb.png) and [routing priorities](physics/README.md#usb-c-data-and-esd) before ordering.
+The USB-C A contacts to U2 measure **9.608 mm per line**. The [modal calculation](physics/modes.csv) estimates 92.7–94.4 Ω differential at 0.34 mm edge spacing and 96.5–98.8 Ω at 1.88 mm. The duplicate links span 4.270 mm on D+ and 3.465 mm on D− between pad centers, with two additional barrels on D−. D+ remains over 3.5 mm on this measure. Review the [USB geometry and checks](physics/README.md#usb-c-data-and-esd).
 
-The saved PCB contains 736 track segments and 200 vias, including 118 ground vias. The closest via drill edge is 0.20 mm from an SMD pad bounding rectangle. Of 82 non-ground vias, 72 have a ground via within 2 mm. The most distant is 3.71 mm away on SCL. Bottom tracks reference the 3.3 V plane first.
+The PCB has 778 track segments and 201 vias, including 119 on ground. The four vias in U5.17 are intentional. The nearest other via drill edge to any SMD pad bounding rectangle is 0.20 mm away, at U2.1. Of 82 non-ground vias, 66 have a ground via within 2 mm, down from 72. The farthest is 3.71 mm away on SCL. L4 faces +3V3, so a nearby ground via alone cannot close the loop. See the [walk to each bypass](physics/transitions.csv).
 
-The [geometry check](layout.json) sampled the locked top traces at intervals of at most 0.025 mm. All 3,383 samples on the two main USB lines, both switch nodes and four flash signals fell above filled L2 ground. This check excludes the USB connector rollover and via launches. It checks centerlines only. Check edge rates, actual return current and transitions on hardware.
+The [geometry check](layout.json) sampled the locked top traces at intervals up to 0.025 mm. All 4,688 points on the two main USB lines, both switch nodes, two SWD signals and four flash signals sit above L2 ground. The [complete fill check](physics/reference.csv) includes branches, pad launches and the USB rollover. A 0.316 mm centerline gap in an intermediate D+ crossover was removed by moving the D− vias apart. The final D+ width is backed by L2 throughout.
 
-The top ground pour uses 0.16 mm clearance. The bottom uses 0.40 mm with a local 0.15 mm ground pour beneath the radio. Final coverage is 76.24% top, 93.10% ground, 89.84% power and 78.66% bottom, excluding drills, slots and milled edges. The outer difference is **2.42 percentage points** globally. The [4 × 4 mm analysis](tiles.csv) found a local 40.48 point difference at (20, 32) mm under the USB bridge. The inner difference is 3.26 points globally, peaking at 36.99 points on the clipped 2 × 2 mm corner tile at (36, 52) near H4. Review the local imbalance with the fabricator before panelization.
+The top ground pour uses 0.16 mm clearance. The bottom uses 0.40 mm with a local 0.15 mm ground pour beneath the radio. Copper coverage over drilled and milled substrate is 73.68% top, 92.66% ground, 88.81% power and 78.48% bottom. The outer difference grew from 2.42 to **4.81 percentage points** globally. The [4 × 4 mm analysis](tiles.csv) shows the worst outer tile at (20, 40) mm near USB, 55.59 points versus 40.48 at Rev F's worst tile. The inner difference is 3.84 points globally and 36.99 points at the clipped (36, 52) corner tile. Review local imbalance with the fabricator before panelizing. Keep copper clear of the data pair and radio exclusions.
 
 ## Electrical limits to check on the bench
 
 The charger feed from U8 to U5, including the input-capacitor connection, measures 15.855 mm. Using nominal 35 µm copper at 20 °C and 0.01724 Ω·mm²/m gives 25.18 mΩ and **21.88 mV at 869 mA**. This excludes other legs, switches, connectors, contact resistance and shunts. At the same current the 100 mΩ USB shunt alone loses another 86.9 mV. Measure the full path during startup, hot plug and a simultaneous flash write and LoRa burst. The [power analysis](solar.md) includes source thresholds, programmed currents, the NTC limits and the charger heat estimate.
 
-Do the initial test with current-limited supplies and a battery simulator. U5 can dissipate more than 1 W. Its exposed pad connects to the ground return through the grounded pin and an adjacent via. It has no drilled thermal array under the exposed pad. Confirm temperature rise in the closed enclosure and revise the copper or via technology if needed. Confirm that the pack independently prevents charging outside its allowed temperature window.
+Do the initial test with current-limited supplies and a battery simulator. U5 can dissipate more than 1 W. The [thermal pad](physics/spreading.png) now has four 0.30 mm ground drills. Require planarized, filled and copper-capped vias before assembly. Confirm temperature rise in the closed enclosure and revise the copper or via technology if needed. Confirm that the pack independently prevents charging outside its allowed temperature window.
 
 ## Verification and handoff
 
-The saved board passed filled-zone DRC including schematic parity with zero violations and zero unconnected items. There are no excluded violations in the report. KiCad lists skipped rule categories separately. The 82 top-side position rows agree with the fitted references. [Read the schematic evidence](sheets/README.md), [mechanical checks](mechanical.md) and [assembly costs](assembly.csv) together. The hardware is a routed prototype draft. Firmware, component allocation, assembly rotations, CAM outputs, thermal and RF measurements, and environmental qualification remain open.
+The saved board passed filled-zone DRC including schematic parity with zero violations and zero unconnected items. There are no excluded violations in the report. KiCad lists skipped rule categories separately. The 84 top-side position rows agree with the fitted references. [Read the schematic evidence](sheets/README.md), [mechanical checks](mechanical.md) and [assembly costs](assembly.csv) together. The hardware is a routed prototype draft. Firmware, component allocation, assembly rotations, CAM outputs, thermal and RF measurements, and environmental qualification remain open.
 
 | Review area | Status and next owner |
 |---|---|
-| R01–R06, H01, H05 | Verified on F by the schematic and board checks. The 23 MCU assignments include PA9 for J5 and PC13 for power-good. |
+| R01–R06, H01, H05 | Verified on G by the schematic and board checks. The 23 MCU assignments include PA9 for J5 and PC13 for power-good. |
 | L01–L06 | Parts and nominal placement checked. Manufacturing must review the exact QFN stencil, board-specific STEP overrides, supply, inspection and rotations at order time. |
 | P01–P10, B01–B06, H02–H04 | Calculations and test points identified in the power and cable notes. Hardware bring-up must close the pack, cable, source, inrush, fault and thermal issues above. |
 | I01–I07, I09–I11 | Pin allocation and connector mapping checked. Firmware and bench work remain for SWD, I²C behavior, analog calibration, USB, storage, logging and radio operation. I08 is inapplicable because there is no scanned switch array. |
 | E01–E04 | Field deployment remains open pending moisture, mounting, permitted site, power and US radio checks. |
 
-Run the following from the repository root. The board scripts use KiCad 10’s bundled Python on this Mac. The comparison requires local commit `c5cfd57`. The USB solver requires NumPy and SciPy. Coverage uses Matplotlib, Pillow and librsvg. The USB calculation is independent of the KiCad DRC.
+Run the following from the repository root. The board scripts use KiCad 10’s bundled Python on this Mac. The comparison requires local commit `f001976`. The USB solver requires NumPy and SciPy. Coverage uses Matplotlib, Pillow and librsvg. The USB calculation is independent of the KiCad DRC.
 
 ```sh
 python3 -B docs/home/sheets/check_home.py

@@ -1,0 +1,114 @@
+ERC report (2026-12-20T13:06:55, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[four_way_junction]: Four items connected at 685800, 863600
+    ; warning
+    @(68.58 mm, 78.74 mm): Vertical Wire, length 7.62 mm
+    @(33.02 mm, 86.36 mm): Horizontal Wire, length 35.56 mm
+[footprint_link_issues]: Assigned footprint (power_2016) doesn't match footprint filters (Choke_* *Coil* Inductor_* L_*)
+    ; warning
+    @(194.31 mm, 38.10 mm): Symbol L201 [L_Small]
+[four_way_junction]: Four items connected at 1943100, 927100
+    ; warning
+    @(194.31 mm, 92.71 mm): Vertical Wire, length 2.54 mm
+    @(194.31 mm, 92.71 mm): Horizontal Wire, length 6.35 mm
+[footprint_link_issues]: Assigned footprint (lqm2mpn) doesn't match footprint filters (Choke_* *Coil* Inductor_* L_*)
+    ; warning
+    @(82.55 mm, 96.52 mm): Symbol L501 [L_Small]
+[four_way_junction]: Four items connected at 1536700, 1485900
+    ; warning
+    @(153.67 mm, 144.78 mm): Vertical Wire, length 3.81 mm
+    @(151.13 mm, 148.59 mm): Horizontal Wire, length 2.54 mm
+[four_way_junction]: Four items connected at 1460500, 1308100
+    ; warning
+    @(146.05 mm, 125.73 mm): Vertical Wire, length 5.08 mm
+    @(139.70 mm, 130.81 mm): Horizontal Wire, length 6.35 mm
+[four_way_junction]: Four items connected at 1816100, 774700
+    ; warning
+    @(181.61 mm, 77.47 mm): Vertical Wire, length 3.81 mm
+    @(166.37 mm, 77.47 mm): Horizontal Wire, length 15.24 mm
+[four_way_junction]: Four items connected at 736600, 520700
+    ; warning
+    @(62.23 mm, 52.07 mm): Horizontal Wire, length 11.43 mm
+    @(73.66 mm, 52.07 mm): Horizontal Wire, length 11.43 mm
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(41.91 mm, 62.23 mm): Symbol C409 [C_Small]
+[footprint_link_issues]: Assigned footprint (lqw15_80d) doesn't match footprint filters (Choke_* *Coil* Inductor_* L_*)
+    ; warning
+    @(54.61 mm, 92.71 mm): Symbol L401 [L_Small]
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(58.42 mm, 62.23 mm): Symbol C410 [C_Small]
+[footprint_link_issues]: Assigned footprint (lqw15_00d) doesn't match footprint filters (Choke_* *Coil* Inductor_* L_*)
+    ; warning
+    @(72.39 mm, 140.97 mm): Symbol L405 [L_Small]
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(72.39 mm, 149.86 mm): Symbol C412 [C_Small]
+[footprint_link_issues]: Assigned footprint (lqw15_00d) doesn't match footprint filters (Choke_* *Coil* Inductor_* L_*)
+    ; warning
+    @(73.66 mm, 69.85 mm): Symbol L406 [L_Small]
+[four_way_junction]: Four items connected at 736600, 927100
+    ; warning
+    @(73.66 mm, 92.71 mm): Horizontal Wire, length 12.70 mm
+    @(73.66 mm, 92.71 mm): Vertical Wire, length 5.08 mm
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(73.66 mm, 100.33 mm): Symbol C401 [C_Small]
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(95.25 mm, 74.93 mm): Symbol C402 [C_Small]
+[footprint_link_issues]: Assigned footprint (lqw15_80d) doesn't match footprint filters (Choke_* *Coil* Inductor_* L_*)
+    ; warning
+    @(95.25 mm, 92.71 mm): Symbol L402 [L_Small]
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(99.06 mm, 132.08 mm): Symbol C411 [C_Small]
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(115.57 mm, 100.33 mm): Symbol C403 [C_Small]
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(121.92 mm, 139.70 mm): Symbol C413 [C_Small]
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(125.73 mm, 92.71 mm): Symbol C404 [C_Small]
+[footprint_link_issues]: Assigned footprint (lqw15_80d) doesn't match footprint filters (Choke_* *Coil* Inductor_* L_*)
+    ; warning
+    @(140.97 mm, 92.71 mm): Symbol L403 [L_Small]
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(152.40 mm, 64.77 mm): Symbol C414 [C_Small]
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(153.67 mm, 97.79 mm): Symbol C405 [C_Small]
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(214.63 mm, 100.33 mm): Symbol C406 [C_Small]
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(227.33 mm, 109.22 mm): Symbol C407 [C_Small]
+[footprint_link_issues]: Assigned footprint (rf_0402) doesn't match footprint filters (C_*)
+    ; warning
+    @(255.27 mm, 109.22 mm): Symbol C408 [C_Small]
+
+***** Sheet /Power and protection/
+
+***** Sheet /Radio controller/
+
+***** Sheet /915 MHz front end/
+
+***** Sheet /Satellite positioning/
+
+***** Sheet /Motion sensing/
+
+***** Sheet /Acoustic sensing/
+
+***** Sheet /Programming and recovery/
+
+ ** ERC messages: 28  Errors 0  Warnings 28
+
+ ** Ignored checks:
+    - None

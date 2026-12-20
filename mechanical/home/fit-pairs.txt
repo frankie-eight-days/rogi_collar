@@ -1,3 +1,124 @@
+Saddle1 / Saddle2
+Saddle1 / Tray
+Saddle1 / Cover
+Saddle1 / Deck
+Saddle1 / Hood
+Saddle1 / Keeper1
+Saddle1 / Keeper2
+Saddle1 / Keeper3
+Saddle1 / Keeper4
+Saddle1 / UFL
+Saddle1 / UFLCap
+Saddle1 / Coax
+Saddle1 / Crimp
+Saddle1 / Shoulder
+Saddle1 / Bulkhead
+Saddle1 / Thread
+Saddle1 / Insulator
+Saddle1 / Socket
+Saddle1 / Gasket
+Saddle1 / Washer
+Saddle1 / Nut
+Saddle1 / AntennaNut
+Saddle1 / CenterPin
+Saddle1 / WhipBase
+Saddle1 / Grip
+Saddle1 / Whip
+Saddle1 / LidScrew1
+Saddle1 / LidScrew2
+Saddle1 / LidScrew3
+Saddle1 / LidScrew4
+Saddle1 / PCBScrew1
+Saddle1 / PCBScrew2
+Saddle1 / PCBScrew3
+Saddle1 / PCBScrew4
+Saddle1 / DeckScrew1
+Saddle1 / DeckScrew2
+Saddle1 / Disc1
+Saddle1 / Disc2
+Saddle1 / Disc3
+Saddle1 / Disc4
+Saddle1 / RX
+Saddle1 / TX
+Saddle1 / Pouch
+Saddle1 / PCM
+Saddle1 / Label
+Saddle1 / Thermistor
+Saddle1 / PackPlug
+Saddle1 / CellWire1
+Saddle1 / CellWire2
+Saddle1 / CellWire3
+Saddle1 / SolarPlug
+Saddle1 / PanelWire1
+Saddle1 / PanelWire2
+Saddle1 / SolarTail
+Saddle1 / SolarSeal
+Saddle1 / Panel
+Saddle1 / PanelGlass
+Saddle1 / SolarTiles
+Saddle1 / CellLinks
+Saddle1 / Regulator
+Saddle1 / SolarCable
+Saddle2 / Tray
+Saddle2 / Cover
+Saddle2 / Deck
+Saddle2 / Hood
+Saddle2 / Keeper1
+Saddle2 / Keeper2
+Saddle2 / Keeper3
+Saddle2 / Keeper4
+Saddle2 / UFL
+Saddle2 / UFLCap
+Saddle2 / Coax
+Saddle2 / Crimp
+Saddle2 / Shoulder
+Saddle2 / Bulkhead
+Saddle2 / Thread
+Saddle2 / Insulator
+Saddle2 / Socket
+Saddle2 / Gasket
+Saddle2 / Washer
+Saddle2 / Nut
+Saddle2 / AntennaNut
+Saddle2 / CenterPin
+Saddle2 / WhipBase
+Saddle2 / Grip
+Saddle2 / Whip
+Saddle2 / LidScrew1
+Saddle2 / LidScrew2
+Saddle2 / LidScrew3
+Saddle2 / LidScrew4
+Saddle2 / PCBScrew1
+Saddle2 / PCBScrew2
+Saddle2 / PCBScrew3
+Saddle2 / PCBScrew4
+Saddle2 / DeckScrew1
+Saddle2 / DeckScrew2
+Saddle2 / Disc1
+Saddle2 / Disc2
+Saddle2 / Disc3
+Saddle2 / Disc4
+Saddle2 / RX
+Saddle2 / TX
+Saddle2 / Pouch
+Saddle2 / PCM
+Saddle2 / Label
+Saddle2 / Thermistor
+Saddle2 / PackPlug
+Saddle2 / CellWire1
+Saddle2 / CellWire2
+Saddle2 / CellWire3
+Saddle2 / SolarPlug
+Saddle2 / PanelWire1
+Saddle2 / PanelWire2
+Saddle2 / SolarTail
+Saddle2 / SolarSeal
+Saddle2 / Panel
+Saddle2 / PanelGlass
+Saddle2 / SolarTiles
+Saddle2 / CellLinks
+Saddle2 / Regulator
+Saddle2 / SolarCable
 Tray / Cover
 Tray / Deck
 Tray / Hood
@@ -450,6 +571,8 @@ Magnet approach 3 / Tray
 Keeper approach 3 / Tray
 Magnet approach 4 / Tray
 Keeper approach 4 / Tray
+Saddle1 / ExpandedPack
+Saddle2 / ExpandedPack
 Tray / ExpandedPack
 Cover / ExpandedPack
 Deck / ExpandedPack
@@ -491,6 +614,8 @@ Disc3 / ExpandedPack
 Disc4 / ExpandedPack
 RX / ExpandedPack
 TX / ExpandedPack
+U13 / Saddle1
+U13 / Saddle2
 U13 / Tray
 U13 / Cover
 U13 / Deck
@@ -542,6 +667,8 @@ U13 / PanelWire2
 U13 / SolarTail
 U13 / SolarSeal
 U13 / ExpandedPack
+C23 / Saddle1
+C23 / Saddle2
 C23 / Tray
 C23 / Cover
 C23 / Deck
@@ -593,6 +720,8 @@ C23 / PanelWire2
 C23 / SolarTail
 C23 / SolarSeal
 C23 / ExpandedPack
+R29 / Saddle1
+R29 / Saddle2
 R29 / Tray
 R29 / Cover
 R29 / Deck
@@ -644,6 +773,8 @@ R29 / PanelWire2
 R29 / SolarTail
 R29 / SolarSeal
 R29 / ExpandedPack
+R26 / Saddle1
+R26 / Saddle2
 R26 / Tray
 R26 / Cover
 R26 / Deck
@@ -695,6 +826,8 @@ R26 / PanelWire2
 R26 / SolarTail
 R26 / SolarSeal
 R26 / ExpandedPack
+R6 / Saddle1
+R6 / Saddle2
 R6 / Tray
 R6 / Cover
 R6 / Deck
@@ -746,6 +879,8 @@ R6 / PanelWire2
 R6 / SolarTail
 R6 / SolarSeal
 R6 / ExpandedPack
+R28 / Saddle1
+R28 / Saddle2
 R28 / Tray
 R28 / Cover
 R28 / Deck
@@ -797,6 +932,8 @@ R28 / PanelWire2
 R28 / SolarTail
 R28 / SolarSeal
 R28 / ExpandedPack
+R12 / Saddle1
+R12 / Saddle2
 R12 / Tray
 R12 / Cover
 R12 / Deck
@@ -848,6 +985,8 @@ R12 / PanelWire2
 R12 / SolarTail
 R12 / SolarSeal
 R12 / ExpandedPack
+C20 / Saddle1
+C20 / Saddle2
 C20 / Tray
 C20 / Cover
 C20 / Deck
@@ -899,6 +1038,8 @@ C20 / PanelWire2
 C20 / SolarTail
 C20 / SolarSeal
 C20 / ExpandedPack
+Q3 / Saddle1
+Q3 / Saddle2
 Q3 / Tray
 Q3 / Cover
 Q3 / Deck
@@ -950,6 +1091,8 @@ Q3 / PanelWire2
 Q3 / SolarTail
 Q3 / SolarSeal
 Q3 / ExpandedPack
+R33 / Saddle1
+R33 / Saddle2
 R33 / Tray
 R33 / Cover
 R33 / Deck
@@ -1001,6 +1144,8 @@ R33 / PanelWire2
 R33 / SolarTail
 R33 / SolarSeal
 R33 / ExpandedPack
+C11 / Saddle1
+C11 / Saddle2
 C11 / Tray
 C11 / Cover
 C11 / Deck
@@ -1052,6 +1197,8 @@ C11 / PanelWire2
 C11 / SolarTail
 C11 / SolarSeal
 C11 / ExpandedPack
+R19 / Saddle1
+R19 / Saddle2
 R19 / Tray
 R19 / Cover
 R19 / Deck
@@ -1103,6 +1250,61 @@ R19 / PanelWire2
 R19 / SolarTail
 R19 / SolarSeal
 R19 / ExpandedPack
+C26 / Saddle1
+C26 / Saddle2
+C26 / Tray
+C26 / Cover
+C26 / Deck
+C26 / Hood
+C26 / Keeper1
+C26 / Keeper2
+C26 / Keeper3
+C26 / Keeper4
+C26 / UFL
+C26 / UFLCap
+C26 / Coax
+C26 / Crimp
+C26 / Shoulder
+C26 / Bulkhead
+C26 / Thread
+C26 / Insulator
+C26 / Socket
+C26 / Gasket
+C26 / Washer
+C26 / Nut
+C26 / AntennaNut
+C26 / CenterPin
+C26 / WhipBase
+C26 / Grip
+C26 / Whip
+C26 / LidScrew1
+C26 / LidScrew2
+C26 / LidScrew3
+C26 / LidScrew4
+C26 / PCBScrew1
+C26 / PCBScrew2
+C26 / PCBScrew3
+C26 / PCBScrew4
+C26 / DeckScrew1
+C26 / DeckScrew2
+C26 / Disc1
+C26 / Disc2
+C26 / Disc3
+C26 / Disc4
+C26 / RX
+C26 / TX
+C26 / PackPlug
+C26 / CellWire1
+C26 / CellWire2
+C26 / CellWire3
+C26 / SolarPlug
+C26 / PanelWire1
+C26 / PanelWire2
+C26 / SolarTail
+C26 / SolarSeal
+C26 / ExpandedPack
+U3 / Saddle1
+U3 / Saddle2
 U3 / Tray
 U3 / Cover
 U3 / Deck
@@ -1154,6 +1356,8 @@ U3 / PanelWire2
 U3 / SolarTail
 U3 / SolarSeal
 U3 / ExpandedPack
+C22 / Saddle1
+C22 / Saddle2
 C22 / Tray
 C22 / Cover
 C22 / Deck
@@ -1205,6 +1409,8 @@ C22 / PanelWire2
 C22 / SolarTail
 C22 / SolarSeal
 C22 / ExpandedPack
+R34 / Saddle1
+R34 / Saddle2
 R34 / Tray
 R34 / Cover
 R34 / Deck
@@ -1256,6 +1462,8 @@ R34 / PanelWire2
 R34 / SolarTail
 R34 / SolarSeal
 R34 / ExpandedPack
+R16 / Saddle1
+R16 / Saddle2
 R16 / Tray
 R16 / Cover
 R16 / Deck
@@ -1307,6 +1515,8 @@ R16 / PanelWire2
 R16 / SolarTail
 R16 / SolarSeal
 R16 / ExpandedPack
+R7 / Saddle1
+R7 / Saddle2
 R7 / Tray
 R7 / Cover
 R7 / Deck
@@ -1358,6 +1568,8 @@ R7 / PanelWire2
 R7 / SolarTail
 R7 / SolarSeal
 R7 / ExpandedPack
+R15 / Saddle1
+R15 / Saddle2
 R15 / Tray
 R15 / Cover
 R15 / Deck
@@ -1409,6 +1621,8 @@ R15 / PanelWire2
 R15 / SolarTail
 R15 / SolarSeal
 R15 / ExpandedPack
+C18 / Saddle1
+C18 / Saddle2
 C18 / Tray
 C18 / Cover
 C18 / Deck
@@ -1460,6 +1674,8 @@ C18 / PanelWire2
 C18 / SolarTail
 C18 / SolarSeal
 C18 / ExpandedPack
+C8 / Saddle1
+C8 / Saddle2
 C8 / Tray
 C8 / Cover
 C8 / Deck
@@ -1511,6 +1727,8 @@ C8 / PanelWire2
 C8 / SolarTail
 C8 / SolarSeal
 C8 / ExpandedPack
+C14 / Saddle1
+C14 / Saddle2
 C14 / Tray
 C14 / Cover
 C14 / Deck
@@ -1562,6 +1780,8 @@ C14 / PanelWire2
 C14 / SolarTail
 C14 / SolarSeal
 C14 / ExpandedPack
+U11 / Saddle1
+U11 / Saddle2
 U11 / Tray
 U11 / Cover
 U11 / Deck
@@ -1613,6 +1833,8 @@ U11 / PanelWire2
 U11 / SolarTail
 U11 / SolarSeal
 U11 / ExpandedPack
+U2 / Saddle1
+U2 / Saddle2
 U2 / Tray
 U2 / Cover
 U2 / Deck
@@ -1664,6 +1886,8 @@ U2 / PanelWire2
 U2 / SolarTail
 U2 / SolarSeal
 U2 / ExpandedPack
+D3 / Saddle1
+D3 / Saddle2
 D3 / Tray
 D3 / Cover
 D3 / Deck
@@ -1715,6 +1939,8 @@ D3 / PanelWire2
 D3 / SolarTail
 D3 / SolarSeal
 D3 / ExpandedPack
+R14 / Saddle1
+R14 / Saddle2
 R14 / Tray
 R14 / Cover
 R14 / Deck
@@ -1766,6 +1992,8 @@ R14 / PanelWire2
 R14 / SolarTail
 R14 / SolarSeal
 R14 / ExpandedPack
+L1 / Saddle1
+L1 / Saddle2
 L1 / Tray
 L1 / Cover
 L1 / Deck
@@ -1817,6 +2045,8 @@ L1 / PanelWire2
 L1 / SolarTail
 L1 / SolarSeal
 L1 / ExpandedPack
+C4 / Saddle1
+C4 / Saddle2
 C4 / Tray
 C4 / Cover
 C4 / Deck
@@ -1868,6 +2098,8 @@ C4 / PanelWire2
 C4 / SolarTail
 C4 / SolarSeal
 C4 / ExpandedPack
+C10 / Saddle1
+C10 / Saddle2
 C10 / Tray
 C10 / Cover
 C10 / Deck
@@ -1919,6 +2151,8 @@ C10 / PanelWire2
 C10 / SolarTail
 C10 / SolarSeal
 C10 / ExpandedPack
+R22 / Saddle1
+R22 / Saddle2
 R22 / Tray
 R22 / Cover
 R22 / Deck
@@ -1970,6 +2204,8 @@ R22 / PanelWire2
 R22 / SolarTail
 R22 / SolarSeal
 R22 / ExpandedPack
+D1 / Saddle1
+D1 / Saddle2
 D1 / Tray
 D1 / Cover
 D1 / Deck
@@ -2021,6 +2257,8 @@ D1 / PanelWire2
 D1 / SolarTail
 D1 / SolarSeal
 D1 / ExpandedPack
+R17 / Saddle1
+R17 / Saddle2
 R17 / Tray
 R17 / Cover
 R17 / Deck
@@ -2072,6 +2310,8 @@ R17 / PanelWire2
 R17 / SolarTail
 R17 / SolarSeal
 R17 / ExpandedPack
+U1 / Saddle1
+U1 / Saddle2
 U1 / Tray
 U1 / Cover
 U1 / Deck
@@ -2123,6 +2363,8 @@ U1 / PanelWire2
 U1 / SolarTail
 U1 / SolarSeal
 U1 / ExpandedPack
+U7 / Saddle1
+U7 / Saddle2
 U7 / Tray
 U7 / Cover
 U7 / Deck
@@ -2174,6 +2416,8 @@ U7 / PanelWire2
 U7 / SolarTail
 U7 / SolarSeal
 U7 / ExpandedPack
+R27 / Saddle1
+R27 / Saddle2
 R27 / Tray
 R27 / Cover
 R27 / Deck
@@ -2225,6 +2469,8 @@ R27 / PanelWire2
 R27 / SolarTail
 R27 / SolarSeal
 R27 / ExpandedPack
+C17 / Saddle1
+C17 / Saddle2
 C17 / Tray
 C17 / Cover
 C17 / Deck
@@ -2276,6 +2522,8 @@ C17 / PanelWire2
 C17 / SolarTail
 C17 / SolarSeal
 C17 / ExpandedPack
+C21 / Saddle1
+C21 / Saddle2
 C21 / Tray
 C21 / Cover
 C21 / Deck
@@ -2327,6 +2575,8 @@ C21 / PanelWire2
 C21 / SolarTail
 C21 / SolarSeal
 C21 / ExpandedPack
+C19 / Saddle1
+C19 / Saddle2
 C19 / Tray
 C19 / Cover
 C19 / Deck
@@ -2378,6 +2628,8 @@ C19 / PanelWire2
 C19 / SolarTail
 C19 / SolarSeal
 C19 / ExpandedPack
+C6 / Saddle1
+C6 / Saddle2
 C6 / Tray
 C6 / Cover
 C6 / Deck
@@ -2429,6 +2681,8 @@ C6 / PanelWire2
 C6 / SolarTail
 C6 / SolarSeal
 C6 / ExpandedPack
+R24 / Saddle1
+R24 / Saddle2
 R24 / Tray
 R24 / Cover
 R24 / Deck
@@ -2480,6 +2734,8 @@ R24 / PanelWire2
 R24 / SolarTail
 R24 / SolarSeal
 R24 / ExpandedPack
+C1 / Saddle1
+C1 / Saddle2
 C1 / Tray
 C1 / Cover
 C1 / Deck
@@ -2531,6 +2787,8 @@ C1 / PanelWire2
 C1 / SolarTail
 C1 / SolarSeal
 C1 / ExpandedPack
+J4 / Saddle1
+J4 / Saddle2
 J4 / Tray
 J4 / Cover
 J4 / Deck
@@ -2582,6 +2840,8 @@ J4 / PanelWire2
 J4 / SolarTail
 J4 / SolarSeal
 J4 / ExpandedPack
+C24 / Saddle1
+C24 / Saddle2
 C24 / Tray
 C24 / Cover
 C24 / Deck
@@ -2633,6 +2893,8 @@ C24 / PanelWire2
 C24 / SolarTail
 C24 / SolarSeal
 C24 / ExpandedPack
+R5 / Saddle1
+R5 / Saddle2
 R5 / Tray
 R5 / Cover
 R5 / Deck
@@ -2684,6 +2946,8 @@ R5 / PanelWire2
 R5 / SolarTail
 R5 / SolarSeal
 R5 / ExpandedPack
+U5 / Saddle1
+U5 / Saddle2
 U5 / Tray
 U5 / Cover
 U5 / Deck
@@ -2735,6 +2999,8 @@ U5 / PanelWire2
 U5 / SolarTail
 U5 / SolarSeal
 U5 / ExpandedPack
+Q1 / Saddle1
+Q1 / Saddle2
 Q1 / Tray
 Q1 / Cover
 Q1 / Deck
@@ -2786,6 +3052,8 @@ Q1 / PanelWire2
 Q1 / SolarTail
 Q1 / SolarSeal
 Q1 / ExpandedPack
+U4 / Saddle1
+U4 / Saddle2
 U4 / Tray
 U4 / Cover
 U4 / Deck
@@ -2837,6 +3105,8 @@ U4 / PanelWire2
 U4 / SolarTail
 U4 / SolarSeal
 U4 / ExpandedPack
+C15 / Saddle1
+C15 / Saddle2
 C15 / Tray
 C15 / Cover
 C15 / Deck
@@ -2888,6 +3158,8 @@ C15 / PanelWire2
 C15 / SolarTail
 C15 / SolarSeal
 C15 / ExpandedPack
+C16 / Saddle1
+C16 / Saddle2
 C16 / Tray
 C16 / Cover
 C16 / Deck
@@ -2939,6 +3211,8 @@ C16 / PanelWire2
 C16 / SolarTail
 C16 / SolarSeal
 C16 / ExpandedPack
+C9 / Saddle1
+C9 / Saddle2
 C9 / Tray
 C9 / Cover
 C9 / Deck
@@ -2990,6 +3264,8 @@ C9 / PanelWire2
 C9 / SolarTail
 C9 / SolarSeal
 C9 / ExpandedPack
+U6 / Saddle1
+U6 / Saddle2
 U6 / Tray
 U6 / Cover
 U6 / Deck
@@ -3041,6 +3317,8 @@ U6 / PanelWire2
 U6 / SolarTail
 U6 / SolarSeal
 U6 / ExpandedPack
+D2 / Saddle1
+D2 / Saddle2
 D2 / Tray
 D2 / Cover
 D2 / Deck
@@ -3092,6 +3370,8 @@ D2 / PanelWire2
 D2 / SolarTail
 D2 / SolarSeal
 D2 / ExpandedPack
+J3 / Saddle1
+J3 / Saddle2
 J3 / Tray
 J3 / Cover
 J3 / Deck
@@ -3143,6 +3423,8 @@ J3 / PanelWire2
 J3 / SolarTail
 J3 / SolarSeal
 J3 / ExpandedPack
+C13 / Saddle1
+C13 / Saddle2
 C13 / Tray
 C13 / Cover
 C13 / Deck
@@ -3194,6 +3476,8 @@ C13 / PanelWire2
 C13 / SolarTail
 C13 / SolarSeal
 C13 / ExpandedPack
+U12 / Saddle1
+U12 / Saddle2
 U12 / Tray
 U12 / Cover
 U12 / Deck
@@ -3245,6 +3529,61 @@ U12 / PanelWire2
 U12 / SolarTail
 U12 / SolarSeal
 U12 / ExpandedPack
+C25 / Saddle1
+C25 / Saddle2
+C25 / Tray
+C25 / Cover
+C25 / Deck
+C25 / Hood
+C25 / Keeper1
+C25 / Keeper2
+C25 / Keeper3
+C25 / Keeper4
+C25 / UFL
+C25 / UFLCap
+C25 / Coax
+C25 / Crimp
+C25 / Shoulder
+C25 / Bulkhead
+C25 / Thread
+C25 / Insulator
+C25 / Socket
+C25 / Gasket
+C25 / Washer
+C25 / Nut
+C25 / AntennaNut
+C25 / CenterPin
+C25 / WhipBase
+C25 / Grip
+C25 / Whip
+C25 / LidScrew1
+C25 / LidScrew2
+C25 / LidScrew3
+C25 / LidScrew4
+C25 / PCBScrew1
+C25 / PCBScrew2
+C25 / PCBScrew3
+C25 / PCBScrew4
+C25 / DeckScrew1
+C25 / DeckScrew2
+C25 / Disc1
+C25 / Disc2
+C25 / Disc3
+C25 / Disc4
+C25 / RX
+C25 / TX
+C25 / PackPlug
+C25 / CellWire1
+C25 / CellWire2
+C25 / CellWire3
+C25 / SolarPlug
+C25 / PanelWire1
+C25 / PanelWire2
+C25 / SolarTail
+C25 / SolarSeal
+C25 / ExpandedPack
+R8 / Saddle1
+R8 / Saddle2
 R8 / Tray
 R8 / Cover
 R8 / Deck
@@ -3296,6 +3635,8 @@ R8 / PanelWire2
 R8 / SolarTail
 R8 / SolarSeal
 R8 / ExpandedPack
+Q2 / Saddle1
+Q2 / Saddle2
 Q2 / Tray
 Q2 / Cover
 Q2 / Deck
@@ -3347,6 +3688,8 @@ Q2 / PanelWire2
 Q2 / SolarTail
 Q2 / SolarSeal
 Q2 / ExpandedPack
+R31 / Saddle1
+R31 / Saddle2
 R31 / Tray
 R31 / Cover
 R31 / Deck
@@ -3398,6 +3741,8 @@ R31 / PanelWire2
 R31 / SolarTail
 R31 / SolarSeal
 R31 / ExpandedPack
+R1 / Saddle1
+R1 / Saddle2
 R1 / Tray
 R1 / Cover
 R1 / Deck
@@ -3449,6 +3794,8 @@ R1 / PanelWire2
 R1 / SolarTail
 R1 / SolarSeal
 R1 / ExpandedPack
+R25 / Saddle1
+R25 / Saddle2
 R25 / Tray
 R25 / Cover
 R25 / Deck
@@ -3500,6 +3847,8 @@ R25 / PanelWire2
 R25 / SolarTail
 R25 / SolarSeal
 R25 / ExpandedPack
+R30 / Saddle1
+R30 / Saddle2
 R30 / Tray
 R30 / Cover
 R30 / Deck
@@ -3551,6 +3900,8 @@ R30 / PanelWire2
 R30 / SolarTail
 R30 / SolarSeal
 R30 / ExpandedPack
+R9 / Saddle1
+R9 / Saddle2
 R9 / Tray
 R9 / Cover
 R9 / Deck
@@ -3602,6 +3953,8 @@ R9 / PanelWire2
 R9 / SolarTail
 R9 / SolarSeal
 R9 / ExpandedPack
+C3 / Saddle1
+C3 / Saddle2
 C3 / Tray
 C3 / Cover
 C3 / Deck
@@ -3653,6 +4006,8 @@ C3 / PanelWire2
 C3 / SolarTail
 C3 / SolarSeal
 C3 / ExpandedPack
+C5 / Saddle1
+C5 / Saddle2
 C5 / Tray
 C5 / Cover
 C5 / Deck
@@ -3704,6 +4059,8 @@ C5 / PanelWire2
 C5 / SolarTail
 C5 / SolarSeal
 C5 / ExpandedPack
+R21 / Saddle1
+R21 / Saddle2
 R21 / Tray
 R21 / Cover
 R21 / Deck
@@ -3755,6 +4112,8 @@ R21 / PanelWire2
 R21 / SolarTail
 R21 / SolarSeal
 R21 / ExpandedPack
+R2 / Saddle1
+R2 / Saddle2
 R2 / Tray
 R2 / Cover
 R2 / Deck
@@ -3806,6 +4165,8 @@ R2 / PanelWire2
 R2 / SolarTail
 R2 / SolarSeal
 R2 / ExpandedPack
+C7 / Saddle1
+C7 / Saddle2
 C7 / Tray
 C7 / Cover
 C7 / Deck
@@ -3857,6 +4218,8 @@ C7 / PanelWire2
 C7 / SolarTail
 C7 / SolarSeal
 C7 / ExpandedPack
+R18 / Saddle1
+R18 / Saddle2
 R18 / Tray
 R18 / Cover
 R18 / Deck
@@ -3908,6 +4271,8 @@ R18 / PanelWire2
 R18 / SolarTail
 R18 / SolarSeal
 R18 / ExpandedPack
+J5 / Saddle1
+J5 / Saddle2
 J5 / Tray
 J5 / Cover
 J5 / Deck
@@ -3959,6 +4324,8 @@ J5 / PanelWire2
 J5 / SolarTail
 J5 / SolarSeal
 J5 / ExpandedPack
+C2 / Saddle1
+C2 / Saddle2
 C2 / Tray
 C2 / Cover
 C2 / Deck
@@ -4010,6 +4377,8 @@ C2 / PanelWire2
 C2 / SolarTail
 C2 / SolarSeal
 C2 / ExpandedPack
+R4 / Saddle1
+R4 / Saddle2
 R4 / Tray
 R4 / Cover
 R4 / Deck
@@ -4061,6 +4430,8 @@ R4 / PanelWire2
 R4 / SolarTail
 R4 / SolarSeal
 R4 / ExpandedPack
+R11 / Saddle1
+R11 / Saddle2
 R11 / Tray
 R11 / Cover
 R11 / Deck
@@ -4112,6 +4483,8 @@ R11 / PanelWire2
 R11 / SolarTail
 R11 / SolarSeal
 R11 / ExpandedPack
+U8 / Saddle1
+U8 / Saddle2
 U8 / Tray
 U8 / Cover
 U8 / Deck
@@ -4163,6 +4536,8 @@ U8 / PanelWire2
 U8 / SolarTail
 U8 / SolarSeal
 U8 / ExpandedPack
+J1 / Saddle1
+J1 / Saddle2
 J1 / Tray
 J1 / Cover
 J1 / Deck
@@ -4214,6 +4589,8 @@ J1 / PanelWire2
 J1 / SolarTail
 J1 / SolarSeal
 J1 / ExpandedPack
+R23 / Saddle1
+R23 / Saddle2
 R23 / Tray
 R23 / Cover
 R23 / Deck
@@ -4265,6 +4642,8 @@ R23 / PanelWire2
 R23 / SolarTail
 R23 / SolarSeal
 R23 / ExpandedPack
+R10 / Saddle1
+R10 / Saddle2
 R10 / Tray
 R10 / Cover
 R10 / Deck
@@ -4316,6 +4695,8 @@ R10 / PanelWire2
 R10 / SolarTail
 R10 / SolarSeal
 R10 / ExpandedPack
+U10 / Saddle1
+U10 / Saddle2
 U10 / Tray
 U10 / Cover
 U10 / Deck
@@ -4367,6 +4748,8 @@ U10 / PanelWire2
 U10 / SolarTail
 U10 / SolarSeal
 U10 / ExpandedPack
+U9 / Saddle1
+U9 / Saddle2
 U9 / Tray
 U9 / Cover
 U9 / Deck
@@ -4418,6 +4801,8 @@ U9 / PanelWire2
 U9 / SolarTail
 U9 / SolarSeal
 U9 / ExpandedPack
+R13 / Saddle1
+R13 / Saddle2
 R13 / Tray
 R13 / Cover
 R13 / Deck
@@ -4469,6 +4854,8 @@ R13 / PanelWire2
 R13 / SolarTail
 R13 / SolarSeal
 R13 / ExpandedPack
+R32 / Saddle1
+R32 / Saddle2
 R32 / Tray
 R32 / Cover
 R32 / Deck
@@ -4520,6 +4907,8 @@ R32 / PanelWire2
 R32 / SolarTail
 R32 / SolarSeal
 R32 / ExpandedPack
+R3 / Saddle1
+R3 / Saddle2
 R3 / Tray
 R3 / Cover
 R3 / Deck
@@ -4571,6 +4960,8 @@ R3 / PanelWire2
 R3 / SolarTail
 R3 / SolarSeal
 R3 / ExpandedPack
+C12 / Saddle1
+C12 / Saddle2
 C12 / Tray
 C12 / Cover
 C12 / Deck
@@ -4622,6 +5013,8 @@ C12 / PanelWire2
 C12 / SolarTail
 C12 / SolarSeal
 C12 / ExpandedPack
+R20 / Saddle1
+R20 / Saddle2
 R20 / Tray
 R20 / Cover
 R20 / Deck
@@ -4673,6 +5066,8 @@ R20 / PanelWire2
 R20 / SolarTail
 R20 / SolarSeal
 R20 / ExpandedPack
+PCB / Saddle1
+PCB / Saddle2
 PCB / Tray
 PCB / Cover
 PCB / Deck
@@ -5160,6 +5555,9 @@ Whip / DeckScrew1
 Whip / DeckScrew2
 Whip / RX
 Whip / TX
+Rear guide exits / ExpandedPack
+J3 plug approach / Saddle1
+J3 plug approach / Saddle2
 J3 plug approach / Tray
 J3 plug approach / Deck
 J3 plug approach / UFL
@@ -5201,6 +5599,7 @@ J3 plug approach / Q3
 J3 plug approach / R33
 J3 plug approach / C11
 J3 plug approach / R19
+J3 plug approach / C26
 J3 plug approach / U3
 J3 plug approach / C22
 J3 plug approach / R34
@@ -5242,6 +5641,7 @@ J3 plug approach / U6
 J3 plug approach / D2
 J3 plug approach / C13
 J3 plug approach / U12
+J3 plug approach / C25
 J3 plug approach / R8
 J3 plug approach / Q2
 J3 plug approach / R31
@@ -5271,6 +5671,8 @@ J3 plug approach / R3
 J3 plug approach / C12
 J3 plug approach / R20
 J3 plug approach / PCB
+J4 plug approach / Saddle1
+J4 plug approach / Saddle2
 J4 plug approach / Tray
 J4 plug approach / Deck
 J4 plug approach / UFL
@@ -5312,6 +5714,7 @@ J4 plug approach / Q3
 J4 plug approach / R33
 J4 plug approach / C11
 J4 plug approach / R19
+J4 plug approach / C26
 J4 plug approach / U3
 J4 plug approach / C22
 J4 plug approach / R34
@@ -5353,6 +5756,7 @@ J4 plug approach / D2
 J4 plug approach / J3
 J4 plug approach / C13
 J4 plug approach / U12
+J4 plug approach / C25
 J4 plug approach / R8
 J4 plug approach / Q2
 J4 plug approach / R31
@@ -5382,6 +5786,8 @@ J4 plug approach / R3
 J4 plug approach / C12
 J4 plug approach / R20
 J4 plug approach / PCB
+J5 plug approach / Saddle1
+J5 plug approach / Saddle2
 J5 plug approach / Tray
 J5 plug approach / Deck
 J5 plug approach / UFL
@@ -5423,6 +5829,7 @@ J5 plug approach / Q3
 J5 plug approach / R33
 J5 plug approach / C11
 J5 plug approach / R19
+J5 plug approach / C26
 J5 plug approach / U3
 J5 plug approach / C22
 J5 plug approach / R34
@@ -5465,6 +5872,7 @@ J5 plug approach / D2
 J5 plug approach / J3
 J5 plug approach / C13
 J5 plug approach / U12
+J5 plug approach / C25
 J5 plug approach / R8
 J5 plug approach / Q2
 J5 plug approach / R31
@@ -5493,6 +5901,8 @@ J5 plug approach / R3
 J5 plug approach / C12
 J5 plug approach / R20
 J5 plug approach / PCB
+USB access / Saddle1
+USB access / Saddle2
 USB access / Tray
 USB access / Cover
 USB access / Deck
@@ -5548,6 +5958,7 @@ USB access / Q3
 USB access / R33
 USB access / C11
 USB access / R19
+USB access / C26
 USB access / U3
 USB access / C22
 USB access / R34
@@ -5590,6 +6001,7 @@ USB access / D2
 USB access / J3
 USB access / C13
 USB access / U12
+USB access / C25
 USB access / R8
 USB access / Q2
 USB access / R31
@@ -5618,6 +6030,8 @@ USB access / R3
 USB access / C12
 USB access / R20
 USB access / PCB
+TagConnect access / Saddle1
+TagConnect access / Saddle2
 TagConnect access / Tray
 TagConnect access / Deck
 TagConnect access / Keeper1
@@ -5666,6 +6080,7 @@ TagConnect access / Q3
 TagConnect access / R33
 TagConnect access / C11
 TagConnect access / R19
+TagConnect access / C26
 TagConnect access / U3
 TagConnect access / C22
 TagConnect access / R34
@@ -5708,6 +6123,7 @@ TagConnect access / D2
 TagConnect access / J3
 TagConnect access / C13
 TagConnect access / U12
+TagConnect access / C25
 TagConnect access / R8
 TagConnect access / Q2
 TagConnect access / R31
@@ -5737,6 +6153,8 @@ TagConnect access / R3
 TagConnect access / C12
 TagConnect access / R20
 TagConnect access / PCB
+Rear guide exits / Saddle1
+Rear guide exits / Saddle2
 Rear guide exits / Tray
 Rear guide exits / Cover
 Rear guide exits / Deck
@@ -5792,6 +6210,7 @@ Rear guide exits / Q3
 Rear guide exits / R33
 Rear guide exits / C11
 Rear guide exits / R19
+Rear guide exits / C26
 Rear guide exits / U3
 Rear guide exits / C22
 Rear guide exits / R34
@@ -5834,6 +6253,7 @@ Rear guide exits / D2
 Rear guide exits / J3
 Rear guide exits / C13
 Rear guide exits / U12
+Rear guide exits / C25
 Rear guide exits / R8
 Rear guide exits / Q2
 Rear guide exits / R31
@@ -5901,6 +6321,7 @@ TP1 probe / Q3
 TP1 probe / R33
 TP1 probe / C11
 TP1 probe / R19
+TP1 probe / C26
 TP1 probe / U3
 TP1 probe / C22
 TP1 probe / R34
@@ -5943,6 +6364,7 @@ TP1 probe / D2
 TP1 probe / J3
 TP1 probe / C13
 TP1 probe / U12
+TP1 probe / C25
 TP1 probe / R8
 TP1 probe / Q2
 TP1 probe / R31
@@ -6022,6 +6444,7 @@ TP2 probe / Q3
 TP2 probe / R33
 TP2 probe / C11
 TP2 probe / R19
+TP2 probe / C26
 TP2 probe / U3
 TP2 probe / C22
 TP2 probe / R34
@@ -6064,6 +6487,7 @@ TP2 probe / D2
 TP2 probe / J3
 TP2 probe / C13
 TP2 probe / U12
+TP2 probe / C25
 TP2 probe / R8
 TP2 probe / Q2
 TP2 probe / R31
@@ -6143,6 +6567,7 @@ TP3 probe / Q3
 TP3 probe / R33
 TP3 probe / C11
 TP3 probe / R19
+TP3 probe / C26
 TP3 probe / U3
 TP3 probe / C22
 TP3 probe / R34
@@ -6185,6 +6610,7 @@ TP3 probe / D2
 TP3 probe / J3
 TP3 probe / C13
 TP3 probe / U12
+TP3 probe / C25
 TP3 probe / R8
 TP3 probe / Q2
 TP3 probe / R31
@@ -6264,6 +6690,7 @@ TP4 probe / Q3
 TP4 probe / R33
 TP4 probe / C11
 TP4 probe / R19
+TP4 probe / C26
 TP4 probe / U3
 TP4 probe / C22
 TP4 probe / R34
@@ -6306,6 +6733,7 @@ TP4 probe / D2
 TP4 probe / J3
 TP4 probe / C13
 TP4 probe / U12
+TP4 probe / C25
 TP4 probe / R8
 TP4 probe / Q2
 TP4 probe / R31
@@ -6385,6 +6813,7 @@ TP5 probe / Q3
 TP5 probe / R33
 TP5 probe / C11
 TP5 probe / R19
+TP5 probe / C26
 TP5 probe / U3
 TP5 probe / C22
 TP5 probe / R34
@@ -6427,6 +6856,7 @@ TP5 probe / D2
 TP5 probe / J3
 TP5 probe / C13
 TP5 probe / U12
+TP5 probe / C25
 TP5 probe / R8
 TP5 probe / Q2
 TP5 probe / R31
@@ -6506,6 +6936,7 @@ TP6 probe / Q3
 TP6 probe / R33
 TP6 probe / C11
 TP6 probe / R19
+TP6 probe / C26
 TP6 probe / U3
 TP6 probe / C22
 TP6 probe / R34
@@ -6548,6 +6979,7 @@ TP6 probe / D2
 TP6 probe / J3
 TP6 probe / C13
 TP6 probe / U12
+TP6 probe / C25
 TP6 probe / R8
 TP6 probe / Q2
 TP6 probe / R31
@@ -6627,6 +7059,7 @@ TP7 probe / Q3
 TP7 probe / R33
 TP7 probe / C11
 TP7 probe / R19
+TP7 probe / C26
 TP7 probe / U3
 TP7 probe / C22
 TP7 probe / R34
@@ -6669,6 +7102,7 @@ TP7 probe / D2
 TP7 probe / J3
 TP7 probe / C13
 TP7 probe / U12
+TP7 probe / C25
 TP7 probe / R8
 TP7 probe / Q2
 TP7 probe / R31
@@ -6748,6 +7182,7 @@ TP8 probe / Q3
 TP8 probe / R33
 TP8 probe / C11
 TP8 probe / R19
+TP8 probe / C26
 TP8 probe / U3
 TP8 probe / C22
 TP8 probe / R34
@@ -6790,6 +7225,7 @@ TP8 probe / D2
 TP8 probe / J3
 TP8 probe / C13
 TP8 probe / U12
+TP8 probe / C25
 TP8 probe / R8
 TP8 probe / Q2
 TP8 probe / R31
@@ -6869,6 +7305,7 @@ TP9 probe / Q3
 TP9 probe / R33
 TP9 probe / C11
 TP9 probe / R19
+TP9 probe / C26
 TP9 probe / U3
 TP9 probe / C22
 TP9 probe / R34
@@ -6911,6 +7348,7 @@ TP9 probe / D2
 TP9 probe / J3
 TP9 probe / C13
 TP9 probe / U12
+TP9 probe / C25
 TP9 probe / R8
 TP9 probe / Q2
 TP9 probe / R31
@@ -6990,6 +7428,7 @@ TP10 probe / Q3
 TP10 probe / R33
 TP10 probe / C11
 TP10 probe / R19
+TP10 probe / C26
 TP10 probe / U3
 TP10 probe / C22
 TP10 probe / R34
@@ -7032,6 +7471,7 @@ TP10 probe / D2
 TP10 probe / J3
 TP10 probe / C13
 TP10 probe / U12
+TP10 probe / C25
 TP10 probe / R8
 TP10 probe / Q2
 TP10 probe / R31
@@ -7111,6 +7551,7 @@ TP11 probe / Q3
 TP11 probe / R33
 TP11 probe / C11
 TP11 probe / R19
+TP11 probe / C26
 TP11 probe / U3
 TP11 probe / C22
 TP11 probe / R34
@@ -7153,6 +7594,7 @@ TP11 probe / D2
 TP11 probe / J3
 TP11 probe / C13
 TP11 probe / U12
+TP11 probe / C25
 TP11 probe / R8
 TP11 probe / Q2
 TP11 probe / R31
@@ -7232,6 +7674,7 @@ TP12 probe / Q3
 TP12 probe / R33
 TP12 probe / C11
 TP12 probe / R19
+TP12 probe / C26
 TP12 probe / U3
 TP12 probe / C22
 TP12 probe / R34
@@ -7274,6 +7717,7 @@ TP12 probe / D2
 TP12 probe / J3
 TP12 probe / C13
 TP12 probe / U12
+TP12 probe / C25
 TP12 probe / R8
 TP12 probe / Q2
 TP12 probe / R31
@@ -7314,6 +7758,8 @@ TP12 stub / PCBScrew3
 TP12 stub / PCBScrew4
 TP12 stub / DeckScrew1
 TP12 stub / DeckScrew2
+Pole / Saddle1
+Pole / Saddle2
 Pole / Tray
 Pole / Cover
 Pole / Deck
@@ -7380,6 +7826,7 @@ Pole / Q3
 Pole / R33
 Pole / C11
 Pole / R19
+Pole / C26
 Pole / U3
 Pole / C22
 Pole / R34
@@ -7422,6 +7869,7 @@ Pole / D2
 Pole / J3
 Pole / C13
 Pole / U12
+Pole / C25
 Pole / R8
 Pole / Q2
 Pole / R31
@@ -7451,6 +7899,8 @@ Pole / R3
 Pole / C12
 Pole / R20
 Pole / PCB
+Band1 / Saddle1
+Band1 / Saddle2
 Band1 / Tray
 Band1 / Cover
 Band1 / Deck
@@ -7517,6 +7967,7 @@ Band1 / Q3
 Band1 / R33
 Band1 / C11
 Band1 / R19
+Band1 / C26
 Band1 / U3
 Band1 / C22
 Band1 / R34
@@ -7559,6 +8010,7 @@ Band1 / D2
 Band1 / J3
 Band1 / C13
 Band1 / U12
+Band1 / C25
 Band1 / R8
 Band1 / Q2
 Band1 / R31
@@ -7588,6 +8040,8 @@ Band1 / R3
 Band1 / C12
 Band1 / R20
 Band1 / PCB
+Band2 / Saddle1
+Band2 / Saddle2
 Band2 / Tray
 Band2 / Cover
 Band2 / Deck
@@ -7654,6 +8108,7 @@ Band2 / Q3
 Band2 / R33
 Band2 / C11
 Band2 / R19
+Band2 / C26
 Band2 / U3
 Band2 / C22
 Band2 / R34
@@ -7696,6 +8151,7 @@ Band2 / D2
 Band2 / J3
 Band2 / C13
 Band2 / U12
+Band2 / C25
 Band2 / R8
 Band2 / Q2
 Band2 / R31
@@ -7727,6 +8183,8 @@ Band2 / R20
 Band2 / PCB
 Pole / Band1
 Tie feed 1 / Tray
+Tie feed 1 / Saddle1
+Tie feed 1 / Saddle2
 Tie feed 1 / Disc1
 Tie feed 1 / Disc2
 Tie feed 1 / Disc3
@@ -7737,6 +8195,8 @@ Tie feed 1 / Keeper3
 Tie feed 1 / Keeper4
 Pole / Band2
 Tie feed 2 / Tray
+Tie feed 2 / Saddle1
+Tie feed 2 / Saddle2
 Tie feed 2 / Disc1
 Tie feed 2 / Disc2
 Tie feed 2 / Disc3

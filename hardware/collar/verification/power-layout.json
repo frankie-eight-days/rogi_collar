@@ -1,6 +1,6 @@
 {
-  "pcb_sha256": "a38cc3afb9dfbd9f884debbf8b9036a254fadc620c8c66d6a8be00def47f20ff",
-  "segments": 743,
+  "pcb_sha256": "dc681422aecfe2d62eff0cec1709b9fb6206c550518fed93dccbbbf17cd760ac",
+  "segments": 765,
   "via_count": 175,
   "hole_land_screen": [
     [
@@ -28,6 +28,13 @@
       "C203.2",
       -4.135,
       7.23,
+      0.2,
+      "GND"
+    ],
+    [
+      "C503.2",
+      -4.85,
+      -7.75,
       0.2,
       "GND"
     ],

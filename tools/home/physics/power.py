@@ -58,7 +58,7 @@ teal='#007774';ink='#132F3B';gray='#485F67';gold='#DE7C17';red='#BE421C'
 fig=plt.figure(figsize=(14.4,8.6),facecolor='#F8F8F4')
 def note(x,y,s,size=13,color=gray,w='normal'):
     fig.text(x,y,s,size=size,color=color,weight=w)
-note(.048,.941,'ROGI    /    HOME REV F                                  POWER    /    COMPONENT SIDE',10,teal,'bold')
+note(.048,.941,'ROGI    /    HOME REV G                                  POWER    /    COMPONENT SIDE',10,teal,'bold')
 note(.048,.874,'Charger heat spreading and converter returns',24,ink,'bold')
 note(.048,.82,'Teal marks top copper connected to the exposed pad. Outlined circles show drilled vias.',14)
 for side,x0,x1,y0,y1,tag,title in [
@@ -85,14 +85,17 @@ for side,x0,x1,y0,y1,tag,title in [
         x,y=pads[tag]
         ax.add_patch(Rectangle((x-.85,y-.85),1.7,1.7,fill=False,edgecolor='#F6BC43',lw=2.2))
         labelat(x,y,'EP','white',teal,12)
-        for a,b in [(17.63,24.85),(17.569,22.73)]:ax.add_patch(Circle((a,b),.26,fill=False,edgecolor='#F6BC43',lw=2.2))
+        ep=[v['at'] for v in data['vias'] if v['net']=='GND' and max(abs(v['at'][0]-x),abs(v['at'][1]-y))<.85]
+        assert len(ep)==4
+        for a,b in ep:ax.add_patch(Circle((a,b),.22,fill=False,edgecolor='#F6BC43',lw=1.6))
         labelat(12.25,25.38,'IN')
         labelat(15.45,22.84,'SYS')
         labelat(15.5,29.36,'BAT')
-        note(side,.148,'No via under U5. The nearest is 2.53 mm from center.',12,red,'bold')
-        note(side,.108,'Both circled vias share the escape through pin 8.',12)
+        note(side,.148,'Four ground vias sit inside the charger thermal pad.',12,red,'bold')
+        note(side,.108,'Specify a filled, planarized and copper-capped process.',12)
     else:
-        for route in paths(g,o,tag,['C13.2','C14.2']):
+        routes=list(paths(g,o,tag,['C13.2','C14.2']))
+        for route in routes:
             ax.plot(*route.T,color='#FFC452',lw=2.5)
         for k,n in [('L1.1','LX1'),('L1.2','LX2'),('C13.1','IN'),('C14.1','OUT')]:
             labelat(*pads[k],n,fontsize=8)
@@ -101,7 +104,8 @@ for side,x0,x1,y0,y1,tag,title in [
             x,y=pads[k]
             ax.add_patch(Circle((x,y),.09,color='#FFC452'))
             labelat(x+.49,y,n,'white',teal,9)
-        note(side,.148,'The two gold paths each span about 6.4 mm on top.',12,teal,'bold')
+        dist=[np.linalg.norm(np.diff(path,axis=0),axis=1).sum() for path in routes]
+        note(side,.148,f'Ground walks on top measure {dist[0]:.2f} and {dist[1]:.2f} mm.',12,teal,'bold')
         note(side,.108,'Ground on layer 2 provides parallel paths through vias.',12)
 note(.048,.041,'KiCad F.Cu    /    Board coordinates in mm    /    Shortest paths on a 10 µm grid    /    Geometry only, current division unknown    /    PCB '+data['sha'][:12],10)
 fig.savefig(dest,dpi=156)

@@ -1,4 +1,4 @@
-"""Screen L1/L4 transitions using the saved Rogi Home Rev F KiCad plots.
+"""Screen L1/L4 transitions using the saved Rogi Home Rev G KiCad plots.
 
 Run from project root with Python 3, NumPy, Pillow, rsvg-convert and C++17.
 Usage: python3 transitions.py path/to/board.json result.csv [pixels_per_mm]
@@ -94,7 +94,7 @@ def solve(r,n):
         result.append((round(float(pd[i])/q,4),launches[j][1]))
     return result
 sol={r:{n:solve(r,n)for n in planes}for r in caps}
-assert len(caps)==9 and len(vias)==64
+assert len(caps)==10 and len(vias)==63
 rows=[]
 for i,v in enumerate(vias):
     at=v['at']

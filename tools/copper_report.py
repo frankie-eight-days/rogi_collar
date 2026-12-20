@@ -1,7 +1,7 @@
-"""Plot Rev C at one scale and measure Cu coverage on the drilled substrate.
+"""Plot Rev D at one scale and measure Cu coverage on the drilled substrate.
 
 Needs KiCad 10 CLI, rsvg-convert, numpy, Pillow and matplotlib. The outline and
-bore checks deliberately refer to Rev C. Revisit them for an outline change.
+bore checks deliberately refer to Rev D. Revisit them for an outline change.
 """
 from pathlib import Path
 import csv, re, subprocess, tempfile
@@ -49,7 +49,7 @@ def report(folder):
     all_cu=[]
     plt.rcParams.update({'font.family':'DejaVu Sans','text.color':'#162f40'})
     fig=plt.figure(figsize=(11,12.4),facecolor='white')
-    fig.text(.055,.963,'ROGI    /    COLLAR                                     REV C     •     COPPER REVIEW',weight='bold',color='#167678',fontsize=11)
+    fig.text(.055,.963,'ROGI    /    COLLAR                                     REV D     •     COPPER REVIEW',weight='bold',color='#167678',fontsize=11)
     fig.text(.055,.916,'Four copper layers',weight='bold',fontsize=26)
     fig.text(.055,.888,'All layers viewed from above    /    29.10 × 28.80 mm    /    0.80 mm nominal stack',fontsize=11)
     names=['Components, RF and ground','Ground reference','3.0 V and signal routing','Cell contacts, signals and ground']

@@ -1,4 +1,4 @@
-# Rogi Rev C schematic
+# Rogi Rev D schematic
 
 [Eight-page PDF](../collar-hierarchy.pdf) · [Manufacturer documents and page numbers](../datasheet-excerpts/README.md) · [Verification results](../collar-review.md#verification)
 

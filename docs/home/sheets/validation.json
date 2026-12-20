@@ -1,22 +1,22 @@
 {
   "date": "2026-12-20",
-  "revision": "F",
+  "revision": "G",
   "kicad": "10.0.4",
-  "scope": "Base-station schematic change from Rev E. PCB, enclosure, bench measurements and ordering are independent checks.",
+  "scope": "Base-station schematic update from Rev F. PCB, enclosure, bench measurements and ordering are independent checks.",
   "source_sha256": {
-    "docs/home/assembly.csv": "0fc9e69c8cabd33e354e2089b7215becdb7b020b23eae0243669ae5544b575cf",
-    "docs/home/erc.json": "0bad16713966b2dc180eb176a4e77452dd41223026b734c123a5f1103ee7e057",
-    "docs/home/schematic.pdf": "71fedb56c09fa0d08b1ff1a8cf21661f19b55a79aa7d0377b181f56d27b40751",
+    "docs/home/assembly.csv": "b2711cfe342831483db51c654afbabfc8a8b47decba6fc3221b161c9c4962b93",
+    "docs/home/erc.json": "1c3f27ead7e953c9140afb65ffa758379317224707b412b685a7f6211cb2e977",
+    "docs/home/schematic.pdf": "f4c217c04437afd325cdb2c4bc1d71824ebf0106af33b6ceb9f18f358764a29a",
     "docs/home/sheets/charge-input.png": "8e13a7d8241cf1ec58736fe912e27b8598d644a8cc8c2fc55fb4a0d4ff10b2b6",
     "docs/home/sheets/ebyte-fig-3-1.png": "03df599840085766fe8b2fea791f8c5cfee21c0843ad49d8e4f167c29ee4d683",
-    "docs/home/sheets/field.png": "c526ade2f139cb6730d4de83c3193c95286d503bff7c643d8fdb2387d2b21506",
+    "docs/home/sheets/field.png": "d556539451b7fb9a5d03eea8b77aaa1048ab43062adde559205274595460eddb",
     "docs/home/sheets/ina-registers.png": "433e1f2b95e81e40c0bb32f9d879c5208dd2c1bab362640f332b3ddc20608a27",
-    "docs/home/sheets/meter.png": "e9422d8bc77192d5222cc1cbb35345db7a42cd5981b322d4223d5c5568724e8d",
+    "docs/home/sheets/meter.png": "a50219ec6be80607ce3c580d9220808629e6fb58ece092a6ed0f9a0a061ed103",
     "docs/home/sheets/mux-block.png": "d7e15b956b1117eb5f465c358b6cfbec19d4821eb60873b28bbe63a3d7ebc086",
     "docs/home/sheets/pinout.png": "c5350334414612bf3ddd440be12dad40046edff5c251fdd7ec798b5f897106c5",
-    "docs/home/sheets/power.png": "a200819d3074b713acbc4e0c88df4c2c7965a49740a1be58ec4b186a4dd182e5",
-    "docs/home/sheets/radio.png": "dc9a6ef19658d4059513eb4508622fe2bc0682ce4b7d5801f4399469860b8592",
-    "docs/home/sheets/rogi-home.png": "a22aebf94922d12770066fa88acea241f27db67df01ef67c4cb6a52708fcdc9a",
+    "docs/home/sheets/power.png": "4593091ba7984022560e9f79c05af26b2eea527020b335b1fd9dc2164fc5fc5d",
+    "docs/home/sheets/radio.png": "a1ba2acbba2584ec94134348c099c58d802fd3b5724044f10ecf2ca401ea5343",
+    "docs/home/sheets/rogi-home.png": "c3249a136445ba894e7f591932703693bb69e31d883a9d64dc57cc981f9ee118",
     "docs/home/stock.jsonl": "6768e5b8ac7cee738d8d8de66f139f1ac8634f6298e660389bfe5206a5eaeef1",
     "hardware/home/RogiHome.kicad_sym": "3577f339f06886d3652b043ec9a4ef46bcffa84961eac428163baf87b7972a93",
     "hardware/home/RogiHome.pretty/BQ24074_RGT.kicad_mod": "88be402870c4ea3254f7d9a93e5758566566821fc3f578c2b65190a8a2b45841",
@@ -27,12 +27,12 @@
     "hardware/home/RogiHome.pretty/TP_1p8_D1.kicad_mod": "cbd7bcdf9e0276abc320ec12eae9ec70700c4f220fc6d985d29a2f3ffe3ae81d",
     "hardware/home/RogiHome.pretty/TXU0202_DCU.kicad_mod": "1cd2c8d4ce16c27eed04340dcb2a1a95a6f8e284e73b9a3af2778288b5856428",
     "hardware/home/RogiHome.pretty/TYPE-C-31-M-12.kicad_mod": "6bc6cf3cbe8bd224b1f87ffdc069adde47f9be3c67c673d0c2daac9e3ba60b52",
-    "hardware/home/field.kicad_sch": "37ac29c64529bde5b612e3f9ab91eb9f339c1745c166a19b003f3a29229ca72d",
+    "hardware/home/field.kicad_sch": "2f78a5a379a41f4d301e3ce12cb3769cc96e64672485bb3ed6143686b13c633f",
     "hardware/home/fp-lib-table": "843c766bf269718811ddd6b13814093c3aa1c71c8a31690cb18c14d5f14b0010",
-    "hardware/home/meter.kicad_sch": "4d526542cc6e4582fb5a8aef4020f04faf020866caf1c89b7519c160623c5ee4",
-    "hardware/home/power.kicad_sch": "9feceb1465f227f528c2647eda747685014f53a6a010b50717b61aa154c21e75",
-    "hardware/home/radio.kicad_sch": "6493f2428941159a236076ee09bf60944c35491aa31bd82495b9a7388ee381d5",
-    "hardware/home/rogi-home.kicad_sch": "d171f2b626e1801242f0c6fd615bc2ac0d20e6fe0dd024175fe154dbcf9b3c43",
+    "hardware/home/meter.kicad_sch": "9e1c6db3b4e85b0d046b53166c27cf53954797b8926a952c3dc9af82929d9f13",
+    "hardware/home/power.kicad_sch": "6129a5f122a661a0f7ad07a147be1a8dfea0fb5605de566ed6e499d86eeea1ad",
+    "hardware/home/radio.kicad_sch": "499bdfa000e03befc0eb33dc00aaaf645b787a5419ba0f6ba6ed220205563473",
+    "hardware/home/rogi-home.kicad_sch": "bfa589d620795c7433f8065060857af66adcff1b3756be941ce987be43b4b8ca",
     "hardware/home/sym-lib-table": "5fe9dac5ef947d4987643bf6ad08655a53c1dcb18f92ba70c29aa1bcac60210b"
   },
   "images": [
@@ -204,7 +204,7 @@
         "shorts": []
       },
       "check_schematic_overlaps": {
-        "bounds_resolved": 53,
+        "bounds_resolved": 57,
         "bounds_unresolved": [],
         "overlap_count": 0,
         "overlaps": []
@@ -279,6 +279,7 @@
       "C22.1",
       "C23.1",
       "C24.1",
+      "C26.1",
       "C5.1",
       "C6.1",
       "C8.1",
@@ -587,6 +588,7 @@
     ],
     "/VBUS": [
       "C18.1",
+      "C25.1",
       "D2.5",
       "J1.A4",
       "J1.A9",
@@ -614,6 +616,8 @@
       "C22.2",
       "C23.2",
       "C24.2",
+      "C25.2",
+      "C26.2",
       "C3.2",
       "C4.2",
       "C5.2",
@@ -1183,18 +1187,18 @@
       "source": "https://www.lcsc.com/datasheet/C25741.pdf"
     },
     "R12": {
-      "value": "100k",
+      "value": "27k",
       "footprint": "Resistor_SMD:R_0402_1005Metric",
-      "LCSC": "C25741",
-      "MPN": "0402WGF1003TCE",
-      "source": "https://www.lcsc.com/datasheet/C25741.pdf"
+      "LCSC": "C25771",
+      "MPN": "0402WGF2702TCE",
+      "source": "https://www.lcsc.com/datasheet/C25771.pdf"
     },
     "R13": {
-      "value": "100k",
+      "value": "27k",
       "footprint": "Resistor_SMD:R_0402_1005Metric",
-      "LCSC": "C25741",
-      "MPN": "0402WGF1003TCE",
-      "source": "https://www.lcsc.com/datasheet/C25741.pdf"
+      "LCSC": "C25771",
+      "MPN": "0402WGF2702TCE",
+      "source": "https://www.lcsc.com/datasheet/C25771.pdf"
     },
     "U1": {
       "value": "E77-900M22S",
@@ -1300,55 +1304,76 @@
       "LCSC": "C97521",
       "MPN": "W25Q128JVSIQ",
       "source": "https://datasheet.lcsc.com/datasheet/pdf/d009d960f1daec6149edaa35b7dae856.pdf?productCode=C97521"
+    },
+    "C25": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
+    },
+    "C26": {
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "LCSC": "C1525",
+      "MPN": "CL05B104KO5NNNC",
+      "source": "https://www.lcsc.com/datasheet/C1525.pdf"
     }
   },
-  "compared_to_E": {
+  "footprints": {
+    "resolved_types": 29,
+    "references": 101,
+    "mechanical_only_pads": [
+      "J3.MP",
+      "J4.MP",
+      "J5.MP"
+    ],
+    "test_point_mm": {
+      "copper": 1.8,
+      "drill": 1.0
+    },
+    "grounded_hole_mm": {
+      "copper": 6.0,
+      "drill": 3.0
+    }
+  },
+  "saved_file_checks": {
+    "netlist": "KiCad XML exported from saved Rev G hierarchy",
+    "assembly": "KiCad schematic BOM has exactly the 84 fitted references",
+    "source": "Saved by the Konnect file tools. No live PCB was connected to the isolated schematic copy. The live save_project command reported no IPC connection. The stored schematic was independently reopened by KiCad CLI."
+  },
+  "compared_to_F": {
     "all_existing_terminals_preserved": true,
-    "prior_terminals": 319,
-    "current_terminals": 335,
+    "prior_terminals": 335,
+    "current_terminals": 339,
     "added_pins": {
       "+3V3": [
-        "TP4.1",
-        "TP8.1"
+        "C26.1"
       ],
-      "/Metering/PACK": [
-        "TP11.1"
-      ],
-      "/Power/SYS_RAW": [
-        "TP10.1"
-      ],
-      "/Power/VIN_CHG": [
-        "TP12.1"
-      ],
-      "/Radio/UART_RX": [
-        "TP3.1"
-      ],
-      "/Radio/UART_TX": [
-        "TP2.1"
-      ],
-      "/SCL": [
-        "TP6.1"
-      ],
-      "/SDA": [
-        "TP7.1"
+      "/VBUS": [
+        "C25.1"
       ],
       "GND": [
-        "H1.1",
-        "H2.1",
-        "H3.1",
-        "H4.1",
-        "TP1.1",
-        "TP5.1",
-        "TP9.1"
+        "C25.2",
+        "C26.2"
       ]
     },
-    "replaced_symbols": [
-      "H1",
-      "H2",
-      "H3",
-      "H4"
+    "added_components": [
+      "C25",
+      "C26"
     ],
-    "unchanged_fitted_instances": 82,
+    "changed_values": {
+      "R12": [
+        "100k",
+        "27k"
+      ],
+      "R13": [
+        "100k",
+        "27k"
+      ]
+    },
+    "existing_ids_preserved": 99,
+    "unchanged_fitted_instances": 80,
     "pcb_only": [
       "H1",
       "H2",
@@ -1368,27 +1393,5 @@
       "TP8",
       "TP9"
     ]
-  },
-  "footprints": {
-    "resolved_types": 29,
-    "references": 99,
-    "mechanical_only_pads": [
-      "J3.MP",
-      "J4.MP",
-      "J5.MP"
-    ],
-    "test_point_mm": {
-      "copper": 1.8,
-      "drill": 1.0
-    },
-    "grounded_hole_mm": {
-      "copper": 6.0,
-      "drill": 3.0
-    }
-  },
-  "saved_file_checks": {
-    "netlist": "KiCad XML exported from saved Rev F hierarchy",
-    "assembly": "KiCad schematic BOM has exactly the 82 fitted references",
-    "source": "Konnect saved files, unchanged on re-read. Live board IPC was not used for schematic storage."
   }
 }

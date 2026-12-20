@@ -7,7 +7,7 @@ out=Path('docs/home/physics')
 with (out/'modes.csv').open('w') as stream:
     w=csv.writer(stream,lineterminator='\n')
     w.writerow('width_mm,gap_mm,side_ground_mm,mesh_um,extent_h,Zdiff_ohm,Zodd_ohm,Zeven_ohm,kZ_pct,odd_eff_Dk,even_eff_Dk'.split(','))
-    for gap in (.28,.34,1.11,1.74):
+    for gap in (.28,.34,1.11,1.74,1.88):
         for side in (.16,None):
             for step,extent in ((.006,32),(.003,32),(.003,64)):
                 zo,eo=pair(.16,gap,side,step,extent)

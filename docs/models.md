@@ -1,8 +1,8 @@
-# Rev C · Populated board in 3D
+# Rev D · Populated board in 3D
 
-See the [updated FreeCAD case and inert print gauges](../mechanical/revc/README.md) for the 7.90 mm trial around this board.
+See the [updated FreeCAD case and fit checks](../mechanical/revd/README.md) for the 7.90 mm trial around this board.
 
-[Assembled STEP](../mechanical/rogi-revc.step) · [Removable cell STEP](../mechanical/LIR2032H.step) · [KiCad board](../hardware/collar/rogi-collar.kicad_pcb) · [21 component files](../hardware/collar/Rogi.3dshapes/) · [Every placement](../hardware/collar/verification/models.csv)
+[Assembled STEP](../mechanical/rogi-revd.step) · [Removable cell STEP](../mechanical/LIR2032H.step) · [KiCad board](../hardware/collar/rogi-collar.kicad_pcb) · [21 fitted model types](../hardware/collar/Rogi.3dshapes/) · [Every placement](../hardware/collar/verification/models.csv)
 
 | Component side | Battery side |
 | --- | --- |
@@ -26,13 +26,13 @@ The [assembly check](../tools/models/check_assembly.py) read back **359 solids**
 
 The STEP origin is the center of the board circle at the lower face of the exported dielectric. KiCad exported 0.7292 mm of substrate between 0.085 mm mounting offsets on each side. The board specification is still **0.80 mm finished**. Use the exported solid for shape and the fabrication drawing for stack tolerances.
 
-**The finished pod still needs a physical fit test.** The [Rev C case](../mechanical/revc/README.md) uses a 0.90 mm PCB allowance, 1.55 mm above the PCB, 4.05 mm below it, 0.40 mm of total internal clearance and two 0.50 mm skins. That totals 7.90 mm. It excludes a secure closure, sealing and strap hardware. The inductor's modeled height is 1.20 mm, below the front allowance. The earlier [8.10 mm budget](coin-fit.md) used different shell assumptions.
+**The finished pod still needs a physical fit test.** The [Rev D case](../mechanical/revd/README.md) uses a 0.90 mm PCB allowance, 1.55 mm above the PCB, 4.05 mm below it, 0.40 mm of total internal clearance and two 0.50 mm skins. That totals 7.90 mm. It excludes a secure closure, sealing and strap hardware. The inductor's modeled height is 1.20 mm, below the front allowance. The earlier [8.10 mm budget](coin-fit.md) used different shell assumptions.
 
 The clip model has relaxed springs. Simply superimposing the cell intersects them by 10.13 mm³. Keep the two STEP files separate until the springs can be measured under load. The positive face points out toward the clip. The insertion path passes near the microphone vent. The modeled port has only 0.0625 mm nominal radial margin. Verify the gasket and prevent the can from contacting exposed metal during travel. Program with the cell removed. Check the TC2030 cable nose, pin travel, insulation and vent access on an inert assembly.
 
 ## Model selection and attribution
 
-Four models are stock KiCad packages, four are catalog CAD and thirteen are original package reconstructions. The cell is a fourteenth original model delivered separately. The [mechanical notes](models-mechanical.md) document the catalog clip and antenna, the T5848 microphone and cell. The [package notes](models-semiconductors.md) document the six original models for U201, U401, U501, U601, U702 and L501. They also explain which catalog heights failed the drawing checks.
+Four models are stock KiCad packages, three are catalog CAD and fourteen are original package reconstructions. The cell is a fifteenth original model delivered separately. The [mechanical notes](models-mechanical.md) document the catalog clip and antenna, the T5848 microphone and cell. The [package notes](models-semiconductors.md) document the six original models for U201, U401, U501, U601, U702 and L501. They also explain which catalog heights failed the drawing checks.
 
 | Other models | Source and intent |
 | --- | --- |
@@ -41,7 +41,8 @@ Four models are stock KiCad packages, four are catalog CAD and thirteen are orig
 | L201 · DFE201612E | [Original fit envelope](../tools/models/buck_boost.py) with 2.0 × 1.6 mm body and 1.20 mm height per TI Table 8-2. Contact detail is illustrative. |
 | U701 · DBV0005A | [TPS7A02](https://www.ti.com/lit/ds/symlink/tps7a02.pdf). Original SOT-23-5, 0.95 mm pitch, 1.175 mm nominal representation. Use 1.45 mm upper package height for clearance. |
 | LQW15 80D and 00D | Original 1.0 × 0.6 × 0.5 mm envelopes based on the Murata [80 series](https://docs.rs-online.com/5f24/0900766b814fc1aa.pdf#page=1) and [00 series](https://datasheet.octopart.com/LQW15AN10NG00D-Murata-datasheet-138757350.pdf#page=1). Windings, markings, colors and lead bends are illustrative. |
-| Y301 and Y501 | Unmodified EasyEDA official library files attributed to LCSC. [SST C7420782](https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/51ae9b24ba7a408881f7752b57b66e45) and [ECS C2450089](https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/f6a6c4e2b6064954863b1c1311af9424) require a +0.010 mm seating correction in KiCad. Rights remain with their respective owners. |
+| Y301 | [Original NDK model](../tools/models/ndk.py) from [EXS00A-CS06465 p. 1](https://datasheet.lcsc.com/datasheet/pdf/0f4a170f8b3efa2349190a8115e046dc.pdf?productCode=C1986260). 2.00 × 1.60 × 0.45 mm nominal, 0.50 mm maximum height. Terminal 1 is lower left in board view. Cover detail illustrative. |
+| Y501 | Unmodified EasyEDA official library file attributed to LCSC. [ECS C2450089](https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/f6a6c4e2b6064954863b1c1311af9424) requires a +0.010 mm seating correction in KiCad. Rights remain with their respective owners. |
 | MLCCs, 0402 resistors, SC-70-6 devices | Unmodified KiCad C_0402, C_0603, R_0402 and SOT-363 models. Generic package envelopes do not control values, markings or vendor-specific height. Copyright kicad StepUp 2017–2018 and KiCAD 2025. See each STEP header, the [KiCad library license and exception](https://www.kicad.org/libraries/license/) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). |
 
 ## Reproduce
@@ -49,7 +50,7 @@ Four models are stock KiCad packages, four are catalog CAD and thirteen are orig
 Open the [project](../hardware/collar/rogi-collar.kicad_pro) with its adjacent library folders. The assembly opens independently. For an updated assembly, run from the repository root using KiCad CLI 10. Set KICAD_PYTHON to the interpreter with pcbnew and run the second line with PythonOCC 7.8 available. The audit checks KiCad 10's STEP instance conventions, model offsets and placement transforms. A different origin or exporter version may require a deliberate update.
 
 ```sh
-kicad-cli pcb export step --force --no-dnp --user-origin 100x100mm -o mechanical/rogi-revc.step hardware/collar/rogi-collar.kicad_pcb
+kicad-cli pcb export step --force --no-dnp --user-origin 100x100mm -o mechanical/rogi-revd.step hardware/collar/rogi-collar.kicad_pcb
 python3 tools/models/check_assembly.py
 ```
 

@@ -1,0 +1,86 @@
+{
+  "panel": {
+    "preflight": "NOT READY",
+    "issues": [
+      "DRC schematic parity was not checked: kicad-cli reported \"Failed to fetch schematic netlist for parity tests\""
+    ],
+    "population": 462,
+    "sides": {
+      "bottom": 6,
+      "top": 456
+    },
+    "codes": 46,
+    "min_center_spacing_mm": 0.98326,
+    "raw_source_exclusions": [
+      "C407",
+      "C408",
+      "C413",
+      "C502",
+      "C503",
+      "J801",
+      "TP401",
+      "TP501"
+    ],
+    "raw_package_complete": false,
+    "orientation": "PREVIEW_REQUIRED",
+    "correction_policy": "konnect-jlcpcb-cpl-v1",
+    "vendor_specific_corrections": 0,
+    "unmatched_orientations": 462,
+    "artwork": {
+      "rogi-6up-F_Silkscreen.gto": "0412ffda24eb6e9c900d606d95efcc302531b51817d10f28d11defc6bbe075c9",
+      "rogi-6up-F_Cu.gtl": "e3c14de0c3d4be262cc9f639bd867c39e80289400ee33aea2b9bd0311df0ff52",
+      "rogi-6up-B_Silkscreen.gbo": "7a425fb53d348cd79627baf6dfd0a0cf80a051015945bf8f41b8b7df5fcdc8e7",
+      "rogi-6up-In2_Cu.g2": "530fdffb32ce36c51c3ca047abadc883fd38f0bde5dcd7e7729f64bccfb16b22",
+      "rogi-6up-B_Cu.gbl": "8efe4ba251601f1547a32b9538149093a3a2894670ad79e7d4985ee5572a1636",
+      "rogi-6up-F_Mask.gts": "19832d6674421a3cc00128c7dda2e5d4d5270a651f04b7d6aafa148cc5b20b02",
+      "rogi-6up-B_Paste.gbp": "aa02833c8b6023518f138fe3547aba880ded0b3bc98e05079aa5e66866d6f58b",
+      "rogi-6up-B_Mask.gbs": "f910b8d49d25d4afb456b7dacacfe43a535e8a6b1dbe866e615e5eeaf30c1bd4",
+      "rogi-6up-F_Paste.gtp": "6fa24855a2027da0cffd9212085337ea7c5239f46298e3a7af9cc30f4d162f89",
+      "rogi-6up-In1_Cu.g1": "6540c15a0fed5883fc8e5070780b36fc4c0f2103775881b607258fa58685128f",
+      "rogi-6up-Edge_Cuts.gm1": "19b087196ec33043ac72bc549b1db635a163ec97a10ff5596ae4e6e4159378b8",
+      "rogi-6up-NPTH.drl": "f02b0cacc2c71a34a0ae1dbd94bba3a7de6116f85ca13764b3f69eeb7aacc2d8",
+      "rogi-6up-PTH.drl": "b432d2aa0ee7d1201604419d31a91f252ed075085fc63ba1f4374147222c98ff"
+    }
+  },
+  "single": {
+    "preflight": "READY",
+    "issues": [],
+    "population": 77,
+    "sides": {
+      "bottom": 1,
+      "top": 76
+    },
+    "codes": 46,
+    "min_center_spacing_mm": 0.98326,
+    "raw_source_exclusions": [
+      "C407",
+      "C408",
+      "C413",
+      "C502",
+      "C503",
+      "J801",
+      "TP401",
+      "TP501"
+    ],
+    "raw_package_complete": false,
+    "orientation": "PREVIEW_REQUIRED",
+    "correction_policy": "konnect-jlcpcb-cpl-v1",
+    "vendor_specific_corrections": 0,
+    "unmatched_orientations": 77,
+    "artwork": {
+      "rogi-collar-B_Mask.gbs": "445369f93ab514073ab94c73a8a03a77999f13030abeba305ff1c500beaab905",
+      "rogi-collar-F_Paste.gtp": "d96c085a40d98e4c404fc123486d5dbb0706372631f4120b0ac0dd68d835dffb",
+      "rogi-collar-In1_Cu.g1": "f8d48bea23ff99499f14e894b01686a3c2dd1ce11abcc6447c2f9778365c35f4",
+      "rogi-collar-F_Cu.gtl": "8a274d303b3346f384fb3c7bc8ef44a8059562c6e83d4381615b5ba2b98bbb33",
+      "rogi-collar-In2_Cu.g2": "61a51d1b70395f86a7f2298de2cdad17440fff49d09d1c09a35d1347e5c70e56",
+      "rogi-collar-F_Mask.gts": "8c6f8317fc4ab8e804d11d14879d9757c34c1ddd7b2e79e343ab9f6452e6679d",
+      "rogi-collar-B_Cu.gbl": "f15b6ba562d9053d293f1dd3a9d81b2eb01064bf802759f4c226119c0d65997a",
+      "rogi-collar-B_Silkscreen.gbo": "31da569280eba8c90d1c314c9224f7db6a9956d7fe51f3197d09c3967205df44",
+      "rogi-collar-B_Paste.gbp": "1164b22982cb8d7db68d99073a4f10736ceec4e4a5eda85011b2b8b8146922c4",
+      "rogi-collar-Edge_Cuts.gm1": "9ff5ef66b9974dc21af6112ab83d6abb4bc7f87f3a3ee93ca81519f0353a6e0a",
+      "rogi-collar-F_Silkscreen.gto": "869fa9f10180664f3fbb5ccb56ef3f2b4cd23dd6d7621182c53b846c4fff3beb",
+      "rogi-collar-NPTH.drl": "0f5711a5a31d1ea14be553a09fafdc87fce180532dc30ae098d4f93d472a10e4",
+      "rogi-collar-PTH.drl": "c35ce81eadbb91d03170f923cbdb0ca2dc067a2c9ca0ba473dc752bc1b0d1a2a"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Make the dimensional port key from the Rev F enclosure datums. Python 3."""
+"""Make the dimensional port key from the Rev G enclosure datums. Python 3."""
 from pathlib import Path
 import json, math, html
 D=Path(__file__).resolve().parent
@@ -25,7 +25,7 @@ def horizontal(x1,x2,y,y0,mark):
     for x in (x1,x2):line(x,y0,x,y+6,'#8aaba7',1);line(x-4,y+4,x+4,y-4,ink,1.4)
     line(x1,y,x2,y,ink,1.3);text((x1+x2)/2,y-10,mark,18,600,ink,'middle')
 text(70,49,'ROGI   /   HOME + FIELD',16,700,teal,spacing=2.2)
-text(1320,49,'MECHANICAL DRAFT    /    F',16,600,teal,'end',2.)
+text(1320,49,'MECHANICAL DRAFT    /    G',16,600,teal,'end',2.)
 text(70,110,'Bottom edge and airflow',43,650)
 text(1320,107,'Looking up from below    •    Dimensions in mm',19,400,ink,'end')
 line(70,136,1326,136,'#bbd2cf',1)

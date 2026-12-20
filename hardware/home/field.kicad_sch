@@ -2607,20 +2607,20 @@
     )
     (uuid "510d9011-4c05-4cf7-bd4d-6e0ecd3e1879")
   )
-  (text "3.3 V     /     I²C1 and SPI1     /     Rev F     /     Engineering prototype"
-    (at 398.78 21.59 0)
-    (effects (font (size 1.54 1.54) (color 64 87 96 1)) (justify right))
-    (uuid "e7985123-44bb-419d-8da5-f8ac35bf7d3b")
-  )
-  (text "F"
-    (at 391.16 280.289 0)
-    (effects (font (size 1.22 1.22) (bold yes) (color 23 58 74 1)) (justify left))
-    (uuid "f2fac370-eaa1-48c3-986b-dfe6e7a1a242")
-  )
   (text "I²C1    /    Diagnostic pads"
     (at 215.9 110.49 0)
     (effects (font (size 1.56 1.56) (bold yes) (color 0 106 103 1)) (justify left))
     (uuid "a319a92f-1659-4224-994b-63c0b9e86e34")
+  )
+  (text "3.3 V     /     I²C1 and SPI1     /     Rev G     /     Engineering prototype"
+    (at 398.78 21.59 0)
+    (effects (font (size 1.54 1.54) (color 64 87 96 1)) (justify right))
+    (uuid "dac71ab7-5400-47b2-8858-4e697501d600")
+  )
+  (text "G"
+    (at 391.16 280.289 0)
+    (effects (font (size 1.22 1.22) (bold yes) (color 23 58 74 1)) (justify left))
+    (uuid "c22a59ef-8dd1-4e37-b0ff-116adb38879c")
   )
   (symbol
     (lib_id "RogiHome:SHT40")

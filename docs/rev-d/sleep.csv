@@ -1,0 +1,19 @@
+case,cell_V,efficiency_total,TXU_supply_allowance_uA,V_SYS_uA,cell_uA,idle_mAh_24h
+reference excluding TXU ICC,3.0,0.8,0.0,38.1656,50.509,1.2122
+reference excluding TXU ICC,3.0,0.9,0.0,38.1656,45.2082,1.085
+reference excluding TXU ICC,3.6,0.8,0.0,38.1656,42.5578,1.0214
+reference excluding TXU ICC,3.6,0.9,0.0,38.1656,38.1405,0.9154
+reference excluding TXU ICC,4.2,0.8,0.0,38.1656,36.8784,0.8851
+reference excluding TXU ICC,4.2,0.9,0.0,38.1656,33.0922,0.7942
+25 C TXU limit allowance,3.0,0.8,5.0,43.2156,56.8215,1.3637
+25 C TXU limit allowance,3.0,0.9,5.0,43.2156,50.8193,1.2197
+25 C TXU limit allowance,3.6,0.8,5.0,43.2156,47.8182,1.1476
+25 C TXU limit allowance,3.6,0.9,5.0,43.2156,42.8164,1.0276
+25 C TXU limit allowance,4.2,0.8,5.0,43.2156,41.3874,0.9933
+25 C TXU limit allowance,4.2,0.9,5.0,43.2156,37.1001,0.8904
+85 C MCU typical + TXU limit allowance,3.0,0.8,6.0,52.9256,68.959,1.655
+85 C MCU typical + TXU limit allowance,3.0,0.9,6.0,52.9256,61.6082,1.4786
+85 C MCU typical + TXU limit allowance,3.6,0.8,6.0,52.9256,57.9328,1.3904
+85 C MCU typical + TXU limit allowance,3.6,0.9,6.0,52.9256,51.8072,1.2434
+85 C MCU typical + TXU limit allowance,4.2,0.8,6.0,52.9256,50.057,1.2014
+85 C MCU typical + TXU limit allowance,4.2,0.9,6.0,52.9256,44.8064,1.0754

@@ -1,4 +1,4 @@
-"""Regenerate the Rev C inert fit case from the supplied KiCad STEP in FreeCAD 1.1.
+"""Regenerate the Rev C inert fit case (or Rev D with --revd) in FreeCAD 1.1.
 All lengths are in mm. The shell is a dimensional test and has no positive lock.
 Run headlessly as described in revc/README.md. No changes to KiCad or the printer.
 """
@@ -12,7 +12,9 @@ sys.path.append(str(Path(App.__file__).parent/'python3.11'/'site-packages'))
 from PySide6 import QtWidgets
 import FreeCADGui as Gui, Import
 M=Path(__file__).resolve().parent
-OUT=M/'revc'
+REV='D' if '--revd' in sys.argv else 'C'
+OUT=M/('rev'+REV.lower())
+BOARD_STEP=M/('rogi-'+OUT.name+'.step')
 TMP=Path(scratch.name)
 VERIFY=M.parent/'hardware/collar/verification'
 V=App.Vector
@@ -69,7 +71,7 @@ def as_bounds(shape):
     b=shape.optimalBoundingBox()
     return [round(x,5) for x in (b.XMin,b.YMin,b.ZMin,b.XMax,b.YMax,b.ZMax)]
 def read_board():
-    step=M/'rogi-revc.step'
+    step=BOARD_STEP
     report=json.loads((VERIFY/'models.json').read_text())
     assert sha(step)==report['assembly_sha256']
     assert sha(VERIFY.parent/'rogi-collar.kicad_pcb')==report['pcb_sha256']
@@ -117,8 +119,8 @@ def run():
     Gui.showMainWindow()
     for w in QtWidgets.QApplication.topLevelWidgets():w.hide()
     App.ParamGet("User parameter:BaseApp/Preferences/Document").SetBool("SaveThumbnail",False)
-    doc=App.newDocument('RogiRevC')
-    doc.Label='Rogi Rev C   |   inert fit check   |   31.70 × 7.90 mm'
+    doc=App.newDocument('RogiRev'+REV)
+    doc.Label=f'Rogi Rev {REV}   |   inert fit check   |   31.70 × 7.90 mm'
     placed,models=read_board()
     base,lid=make_shells()
     print('Printed bodies',as_bounds(base),as_bounds(lid),flush=True)
@@ -202,7 +204,7 @@ def run():
         assert abs(mesh.Volume-s.Volume)<.01*s.Volume
         mesh.write(str(TMP/(k+'.stl')))
         printed[k]=dict(bounds=as_bounds(s),volume_mm3=round(s.Volume,3),triangles=mesh.CountFacets)
-    report=dict(source_sha256=sha(M/'rogi-revc.step'),kicad_solids=359,step_solids=len(st.Solids),
+    report=dict(source_sha256=sha(BOARD_STEP),kicad_solids=359,step_solids=len(st.Solids),
         outside_mm=as_bounds(st),limits=[31.90,8.00],seat_z=SEAT,nominal_pcb_thickness=BOARD,wall=round(R-BORE,3),
         face_mm=SKIN,rear_mounted_limit_mm=REAR,front_mounted_limit_mm=TOP,max_pcb_mm=UPPER,
         nominal_antenna_to_cap_mm=round(HEIGHT-SKIN-placed['AE501'].BoundBox.ZMax,5),

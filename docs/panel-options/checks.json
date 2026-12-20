@@ -1,0 +1,18 @@
+{
+  "panel_sha256": "5ce283a0b037c74875f70e55736546b263186b6e2d86cd26678b53eb1c684cf3",
+  "quote_only": true,
+  "fit_per_panel": "ADE",
+  "bare_per_panel": "BCF",
+  "placements_per_panel": 231,
+  "inputs": {
+    "Rogi-D1-6up-BOM.csv": "c146433f04dd0481446c31031c97a5128ee8dc4143d8c501aa7fe2e758883a84",
+    "Rogi-D1-6up-CPL.csv": "152de777ddcfcb9870c770afa51ab0a634f76423ed92c1816a286c45c840810a",
+    "Rogi-D1-6up-Gerbers.zip": "9c3c7dc2581e430a37214dacde1635a7dcee5e8861686cd992e63666b987f0cf"
+  },
+  "outputs": {
+    "Rogi-D1-6up-ADE-BOM.csv": "fcf0885323669a1d5f562f4327efadfa2051bce74ce3d5fec6097db2a0e2f1bc",
+    "Rogi-D1-6up-ADE-CPL.csv": "29842a40a9b67f9b4b35dd951317554cb2227ab96ed54e64d41c0d792251ed7f",
+    "Later-six-bare-collars.csv": "5640b584b045d7c9b61d49d05ac3a012bc8669c300900257c7232c5e6f833487",
+    "Rogi-D1-6up-ADE-Assembly.pdf": "21029afeb0e959ce4387757ef0465c1f67ae5df779df65133d6d460f6c471c14"
+  }
+}

@@ -1,0 +1,47 @@
+Manufacturer Part Number,Manufacturer,Quantity,Per collar,Unit references,LCSC,Package,Sourcing note
+XB6166IS,XySemi,6,1,U201,C94310,XB6166IS,Pair with 1k R201. Validate cell cutoff and fault envelope before use.
+ANT3216LL15R1575A,Pulse Elec,6,1,AE501,C5561910,ANT3216,Check mounting edge and feed transition. Tune with the enclosure and cell installed.
+MY-2032-12,MYOUNG,6,1,BT201,C964833,MY_2032_12,Retainer only. Fit the qualified rechargeable cell separately after programming. Verify underside assembly and polarity.
+CL05B104KO5NNNC,Samsung Electro-Mechanics,90,15,C201 C301 C302 C304 C308 C310 C501 C601 C602 C703 C704 C705 C706 C707 C801,C1525,C_0402_1005Metric, LCSC retail stock showed zero. JLC stock screened separately.
+CL10A226MO7JZNC,Samsung Electro-Mechanics,12,2,C202 C203,C2762594,C_0603_1608Metric,"Check effective C at bias, temperature and age on both sides of U202."
+CL05A105KA5NQNC,Samsung Electro-Mechanics,24,4,C205 C306 C701 C702,C52923,C_0402_1005Metric,
+CL10A475KO8NNNC,Samsung Electro-Mechanics,18,3,C303 C307 C504,C19666,C_0603_1608Metric,
+CL05B103KO5NNNC,Samsung Electro-Mechanics,12,2,C204 C305,C318577,C_0402_1005Metric,
+CL05A474KP5NNNC,Samsung Electro-Mechanics,6,1,C309,C47339,C_0402_1005Metric,
+GJM1555C1H5R1WB01D,Murata Electronics,6,1,C401,C437506,RF_0402,Rev B matched starting value. Verify on a conducted RF fixture before release.
+TCC0402COG2R5B500AT,CCTC,6,1,C402,C18164595,RF_0402,"Includes provisional RF value. Confirm loss, tolerance and tuning."
+GJM1555C1H4R7WB01D,Murata Electronics,6,1,C403,C88894,RF_0402,"Includes provisional RF value. Confirm loss, tolerance and tuning."
+GRM1555C1H680GA01D,Murata Electronics,18,3,C404 C406 C410,C237510,RF_0402,"Includes provisional RF value. Confirm loss, tolerance and tuning."
+GJM1555C1H2R7WB01D,Murata Electronics,6,1,C405,C88890,RF_0402,Rev B matched starting value. Verify on a conducted RF fixture before release.
+GRM155R71C473KA01J,Murata Electronics,6,1,C409,C2168391,RF_0402,"Includes provisional RF value. Confirm loss, tolerance and tuning."
+GJM1555C1H5R6WB01D,Murata Electronics,6,1,C411,C882559,RF_0402,"Includes provisional RF value. Confirm loss, tolerance and tuning."
+GJM1555C1H3R3WB01D,Murata Electronics,6,1,C412,C88892,RF_0402,C412. Confirm matching on a conducted RF fixture.
+GRM1555C1H102JA01D,Murata Electronics,6,1,C414,C76947,RF_0402,"Includes provisional RF value. Confirm loss, tolerance and tuning."
+CL10A106KP8NNNC,Samsung Electro-Mechanics,6,1,C603,C19702,C_0603_1608Metric,Provisional MLCC. Reconcile ST bulk recommendation and effective capacitance under bias. LCSC retail stock showed zero. JLC stock screened separately.
+LQW15AN3N3B80D,Murata Electronics,6,1,L401,C341785,LQW15_80D,Rev B matched starting value. Verify on a conducted RF fixture before release.
+LQW15AN3N0B80D,Murata Electronics,6,1,L402,C2041661,LQW15_80D,"Includes provisional RF value. Confirm loss, tolerance and tuning."
+LQW15AN9N1G80D,Murata Electronics,6,1,L403,C7216818,LQW15_80D,"Includes provisional RF value. Confirm loss, tolerance and tuning."
+LQW15AN10NG00D,Murata Electronics,6,1,L405,C90642,LQW15_00D,Rev B matched starting value. Verify on a conducted RF fixture before release.
+LQW15AN47NG00D,Murata Electronics,6,1,L406,C22334,LQW15_00D,"Includes provisional RF value. Confirm loss, tolerance and tuning."
+LQM2MPN2R2NG0L,Murata Electronics,6,1,L501,C83998,LQM2MPN,
+MMICT5848-00-012,TDK InvenSense,6,1,MK701,C20344623,T5848,"Inspect the acoustic bore, paste, orientation and seal."
+0402WGF1001TCE,UNI-ROYAL(Uniroyal Elec),6,1,R201,C11702,R_0402_1005Metric,The 1k on R201 is specified by the XB6166IS application circuit.
+0402WGF0000TCE,UNI-ROYAL(Uniroyal Elec),18,3,R202 R402 R501,C17168,R_0402_1005Metric,
+0402WGF1003TCE,UNI-ROYAL(Uniroyal Elec),24,4,R203 R301 R401 R701,C25741,R_0402_1005Metric,R203 is the high side of the switched battery divider.
+0402WGF4702TCE,UNI-ROYAL(Uniroyal Elec),6,1,R204,C25792,R_0402_1005Metric,Battery divider low side.
+0402WGF2200TCE,UNI-ROYAL(Uniroyal Elec),6,1,R403,C25091,R_0402_1005Metric,
+0402WGF1002TCE,UNI-ROYAL(Uniroyal Elec),18,3,R404 R601 R602,C25744,R_0402_1005Metric,
+TPS63900DSKR,Texas Instruments,6,1,U202,C1518762,TPS63900_DSK,"TPS63900. SEL and CFG1 low, CFG2 511 ohm and CFG3 13.3k. Characterize startup and input pulses."
+TPS22919DCKR,Texas Instruments,12,2,U203 U204,C2149796,SOT-363_SC-70-6,
+STM32WLE5CCU6,STMicroelectronics,6,1,U301,C2888218,QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm,Check UFQFPN land and exposed pad paste. Require capped vias.
+BGS12SN6E6327XTSA1,Infineon Technologies,6,1,U401,C114953,BGS12SN6,
+ZOE-M8Q-0,U-BLOX,6,1,U501,C7398634,ZOE_M8Q,Obsolete. Confirm ZOE-M8Q-0-10 before sourcing any kits.
+LIS2DW12TR,STMicroelectronics,6,1,U601,C189624,LIS2DW12,
+TPS7A0218PDBVR,Texas Instruments,6,1,U701,C3748843,SOT-23-5,
+TXU0304RUTR,Texas Instruments,6,1,U702,C2959768,TXU0304_RUT,
+TXU0101DCKR,Texas Instruments,6,1,U703,C5217868,SOT-363_SC-70-6,
+NX2016SA-32M-EXS00A-CS06465,NDK,6,1,Y301,C1986260,Crystal_NX2016SA,"Internal trim. Ground 2 and 4. Verify startup, drive and burst drift."
+ECS-.327-7-12-TR,ECS,6,1,Y501,C2450089,Crystal_SMD_2012-2Pin_2.0x1.2mm,Provisional RTC crystal. Verify load and layout against receiver limits.
+DFE201612E-2R2M=P2,Murata Electronics,6,1,L201,C337893,Power_2016,TI Table 8-2. Verify land pattern and hot saturation margin.
+0402WGF5110TCE,UNI-ROYAL(Uniroyal Elec),6,1,R205,C25124,R_0402_1005Metric,100 mA average input limit. Require 1% and 100 ppm/K or better.
+0402WGF1332TCE,UNI-ROYAL(Uniroyal Elec),6,1,R206,C122547,R_0402_1005Metric,3.0 V via CFG3. Require 1% and 100 ppm/K or better.

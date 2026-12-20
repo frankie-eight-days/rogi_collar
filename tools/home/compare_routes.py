@@ -1,22 +1,25 @@
-"""Compare KiCad tracks and pad-to-pad placement with the immutable station E checkpoint."""
+"""Compare saved Rev G tracks and common-pad placement with the Rev F checkpoint."""
 import csv
 from collections import defaultdict
 import gc
 from hashlib import sha256
 import json
 import math
+import os
 from pathlib import Path
 import subprocess
 import tempfile
 import pcbnew as p
 
 gc.disable()
-base = 'c5cfd57a5a78bbd3487e38195c3894c5c65c53ef'
-root = Path(__file__).resolve().parents[2]
+base = 'f0019762077c63e3f25a7bdbcbf4c6c913c74eef'
+repo = Path(__file__).resolve().parents[2]
+root = Path(os.environ.get('ROGI_LAYOUT_ROOT', repo)).resolve()
 out = root / 'docs/home'
 name = 'hardware/home/rogi-home.kicad_pcb'
-old = subprocess.check_output(['git', 'show', base + ':' + name], cwd=root)
-assert sha256(old).hexdigest() == '8959a5332d889eb49c0dce5f6ba003589c3517cf5b24a4349696fe0396ce9509'
+old = subprocess.check_output(['git', 'show', base + ':' + name], cwd=repo)
+assert sha256(old).hexdigest() == '0d63db9fc84fb347d6b674f1c648d92f8b8706156b500c6cef395bb4ea9f5eef'
+new_caps = {'C25','C26'}
 def point(pos):
     return tuple(p.ToMM(pos))
 
@@ -46,7 +49,10 @@ def extract(board):
         for pad in f.Pads():
             net = pad.GetNetname()
             if pad.GetNumber() and net:
-                pads[net].append(point(pad.GetPosition()))
+                # Keep the same 322 pads for both ratlines. Measured routing
+                # below includes all diagnostic taps and both new capacitors.
+                if ref not in new_caps:
+                    pads[net].append(point(pad.GetPosition()))
                 keys.append((ref, pad.GetNumber(),net))
     traces = defaultdict(lambda: [0.,0,0.])
     for t in board.GetTracks():
@@ -58,16 +64,18 @@ def extract(board):
             row[0] += length
             if t.GetLayer() == p.B_Cu:
                 row[2] += length
-    for n in traces:
-        traces[n].append(mst(pads[n]) if n not in ('GND','+3V3') else 0.)
-    return traces, positions, sorted(keys)
+    return {n:[*row,mst(pads[n]) if n not in ('GND','+3V3') else 0.] for n,row in traces.items()}, positions, sorted(keys)
 
 with tempfile.TemporaryDirectory() as tmp:
-    E = Path(tmp)/'baseline.kicad_pcb'
-    E.write_bytes(old)
-    a, orig, orig_pads = extract(p.LoadBoard(str(E)))
+    baseline = Path(tmp)/'baseline.kicad_pcb'
+    baseline.write_bytes(old)
+    a, orig, orig_pads = extract(p.LoadBoard(str(baseline)))
 b, new, new_pads = extract(p.LoadBoard(str(root/name)))
-assert orig.keys()==new.keys() and orig_pads==new_pads
+assert new.keys()==orig.keys()|new_caps
+assert len(orig_pads)==322 and orig_pads==[p for p in new_pads if p[0] not in new_caps]
+assert [p for p in new_pads if p[0] in new_caps]==[
+    ('C25','1','/VBUS'),('C25','2','GND'),('C26','1','+3V3'),('C26','2','GND')]
+assert a.keys()==b.keys(), a.keys()^b.keys()
 def summary(rows):
     def total(index, skip=()):
         return round(sum(row[index] for n,row in rows.items() if n not in skip),3)
@@ -77,12 +85,14 @@ def summary(rows):
 metrics = dict(checkpoint=base,before_pcb_sha256=sha256(old).hexdigest(),
                after_pcb_sha256=sha256((root/name).read_bytes()).hexdigest(),
                common_pad_instances=len(orig_pads),original_centers_changed=sum(orig[r]!=new[r] for r in orig),
-               rev_E=summary(a),rev_F=summary(b))
+               added_references=sorted(new_caps),
+               moved_references=sorted(r for r in orig if orig[r]!=new[r]),
+               rev_F=summary(a),rev_G=summary(b))
 with (out/'routes.csv').open('w',newline='') as stream:
     writer=csv.writer(stream,lineterminator='\n')
-    writer.writerow(['net','E_mm','F_mm','change_mm','E_vias','F_vias','E_back_mm','F_back_mm','E_tree_mm','F_tree_mm'])
-    for n in sorted(a.keys()|b.keys(),key=lambda n:(-b[n][0],n)):
-        e,f=a[n],b[n]
-        writer.writerow([n,*[round(i,3) for i in (e[0],f[0],f[0]-e[0],e[1],f[1],e[2],f[2],e[3],f[3])]])
+    writer.writerow(['net','F_mm','G_mm','change_mm','F_vias','G_vias','F_back_mm','G_back_mm','F_tree_mm','G_tree_mm'])
+    for n in sorted(b,key=lambda n:(-b[n][0],n)):
+        f,g=a[n],b[n]
+        writer.writerow([n,*[round(i,3) for i in (f[0],g[0],g[0]-f[0],f[1],g[1],f[2],g[2],f[3],g[3])]])
 (out/'layout-check.json').write_text(json.dumps(metrics,indent=2)+'\n')
 print(json.dumps(metrics))

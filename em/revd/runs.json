@@ -1,0 +1,68 @@
+{
+  "inputs_sha256": {
+    "coupling-c/run.py": "e208ad25c30fb2ea8bbe4ff9e4e695048d74f00bfa986fa2fa357ce91c727ecb",
+    "coupling-c/perturb.py": "20d6c40cdbbc5da8ebc34a387521a5b6f375f20aba7a3ce689651dec7c5b0949",
+    "revc/simulate.py": "4b0d1831aefaf1c42baec70fb090d3900fc9126e9d1c5402b987d8f0d733fa4e",
+    "fields.py": "470adf17e3aed93a1961a7d0656ccfb03ff38447e6dd7e12f980f1c389f0d388",
+    "yee.cpp": "941f567a46cc6d9ba5d07b43795fec32e58c87a825c6cf81e9dd2b9362aa9d31",
+    "coupling-c/results.csv": "0c877dd3e46679d34f045cc90b7bd69821fc5678123e572b6e75f260d86bc0bf"
+  },
+  "air1": {
+    "case": "air",
+    "drive": 1,
+    "board_sha256": "dc681422aecfe2d62eff0cec1709b9fb6206c550518fed93dccbbbf17cd760ac",
+    "mesh": [
+      87,
+      116,
+      51
+    ],
+    "steps": 82703,
+    "dt_ps": 0.26601335157722555,
+    "duration_ns": 22.0,
+    "bridge": [
+      -0.825,
+      1.435,
+      -12.8,
+      0.6
+    ],
+    "via_sites": 77,
+    "edits": {
+      "restored_xy": [
+        [
+          -3.45,
+          -9.469999999999999
+        ]
+      ]
+    },
+    "tail_peak_ratio": 0.0004038902517569911
+  },
+  "air2": {
+    "case": "air",
+    "drive": 2,
+    "board_sha256": "dc681422aecfe2d62eff0cec1709b9fb6206c550518fed93dccbbbf17cd760ac",
+    "mesh": [
+      87,
+      116,
+      51
+    ],
+    "steps": 82703,
+    "dt_ps": 0.26601335157722555,
+    "duration_ns": 22.0,
+    "bridge": [
+      -0.825,
+      1.435,
+      -12.8,
+      0.6
+    ],
+    "via_sites": 77,
+    "edits": {
+      "restored_xy": [
+        [
+          -3.45,
+          -9.469999999999999
+        ]
+      ]
+    },
+    "tail_peak_ratio": 0.00011189328893543086
+  }
+}

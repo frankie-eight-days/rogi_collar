@@ -1083,16 +1083,6 @@
     (effects (font (size 1.4 1.4) (bold yes) (color 149 70 26 1)) (justify left))
     (uuid "ae44581a-7278-43f8-a47c-f3893192d2ff")
   )
-  (text "915 MHz     /     United States     /     Rev F     /     Engineering prototype"
-    (at 398.78 21.59 0)
-    (effects (font (size 1.54 1.54) (color 64 87 96 1)) (justify right))
-    (uuid "746e6c2e-ce33-4c13-964c-f1c8dfa68901")
-  )
-  (text "F"
-    (at 391.16 280.289 0)
-    (effects (font (size 1.22 1.22) (bold yes) (color 23 58 74 1)) (justify left))
-    (uuid "7f28e702-79eb-4b0c-aea1-a0bcb91e769f")
-  )
   (text "TP9, TP10, TP12    /    Power"
     (at 82.55 115.57 0)
     (effects (font (size 1.36 1.36) (color 0 106 103 1)))
@@ -1112,6 +1102,16 @@
     (at 350.52 137.16 0)
     (effects (font (size 1.36 1.36) (color 0 106 103 1)))
     (uuid "bec2e329-a62f-4441-ba46-a94992b763a9")
+  )
+  (text "915 MHz     /     United States     /     Rev G     /     Engineering prototype"
+    (at 398.78 21.59 0)
+    (effects (font (size 1.54 1.54) (color 64 87 96 1)) (justify right))
+    (uuid "f6150df5-b757-48a2-84fe-dea50bbeaa64")
+  )
+  (text "G"
+    (at 391.16 280.289 0)
+    (effects (font (size 1.22 1.22) (bold yes) (color 23 58 74 1)) (justify left))
+    (uuid "d845b3eb-d4c2-4fe0-a4e3-e084997c1e08")
   )
   (symbol
 		(lib_id "power:+3V3")

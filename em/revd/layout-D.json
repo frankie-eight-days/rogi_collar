@@ -1,0 +1,560 @@
+{
+  "board_sha256": "dc681422aecfe2d62eff0cec1709b9fb6206c550518fed93dccbbbf17cd760ac",
+  "stack": {
+    "status": "PROPOSED",
+    "height": 0.0994,
+    "er": 4.1,
+    "tan_delta": 0.018,
+    "copper": 0.035,
+    "mask": 0.01524,
+    "mask_er": 3.3
+  },
+  "parts": {
+    "AE501": "ANT3216LL15R1575A",
+    "C401": "5p1",
+    "C402": "2p5",
+    "C403": "4p7",
+    "C404": "68p",
+    "C405": "2p7",
+    "C406": "68p",
+    "C407": "DNP",
+    "C408": "DNP",
+    "C409": "47n",
+    "C410": "68p",
+    "C411": "5p6",
+    "C412": "3p3",
+    "C413": "DNP",
+    "C502": "DNP",
+    "C503": "DNP",
+    "L401": "3n3",
+    "L402": "3n0",
+    "L403": "9n1",
+    "L405": "10nH",
+    "L406": "47nH",
+    "R402": "0R",
+    "R501": "0R",
+    "TP401": "STRAP",
+    "U301": "STM32WLE5CCU6",
+    "U401": "BGS12SN6",
+    "U501": "ZOE-M8Q-0"
+  },
+  "confirmed_ac_b_fields": [
+    "parts",
+    "stack",
+    "gnss_cut"
+  ],
+  "copper_in_window_mm2": {
+    "F.Cu": {
+      "GND": 1.848,
+      "Net-(AE501-FEED)": 3.9303912
+    },
+    "In1.Cu": {},
+    "In2.Cu": {},
+    "B.Cu": {}
+  },
+  "signal": {
+    "LP": {
+      "net": "/915 MHz front end/RFO_LP",
+      "length_mm": 1.27348,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.49686,
+      "min_gap_other_net_mm": 0.29000000000000625,
+      "other_net": "/915 MHz front end/RFI_N",
+      "widths_mm": [
+        0.17
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "RXP": {
+      "net": "/915 MHz front end/RFI_P",
+      "length_mm": 4.27177,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.1605,
+      "min_gap_other_net_mm": 0.1952691193458072,
+      "other_net": "Net-(U301-BOOT0)",
+      "widths_mm": [
+        0.14
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "RXN": {
+      "net": "/915 MHz front end/RFI_N",
+      "length_mm": 2.28978,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.1605,
+      "min_gap_other_net_mm": 0.3050000000000068,
+      "other_net": "/915 MHz front end/RFI_P",
+      "widths_mm": [
+        0.14
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "BIAS": {
+      "net": "/915 MHz front end/VR_PA",
+      "length_mm": 4.3842,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.1605,
+      "min_gap_other_net_mm": 0.2600000000000051,
+      "other_net": "unconnected-(U301-RFO_HP-Pad23)",
+      "widths_mm": [
+        0.23
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "TXA": {
+      "net": "Net-(C401-Pad1)",
+      "length_mm": 4.44388,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.1605,
+      "min_gap_other_net_mm": 0.39402668894243603,
+      "other_net": "/915 MHz front end/RF_SW_EN",
+      "widths_mm": [
+        0.17,
+        0.22
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "TXB": {
+      "net": "Net-(C402-Pad2)",
+      "length_mm": 3.47196,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.1605,
+      "min_gap_other_net_mm": 0.18794878166865767,
+      "other_net": "Net-(C404-Pad2)",
+      "widths_mm": [
+        0.17
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "TXC": {
+      "net": "Net-(C404-Pad2)",
+      "length_mm": 1.24131,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.16049,
+      "min_gap_other_net_mm": 0.4255688559509542,
+      "other_net": "Net-(C402-Pad2)",
+      "widths_mm": [
+        0.17
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "SWT": {
+      "net": "Net-(U401-RF2_TX)",
+      "length_mm": 2.21681,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.1605,
+      "min_gap_other_net_mm": 0.1874686820984015,
+      "other_net": "Net-(U401-CTRL)",
+      "widths_mm": [
+        0.17
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "SWR": {
+      "net": "Net-(U401-RF1_RX)",
+      "length_mm": 4.19884,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.16049,
+      "min_gap_other_net_mm": 0.19000000000002615,
+      "other_net": "Net-(U401-VDD)",
+      "widths_mm": [
+        0.17
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "COM": {
+      "net": "Net-(U401-COMMON)",
+      "length_mm": 0.84071,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.1605,
+      "min_gap_other_net_mm": 0.20000000000000281,
+      "other_net": "Net-(U401-VDD)",
+      "widths_mm": [
+        0.15
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "ANTA": {
+      "net": "Net-(C406-Pad2)",
+      "length_mm": 3.41907,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.1605,
+      "min_gap_other_net_mm": 0.4108935777509332,
+      "other_net": "Net-(U401-VDD)",
+      "widths_mm": [
+        0.15
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "ANTB": {
+      "net": "Net-(C408-Pad1)",
+      "length_mm": 3.00142,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.1605,
+      "min_gap_other_net_mm": 0.644999999999996,
+      "other_net": "Net-(C406-Pad2)",
+      "widths_mm": [
+        0.15
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "L1IN": {
+      "net": "Net-(U501-RF_IN)",
+      "length_mm": 3.79137,
+      "off_ground_mm": 0.0,
+      "near_edge_mm": 0.0,
+      "nearest_side_ground_mm": 0.1605,
+      "min_gap_other_net_mm": 0.255196003103492,
+      "other_net": "Net-(U501-SAFEBOOT)",
+      "widths_mm": [
+        0.15
+      ],
+      "track_area_off_plane_mm2": 0.0
+    },
+    "L1FEED": {
+      "net": "Net-(AE501-FEED)",
+      "length_mm": 7.69114,
+      "off_ground_mm": 4.95746,
+      "near_edge_mm": 5.05686,
+      "nearest_side_ground_mm": 0.1605,
+      "min_gap_other_net_mm": 0.4654158556320217,
+      "other_net": "Net-(U501-SAFEBOOT)",
+      "widths_mm": [
+        0.14,
+        0.15,
+        0.45,
+        0.75
+      ],
+      "track_area_off_plane_mm2": 3.086004173353526
+    }
+  },
+  "returns": {
+    "AE501.2": {
+      "via_kicad_mm": [
+        102.9,
+        87.2
+      ],
+      "straight_mm": 1.3250000000000028,
+      "path_mm": 1.3250000000000028,
+      "path_kicad_mm": [
+        [
+          101.575,
+          87.2
+        ],
+        [
+          102.9,
+          87.2
+        ]
+      ]
+    },
+    "U501.A3": {
+      "via_kicad_mm": [
+        95.15,
+        92.25
+      ],
+      "straight_mm": 1.0791200118615578,
+      "path_mm": 1.0791200118615578,
+      "path_kicad_mm": [
+        [
+          95.29000000000005,
+          93.32000000000004
+        ],
+        [
+          95.15,
+          92.25
+        ]
+      ]
+    },
+    "U501.A5": {
+      "via_kicad_mm": [
+        97.3,
+        92.95
+      ],
+      "straight_mm": 1.075639344761978,
+      "path_mm": 1.141835071423455,
+      "path_kicad_mm": [
+        [
+          96.29000000000002,
+          93.32000000000004
+        ],
+        [
+          96.6900000000002,
+          92.96999999999987
+        ],
+        [
+          97.3,
+          92.95
+        ]
+      ]
+    },
+    "C502.2": {
+      "via_kicad_mm": [
+        97.3,
+        92.95
+      ],
+      "straight_mm": 1.0327632836232015,
+      "path_mm": 1.0327632836232015,
+      "path_kicad_mm": [
+        [
+          96.54999999999994,
+          92.23999999999994
+        ],
+        [
+          97.3,
+          92.95
+        ]
+      ]
+    },
+    "C503.2": {
+      "via_kicad_mm": [
+        95.15,
+        92.25
+      ],
+      "straight_mm": 0.16031219541882863,
+      "path_mm": 0.16031219541882863,
+      "path_kicad_mm": [
+        [
+          94.99,
+          92.23999999999994
+        ],
+        [
+          95.15,
+          92.25
+        ]
+      ]
+    },
+    "C407.2": {
+      "via_kicad_mm": [
+        103.6,
+        110.6
+      ],
+      "straight_mm": 0.4604345773288761,
+      "path_mm": 0.4604345773288761,
+      "path_kicad_mm": [
+        [
+          103.62,
+          111.06000000000002
+        ],
+        [
+          103.6,
+          110.6
+        ]
+      ]
+    },
+    "C408.2": {
+      "via_kicad_mm": [
+        100.05,
+        110.25
+      ],
+      "straight_mm": 0.47042533945356174,
+      "path_mm": 0.47042533945356174,
+      "path_kicad_mm": [
+        [
+          100.52,
+          110.23
+        ],
+        [
+          100.05,
+          110.25
+        ]
+      ]
+    },
+    "U401.2": {
+      "via_kicad_mm": [
+        106.5,
+        109.91
+      ],
+      "straight_mm": 0.48270073544589936,
+      "path_mm": 0.48270073544589936,
+      "path_kicad_mm": [
+        [
+          106.61,
+          110.38000000000001
+        ],
+        [
+          106.5,
+          109.91
+        ]
+      ]
+    },
+    "C401.2": {
+      "via_kicad_mm": [
+        108.05,
+        106.77
+      ],
+      "straight_mm": 0.5000999900019854,
+      "path_mm": 0.5000999900019854,
+      "path_kicad_mm": [
+        [
+          108.06,
+          106.27000000000001
+        ],
+        [
+          108.05,
+          106.77
+        ]
+      ]
+    },
+    "C409.2": {
+      "via_kicad_mm": [
+        109.75,
+        104.5
+      ],
+      "straight_mm": 0.5590169943749601,
+      "path_mm": 0.5590169943749601,
+      "path_kicad_mm": [
+        [
+          110.0,
+          103.99999999999999
+        ],
+        [
+          109.75,
+          104.5
+        ]
+      ]
+    },
+    "C410.2": {
+      "via_kicad_mm": [
+        109.75,
+        104.5
+      ],
+      "straight_mm": 0.5590169943749601,
+      "path_mm": 0.5590169943749601,
+      "path_kicad_mm": [
+        [
+          110.0,
+          105.00000000000001
+        ],
+        [
+          109.75,
+          104.5
+        ]
+      ]
+    }
+  },
+  "via_counts": [
+    175,
+    77
+  ],
+  "inner_ground_zone_mm2": 547.3994899922003,
+  "reference_zone_under_zoe_pct": 96.15344203883666,
+  "gnss_neighbors": {
+    "Net-(AE501-FEED)": {
+      "gap_mm": 0.4298287506245415,
+      "a": [
+        95.85929096493835,
+        91.65129874257262
+      ],
+      "b": [
+        96.2506568654484,
+        91.47357568053111
+      ],
+      "ground_between": false
+    },
+    "Net-(MK701-SD)": {
+      "gap_mm": 0.4399999999999693,
+      "a": [
+        94.67999999999998,
+        91.416
+      ],
+      "b": [
+        94.24000000000001,
+        91.416
+      ],
+      "ground_between": true
+    },
+    "Net-(U501-SAFEBOOT)": {
+      "gap_mm": 0.19525579070327298,
+      "a": [
+        95.79041925245106,
+        93.45497940344782
+      ],
+      "b": [
+        95.8,
+        93.64999999999999
+      ],
+      "ground_between": false
+    }
+  },
+  "ae501": {
+    "pad_boxes_ipc_mm": [
+      [
+        98.725,
+        -87.04,
+        99.625,
+        -86.3
+      ],
+      [
+        98.725,
+        -88.10000000000001,
+        99.625,
+        -87.36
+      ],
+      [
+        101.125,
+        -88.10000000000001,
+        102.025,
+        -86.3
+      ]
+    ],
+    "setback_mm": 0.5499999999999972,
+    "to_tp401_mm": 25.736756302999844
+  },
+  "window_to_loaded_rear_gauge_mm": 0.4399999999999977,
+  "window_to_nominal_coin_mm": 0.9500000000000028,
+  "window_to_nearest_via_center_mm": 0.4000000000000057,
+  "sections": {
+    "gnss": {
+      "xy_kicad": [
+        95.79,
+        92.43
+      ],
+      "gaps_mm": [
+        0.1605000000000018,
+        0.1604999999999876
+      ]
+    },
+    "wire": {
+      "xy_kicad": [
+        101.75,
+        111.8
+      ],
+      "gaps_mm": [
+        0.1605000000000018,
+        0.1605000000000018
+      ]
+    },
+    "switch": {
+      "xy_kicad": [
+        104.4,
+        111.9
+      ],
+      "gaps_mm": [
+        0.1604999999999876,
+        0.1605000000000018
+      ]
+    },
+    "approach": {
+      "xy_kicad": [
+        96.98,
+        90.26
+      ],
+      "gaps_mm": [
+        0.1605000000000018,
+        0.1605000000000018
+      ]
+    }
+  }
+}

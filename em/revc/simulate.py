@@ -65,7 +65,7 @@ def copper(x,y):
         if any(m[iy,ix] in [2,3] for m in maps):continue
         for m in maps:m[iy,ix]=1
     return maps
-def model(length=82,refine=False,far=124,can=True,load=False,thin=False,absorption=False):
+def model(length=82,refine=False,far=124,can=True,load=False,thin=False,absorption=False,trial=None):
     h1=.125 if thin else .0994
     x,y,z=axes(length,refine,far,h1)
     grid=[x,y,z]; nx,ny,nz=map(len,grid)
@@ -86,6 +86,8 @@ def model(length=82,refine=False,far=124,can=True,load=False,thin=False,absorpti
         body=((abs(X)<34)&(Y>-28)&(Y<126)&(Z<-6.6)&(Z>-31.6))
         er[body]=40;sig[body]=.9
     maps=copper(x,y); levels=[idx(z,k) for k in (0.,-h1,-.8+h1,-.8)]
+    if trial is not None:
+        trial(grid, maps, er)
     m=np.zeros(er.shape,dtype=np.uint8)
     for lev,mask in zip(levels,maps):m[lev]=mask
     X,Y,Z=points(grid)

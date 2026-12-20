@@ -1,0 +1,609 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-20T13:11:26",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.4",
+    "schematic_parity": [
+        {
+            "description": "Rogi:Power_2016 doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*)",
+            "items": [
+                {
+                    "description": "Footprint L201",
+                    "pos": {
+                        "x": 94.135,
+                        "y": 108.08
+                    },
+                    "uuid": "beab096f-f67c-4d7e-809f-3ee0a7d6bd75"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C401",
+                    "pos": {
+                        "x": 107.64,
+                        "y": 106.27
+                    },
+                    "uuid": "9dad8b1a-8968-42ac-a371-1a6f21fc9bf0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C402",
+                    "pos": {
+                        "x": 104.89,
+                        "y": 106.92
+                    },
+                    "uuid": "58b95853-ea0f-4c40-9bd9-b275a8282926"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C403",
+                    "pos": {
+                        "x": 107.52,
+                        "y": 107.34
+                    },
+                    "uuid": "7007e226-f4f7-4f65-9202-ba72c5c77d5e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C404",
+                    "pos": {
+                        "x": 104.92,
+                        "y": 108.37
+                    },
+                    "uuid": "00e68e7b-fb1f-48d8-b90b-c5559629136c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C405",
+                    "pos": {
+                        "x": 108.039999,
+                        "y": 108.42
+                    },
+                    "uuid": "8755aa70-833a-4c6f-99b3-dde071f7711e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C406",
+                    "pos": {
+                        "x": 106.14,
+                        "y": 111.6
+                    },
+                    "uuid": "0858dad9-6240-4f2a-a712-cc90ed2f53a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C407",
+                    "pos": {
+                        "x": 103.62,
+                        "y": 111.48
+                    },
+                    "uuid": "aaff2402-821d-457a-ba1a-42bb614002a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C408",
+                    "pos": {
+                        "x": 100.52,
+                        "y": 110.65
+                    },
+                    "uuid": "80a59de7-d865-4f17-a4da-ead83d6aa2b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C409",
+                    "pos": {
+                        "x": 109.58,
+                        "y": 104.0
+                    },
+                    "uuid": "a18a0194-c7c9-4a25-a986-532188745347"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C410",
+                    "pos": {
+                        "x": 109.58,
+                        "y": 105.0
+                    },
+                    "uuid": "05bbd4f5-8e7b-4a1b-ad39-fbdb457b2103"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C411",
+                    "pos": {
+                        "x": 103.45,
+                        "y": 107.25
+                    },
+                    "uuid": "82f7fa34-248a-47a6-85c8-0af977091bf7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C412",
+                    "pos": {
+                        "x": 104.89,
+                        "y": 105.59
+                    },
+                    "uuid": "3fb373ca-9d1c-43e7-b8e3-582009c3b683"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C413",
+                    "pos": {
+                        "x": 104.25,
+                        "y": 109.43
+                    },
+                    "uuid": "78419b03-f0d4-4222-8413-007a3098afad"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:RF_0402 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C414",
+                    "pos": {
+                        "x": 105.02,
+                        "y": 110.68
+                    },
+                    "uuid": "a6f6f964-3a84-44ae-a849-75440da08431"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:LQW15_80D doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*)",
+            "items": [
+                {
+                    "description": "Footprint L401",
+                    "pos": {
+                        "x": 106.18,
+                        "y": 105.0
+                    },
+                    "uuid": "658ef46a-bf7b-4c6b-90b7-d2c22b8cb9cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:LQW15_80D doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*)",
+            "items": [
+                {
+                    "description": "Footprint L402",
+                    "pos": {
+                        "x": 106.0,
+                        "y": 106.92
+                    },
+                    "uuid": "10dd77fd-b477-4026-b273-083f4e9c03d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:LQW15_80D doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*)",
+            "items": [
+                {
+                    "description": "Footprint L403",
+                    "pos": {
+                        "x": 106.5,
+                        "y": 109.34
+                    },
+                    "uuid": "cbe9b0e6-8422-469f-8f97-dcc1fa592679"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:LQW15_00D doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*)",
+            "items": [
+                {
+                    "description": "Footprint L405",
+                    "pos": {
+                        "x": 104.9,
+                        "y": 104.6
+                    },
+                    "uuid": "e6677ad5-9b18-4745-8188-d8462ac81e2b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:LQW15_00D doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*)",
+            "items": [
+                {
+                    "description": "Footprint L406",
+                    "pos": {
+                        "x": 107.5,
+                        "y": 105.0
+                    },
+                    "uuid": "f4d8198a-974a-494a-85f0-c8d49efa06f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rogi:LQM2MPN doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*)",
+            "items": [
+                {
+                    "description": "Footprint L501",
+                    "pos": {
+                        "x": 92.2,
+                        "y": 95.57
+                    },
+                    "uuid": "e286046b-c4aa-479d-b46b-8a22f52b8b66"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        }
+    ],
+    "source": "rogi-collar.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/V_SYS] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 90.8,
+                        "y": 99.85
+                    },
+                    "uuid": "37b8e4f6-6c21-4ae9-947c-ed3e8de533ad"
+                },
+                {
+                    "description": "Via [/V_SYS] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.85,
+                        "y": 99.9
+                    },
+                    "uuid": "1f2fe806-aab7-4618-be5f-e55a1676ce3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/V_SYS] on F.Cu, length 0.6500 mm",
+                    "pos": {
+                        "x": 90.8,
+                        "y": 100.5
+                    },
+                    "uuid": "bdd2ba1f-c51d-453a-b811-2de3a3b6a37d"
+                },
+                {
+                    "description": "Via [/V_SYS] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.85,
+                        "y": 99.9
+                    },
+                    "uuid": "1f2fe806-aab7-4618-be5f-e55a1676ce3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/Acoustic sensing/MIC_BCLK] on B.Cu, length 3.3500 mm",
+                    "pos": {
+                        "x": 102.5,
+                        "y": 104.3
+                    },
+                    "uuid": "7f04d079-86eb-4d79-886a-561cdd01b897"
+                },
+                {
+                    "description": "Via [/Acoustic sensing/MIC_BCLK] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.52,
+                        "y": 104.3
+                    },
+                    "uuid": "179a92be-4c5b-48a4-a1d8-3f53759031a7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/Acoustic sensing/MIC_WS] on B.Cu, length 0.3536 mm",
+                    "pos": {
+                        "x": 103.1,
+                        "y": 104.3
+                    },
+                    "uuid": "495c487a-faa4-4a55-b919-63d76eb1ef90"
+                },
+                {
+                    "description": "Via [/Acoustic sensing/MIC_WS] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 103.12,
+                        "y": 104.3
+                    },
+                    "uuid": "65190236-eb3f-41de-87ee-57db537eabc9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/Power and protection/GNSS_EN] on B.Cu, length 0.3500 mm",
+                    "pos": {
+                        "x": 98.9,
+                        "y": 99.75
+                    },
+                    "uuid": "20bcbd5e-bdac-4c6f-9278-5632d15a96b6"
+                },
+                {
+                    "description": "Via [/Power and protection/GNSS_EN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 99.01,
+                        "y": 100.22
+                    },
+                    "uuid": "efc7450f-99d8-40de-b525-ad351ac76928"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/Power and protection/GNSS_EN] on B.Cu, length 0.1414 mm",
+                    "pos": {
+                        "x": 98.9,
+                        "y": 100.1
+                    },
+                    "uuid": "b0ad7bbd-8917-47b3-9370-cb1fe42d43d7"
+                },
+                {
+                    "description": "Via [/Power and protection/GNSS_EN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 99.01,
+                        "y": 100.22
+                    },
+                    "uuid": "efc7450f-99d8-40de-b525-ad351ac76928"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/Power and protection/GNSS_EN] on In2.Cu, length 6.8589 mm",
+                    "pos": {
+                        "x": 94.05,
+                        "y": 105.2
+                    },
+                    "uuid": "51531c97-df1e-40ca-8edb-20cfaae6a3c0"
+                },
+                {
+                    "description": "Via [/Power and protection/GNSS_EN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 99.01,
+                        "y": 100.22
+                    },
+                    "uuid": "efc7450f-99d8-40de-b525-ad351ac76928"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/Power and protection/GNSS_EN] on In2.Cu, length 0.6000 mm",
+                    "pos": {
+                        "x": 98.9,
+                        "y": 100.35
+                    },
+                    "uuid": "bf1725e3-28a6-4553-85e5-6e71b4622871"
+                },
+                {
+                    "description": "Via [/Power and protection/GNSS_EN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 99.01,
+                        "y": 100.22
+                    },
+                    "uuid": "efc7450f-99d8-40de-b525-ad351ac76928"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/Radio controller/GNSS_RX] on B.Cu, length 3.1820 mm",
+                    "pos": {
+                        "x": 95.8,
+                        "y": 98.05
+                    },
+                    "uuid": "10cf69cc-ff0f-4d24-b6b1-3ed37064092a"
+                },
+                {
+                    "description": "Via [/Radio controller/GNSS_RX] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 95.79,
+                        "y": 98.07
+                    },
+                    "uuid": "f11653c1-ab6c-4844-93ec-0eb7140eddbe"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/Radio controller/GNSS_TX] on B.Cu, length 0.5500 mm",
+                    "pos": {
+                        "x": 96.5,
+                        "y": 98.1
+                    },
+                    "uuid": "79bb3b47-f006-49bf-85a9-db438239a07d"
+                },
+                {
+                    "description": "Via [/Radio controller/GNSS_TX] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 96.49,
+                        "y": 98.12
+                    },
+                    "uuid": "d478ea59-8450-4057-95b7-7d6620b3019a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/Power and protection/BAT_MEAS_EN] on B.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 99.8,
+                        "y": 100.05
+                    },
+                    "uuid": "1c277469-d602-4600-90d9-82b41c12836c"
+                },
+                {
+                    "description": "Via [/Power and protection/BAT_MEAS_EN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 99.78,
+                        "y": 100.15
+                    },
+                    "uuid": "34644461-b40e-49c7-af55-3e40c2f6be4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/Power and protection/BAT_MEAS_EN] on B.Cu, length 0.4243 mm",
+                    "pos": {
+                        "x": 99.5,
+                        "y": 99.75
+                    },
+                    "uuid": "391cfa2a-c7c2-4976-99e2-f792138d4338"
+                },
+                {
+                    "description": "Via [/Power and protection/BAT_MEAS_EN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 99.78,
+                        "y": 100.15
+                    },
+                    "uuid": "34644461-b40e-49c7-af55-3e40c2f6be4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        }
+    ]
+}

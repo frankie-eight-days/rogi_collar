@@ -3306,29 +3306,6 @@
     )
     (uuid "3c351d63-afa1-495a-830a-ce3ce6e1ef85")
   )
-  (text "1S pack     /     Three shunts     /     Rev F     /     Engineering prototype"
-    (at 398.78 21.59 0)
-    (effects
-      (font
-        (size 1.54 1.54)
-        (color 64 87 96 1)
-      )
-      (justify right)
-    )
-    (uuid "31df8563-d7e9-4246-91c1-363479cb8fab")
-  )
-  (text "F"
-    (at 391.16 280.289 0)
-    (effects
-      (font
-        (size 1.22 1.22)
-        (bold yes)
-        (color 23 58 74 1)
-      )
-      (justify left)
-    )
-    (uuid "75e53908-6120-415b-9fd2-528d4a68fadf")
-  )
   (text "TP11 connects to J4.1. Avoid shorts."
     (at 88.9 195.58 0)
     (effects
@@ -3559,6 +3536,16 @@
       (justify left)
     )
     (uuid "200d21e3-68b7-46e4-9b02-3c210d5632b9")
+  )
+  (text "1S pack     /     Three shunts     /     Rev G     /     Engineering prototype"
+    (at 398.78 21.59 0)
+    (effects (font (size 1.54 1.54) (color 64 87 96 1)) (justify right))
+    (uuid "7d43c8e7-81d4-4556-a8a3-b0b09e204377")
+  )
+  (text "G"
+    (at 391.16 280.289 0)
+    (effects (font (size 1.22 1.22) (bold yes) (color 23 58 74 1)) (justify left))
+    (uuid "0a6c3d72-9c46-4a21-8cdf-236bccbb3cae")
   )
   (symbol
     (lib_id "RogiHome:PV_SH")

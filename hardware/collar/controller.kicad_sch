@@ -2619,17 +2619,6 @@
 		)
 		(uuid "f2b83a95-0849-4a4c-b29f-7c19df4ef339")
 	)
-  (text "Use LSI for the sleep timer."
-		(at 20.32 132.08 0)
-		(effects
-			(font
-				(size 1.28 1.28)
-				(color 64 87 96 1)
-			)
-			(justify left)
-		)
-		(uuid "932d18e1-314f-4463-9323-ef9ceddb8961")
-	)
   (text "05    /    RADIO SWITCH"
 		(at 226.06 66.04 0)
 		(effects
@@ -3083,10 +3072,25 @@
 		)
 		(uuid "d707c07d-d30b-4256-a6ee-86e65e78879e")
 	)
-  (text "Rev C     /     Electrical prototype"
+  (text "Rev D     /     Electrical prototype"
     (at 278.13 26.67 0)
     (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
-    (uuid "938459a9-f00d-40f3-9603-6efeae7f4702")
+    (uuid "a751fac5-17c9-4188-8ac4-dec96c657863")
+  )
+  (text "Stop 2 RTC on calibrated LSI."
+    (at 20.32 132.08 0)
+    (effects (font (size 1.28 1.28) (color 64 87 96 1)) (justify left))
+    (uuid "b42dbcb4-58e2-4808-a637-57a96f89ff2a")
+  )
+  (text "NDK NX2016SA-32M-EXS00A-CS06465"
+    (at 20.32 138.43 0)
+    (effects (font (size 1.28 1.28) (color 64 87 96 1)) (justify left))
+    (uuid "f5dfecf9-fbe4-48dd-9d01-f7eb21119502")
+  )
+  (text "Internal trim only. Omit external load caps."
+    (at 20.32 144.78 0)
+    (effects (font (size 1.28 1.28) (color 64 87 96 1)) (justify left))
+    (uuid "4a171c62-6da0-46f7-92df-099dccbaa4e2")
   )
   (symbol
 		(lib_id "Rogi:STM32WLE5CC")
@@ -3234,7 +3238,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "32 MHz"
+		(property "Value" "32 MHz / 10 pF"
 			(at 82.55 120.9675 0)
 			(effects
 				(font
@@ -3243,7 +3247,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm"
+		(property "Footprint" "Rogi:Crystal_NX2016SA"
 			(at 82.55 125.73 0)
 			(hide yes)
 			(effects
@@ -3252,7 +3256,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0f4a170f8b3efa2349190a8115e046dc.pdf?productCode=C1986260"
 			(at 82.55 125.73 0)
 			(hide yes)
 			(effects
@@ -3275,6 +3279,42 @@
 				(path "/2ba4865a-0c38-4d11-8d6d-3bd8f4c57896/fc692251-93d7-49da-8b74-2f3621ffd27c"
 					(reference "Y301")
 					(unit 1)
+				)
+			)
+		)
+		(property "LCSC" "C1986260"
+			(at 82.55 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Load" "Internal trim only"
+			(at 82.55 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NX2016SA-32M-EXS00A-CS06465"
+			(at 82.55 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "NDK"
+			(at 82.55 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)

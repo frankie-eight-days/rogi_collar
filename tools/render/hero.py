@@ -152,9 +152,14 @@ with (work/'rogi.glb').open('rb') as fd:
     data=json.loads(fd.read(n))
     n,kind=struct.unpack('<II',fd.read(8))
     raw=fd.read(n)
-assert len(data['materials'])==len(pal)
 # Preserve the same finishes after KiCad moved the first occurrence of resin and ink.
 pal = [pal[k] for k in [0, 1, 2, 3, 7, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 4, 5, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]]
+# Rev D removes four SST finishes and adds the NDK case, lid and terminals.
+ndk = [mesh for mesh in data['meshes'] if mesh.get('name')=='NX2016SA']
+if ndk:
+    assert {p['material'] for p in ndk[0]['primitives']} == {30,31,32}
+    pal = pal[:8] + pal[12:34] + [graphite,steel,brass] + pal[34:]
+assert len(data['materials'])==len(pal)
 with (root/'hardware/collar/verification/models.csv').open() as f:refs={r['reference']:r for r in csv.DictReader(f)}
 assert len(refs)==77
 def arr(idx):

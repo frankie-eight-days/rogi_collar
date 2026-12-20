@@ -67,8 +67,24 @@ int main() {
     float * __restrict ex=E[0].data(), * __restrict ey=E[1].data(), * __restrict ez=E[2].data();
     float * __restrict hx=H[0].data(), * __restrict hy=H[1].data(), * __restrict hz=H[2].data();
     const float * __restrict x1=dh[0].data(),* __restrict x2=de[0].data();
-    int p=header[4],q=header[5];
-    Arr output(nt*2);
+    // Negative source index selects the extended port and via monitor protocol.
+    // Keep the original two-channel stream byte-compatible.
+    int p=header[4],q=header[5],r=0,nvia=0;
+    bool extended=p<0;
+    if(extended){
+        p=-p;
+        readblock(&r,4,1);
+        readblock(&nvia,4,1);
+        if(r<0 || r>=N || nvia<0 || nvia>N) std::abort();
+    }
+    int channels=extended?3:2;
+    std::vector<int> via(nvia);
+    if(nvia) readblock(via.data(),4,nvia);
+    for(int i:via) {
+        // The H circulation uses both backward transverse neighbours.
+        if(i<nx || i>=N || i%nx==0 || (i/nx)%ny==0) std::abort();
+    }
+    Arr output(nt*channels),current(nt*nvia);
     // Optional read-only tap at the port's x column and an XY plane above the board.
     // Omit the environment variable to leave the legacy interface unchanged.
     const char* target=std::getenv("ROGI_MOVIE_RAW");
@@ -90,7 +106,14 @@ int main() {
                 hz[i]+=(ex[i+nx]-ex[i])*dy-(ey[i+1]-ey[i])*x1[x];
             }
         }
-        float ep=ez[p],eq=ez[q];
+        float ep=ez[p],eq=ez[q],er=ez[r];
+        // H is half-step staggered, simultaneous with the impressed waveform.
+        // Integrate H around the dual face of each selected vertical PEC edge.
+        for(int j=0;j<nvia;j++){
+            int i=via[j];
+            current[t*nvia+j]=(hy[i]-hy[i-1])/de[1][(i/nx)%ny]
+                              -(hx[i]-hx[i-nx])/de[0][i%nx];
+        }
         for(int z=1;z<nz-1;z++) for(int y=1;y<ny-1;y++) {
             float dy=de[1][y],dz=de[2][z];
             int row=z*plane+y*nx;
@@ -107,8 +130,9 @@ int main() {
             double v=E[d][probe[d][k]];
             re[d][k]+=v*cost[t]; im[d][k]+=v*sint[t];
         }
-        output[2*t]=(ez[p]+ep)*.5f;
-        output[2*t+1]=(ez[q]+eq)*.5f;
+        output[channels*t]=(ez[p]+ep)*.5f;
+        output[channels*t+1]=(ez[q]+eq)*.5f;
+        if(extended) output[channels*t+2]=(ez[r]+er)*.5f;
         if(film && (t+1)%every==0){
             for(int m=0;m<ny*nz;m++) side[m]=ez[m*nx+xview];
             if(std::fwrite(ez+plane*zview,4,plane,film)!=size_t(plane)) std::abort();
@@ -117,6 +141,7 @@ int main() {
     }
     if(film && std::fclose(film)!=0) std::abort();
     fwrite(output.data(),4,output.size(),stdout);
+    if(nvia) fwrite(current.data(),4,current.size(),stdout);
     for(int d=0;d<3;d++){
         fwrite(re[d].data(),8,counts[d],stdout);
         fwrite(im[d].data(),8,counts[d],stdout);

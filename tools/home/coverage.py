@@ -1,13 +1,17 @@
-"""Rogi Home Rev F. Plot copper and estimate projected coverage excluding bores and slots."""
+"""Rogi Home Rev G. Plot projected copper excluding all drill locations and slots.
+
+Keep the same denominator as F, even at the four filled and capped thermal
+vias. The coverage metric is for checking copper balance on the laminate.
+"""
 from pathlib import Path
-import csv, json, re, subprocess, tempfile, sys
+import csv, json, re, subprocess, tempfile, sys, os, hashlib
 import numpy as np
 from PIL import Image
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(os.environ.get('ROGI_LAYOUT_ROOT',Path(__file__).resolve().parents[2])).resolve()
 HW=ROOT/'hardware/home/rogi-home.kicad_pcb'
 OUT=ROOT/'docs/home'
 LAYERS=['F.Cu','In1.Cu','In2.Cu','B.Cu']
@@ -21,10 +25,13 @@ def export(d):
         subprocess.run(['rsvg-convert','-w','4005','-b','white',str(svg),'-o',str(svg.with_suffix('.png'))],check=True)
 
 def measure(d):
+    evidence=json.loads((OUT/'layout.json').read_text())
+    assert evidence['revision']=='G' and hashlib.sha256(HW.read_bytes()).hexdigest()==evidence['board_sha256']
     svg=(d/'F.Cu.svg').read_text()
     assert 'width="37.9984mm" height="53.9750mm"' in svg
     holes=[tuple(map(float,i)) for i in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="(0\.1500|0\.3250|0\.4500|0\.4953|0\.5000|1\.5000)"',svg)]
-    assert len(holes)==int(json.loads((OUT/'layout.json').read_text())['vias'])+21 and (3.65,3.65,1.5) in holes and (21.11,48.65,.325) in holes
+    assert len(holes)==int(evidence['vias'])+21 and (3.65,3.65,1.5) in holes and (21.11,48.65,.325) in holes
+    assert all((x,y,.15) in holes for x,y in evidence['filled_capped_vias_required']['U5.17'])
     slots=re.findall(r'stroke:#FFFFFF; stroke-width:0.6000;[^<]*<path d="M([\d.]+) ([\d.]+)\s*L([\d.]+) ([\d.]+)',svg)
     assert len(slots)==4
     dx=37.9984/4005
@@ -51,7 +58,7 @@ def measure(d):
     fig,axs=plt.subplots(1,4,figsize=(13,6.2))
     fig.patch.set_facecolor('#F6F5EF')
     fig.subplots_adjust(.035,.13,.966,.80,wspace=.09)
-    fig.text(.045,.921,'R O G I    /    H O M E       +       F',color='#0C746F',weight='bold',size=10)
+    fig.text(.045,.921,'R O G I    /    H O M E       +       G',color='#0C746F',weight='bold',size=10)
     fig.text(.045,.853,'Copper coverage across the station',color='#153443',weight='bold',size=20)
     for i,(ax,n) in enumerate(zip(axs,LAYERS)):
         rgb=np.asarray(Image.open(d/(n+'.png')).convert('RGB'))

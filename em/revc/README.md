@@ -1,5 +1,7 @@
 # Rev C · Passive antenna checks after the power change
 
+The [Rev C ground coupling study](../coupling-c/README.md) extends these runs with matched geometry in both directions, a test port across the GNSS lands, local field solves and controlled changes to the ground, cell and strap.
+
 The 92 mm wire gives **−17.04 dB S11 in air** at 915 MHz and **−5.08 dB beside a lossy block**. Both are within 0.02 dB of the earlier [Rev B study](../revb/README.md) on the same mesh strategy. Loading dominates the small difference between these board revisions. Neither result qualifies range or switching noise.
 
 ![Simulated 915 MHz reflection and electric fields over the board](comparison.png)

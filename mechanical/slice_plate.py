@@ -1,4 +1,4 @@
-"""Slice the original bench plate, --gauges or --revb / --revc locally. No printer/network calls."""
+"""Slice the original bench plate, --gauges, --home, --revb or --revc locally. No printer/network calls."""
 import argparse
 import json
 import subprocess
@@ -14,11 +14,15 @@ BASE=APP/'Resources/profiles/Flashforge'
 parser=argparse.ArgumentParser(description=__doc__)
 plates=parser.add_mutually_exclusive_group()
 plates.add_argument('--gauges',action='store_true')
+plates.add_argument('--home',action='store_true')
 plates.add_argument('--revc',action='store_true')
 plates.add_argument('--revb',action='store_true')
 args=parser.parse_args()
 gauges=args.gauges
 NAME='coin-sizes.3mf' if gauges else 'rogi-bench.3mf'
+if args.home:
+    ROOT=ROOT/'home'
+    NAME='rogi-home-5m-pro.3mf'
 if args.revb or args.revc:
     ROOT=ROOT/('revc' if args.revc else 'revb')
     NAME='rogi-fit-5m-pro.3mf'
@@ -42,6 +46,10 @@ with tempfile.TemporaryDirectory() as temp:
     for name,d in [('machine',machine),('process',process),('filament',filament)]:
         (work/(name+'.json')).write_text(json.dumps(d))
     models=[str(ROOT/('bench-'+part+'.stl')) for part in ('cup','lid','board','cell-space')]
+    if args.home:
+        models=[str(ROOT/(name+'.stl')) for name in ('tray','cover','deck','pcb-gauge','pack-gauge','keeper')]
+        (work/'keeper-2.stl').write_bytes((ROOT/'keeper.stl').read_bytes())
+        models.append(str(work/'keeper-2.stl'))
     if gauges:
         models=[str(ROOT/f'size-{size}.stl') for size in ('31.9x8.0','31.6x9.0','31.6x9.5')]
     if args.revb or args.revc:

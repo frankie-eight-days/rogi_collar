@@ -1308,10 +1308,10 @@
 		)
 		(uuid "6f06f339-d877-410e-8412-c26b4cc6f964")
 	)
-  (text "Rev C     /     Electrical prototype"
+  (text "Rev D     /     Electrical prototype"
     (at 278.13 26.67 0)
     (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
-    (uuid "9b7f18f4-97ed-4460-ba14-d93a287c3ed9")
+    (uuid "c405d84a-3146-4e85-9ef6-7f66a4ec8ad0")
   )
   (symbol
 		(lib_id "Rogi:LIS2DW12")

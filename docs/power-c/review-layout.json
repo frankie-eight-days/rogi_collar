@@ -1,0 +1,207 @@
+{
+  "board_sha256": "a38cc3afb9dfbd9f884debbf8b9036a254fadc620c8c66d6a8be00def47f20ff",
+  "refilled_drc": {
+    "violations": 0,
+    "unconnected_items": 0,
+    "schematic_parity": 0,
+    "ignored_checks": [
+      "missing_courtyard",
+      "track_not_centered_on_via",
+      "tuning_profile_track_geometries",
+      "footprint_filters_mismatch",
+      "footprint_type_mismatch"
+    ],
+    "kicad_version": "10.0.4"
+  },
+  "dielectric1_mm": 0.0994,
+  "outer_copper_mm": 0.035,
+  "plane_copper_mm": 0.0152,
+  "ep_paste_coverage_pct": 83.808333,
+  "ep_via_offsets_mm": [
+    [
+      -0.35,
+      -0.66
+    ],
+    [
+      -0.35,
+      0.62
+    ],
+    [
+      0.35,
+      -0.66
+    ],
+    [
+      0.35,
+      0.62
+    ]
+  ],
+  "via_in_pads": {
+    "C202.1": 1,
+    "C202.2": 1,
+    "C203.1": 1,
+    "C203.2": 1,
+    "U202.11": 4
+  },
+  "VIN": {
+    "centerline_mm": 1.164706,
+    "width_mm": 0.25,
+    "trace_outside_lands_mm2": 0.125917,
+    "trace_only_mohm": 2.294803,
+    "In1_under_trace_pct": 67.495553,
+    "In1_under_exposed_strip_pct": 100.0,
+    "nearest_other_net_mm": 0.1605
+  },
+  "VOUT": {
+    "centerline_mm": 1.185416,
+    "width_mm": 0.25,
+    "trace_outside_lands_mm2": 0.105938,
+    "trace_only_mohm": 2.335609,
+    "In1_under_trace_pct": 67.951207,
+    "In1_under_exposed_strip_pct": 100.0,
+    "nearest_other_net_mm": 0.1605
+  },
+  "LX1": {
+    "centerline_mm": 4.577254,
+    "width_mm": 0.28,
+    "trace_outside_lands_mm2": 0.930896,
+    "trace_only_mohm": 8.05223,
+    "In1_under_trace_pct": 100.0,
+    "In1_under_exposed_strip_pct": 100.0,
+    "nearest_other_net_mm": 0.110054
+  },
+  "LX2": {
+    "centerline_mm": 4.834066,
+    "width_mm": 0.28,
+    "trace_outside_lands_mm2": 1.040992,
+    "trace_only_mohm": 8.504011,
+    "In1_under_trace_pct": 100.0,
+    "In1_under_exposed_strip_pct": 100.0,
+    "nearest_other_net_mm": 0.118278
+  },
+  "CFG2": {
+    "centerline_mm": 2.239239,
+    "width_mm": 0.14,
+    "trace_outside_lands_mm2": 0.221513,
+    "trace_only_mohm": 7.878465,
+    "In1_under_trace_pct": 100.0,
+    "In1_under_exposed_strip_pct": 100.0,
+    "nearest_other_net_mm": 0.115
+  },
+  "CFG3": {
+    "centerline_mm": 1.81397,
+    "width_mm": 0.14,
+    "trace_outside_lands_mm2": 0.166939,
+    "trace_only_mohm": 6.382212,
+    "In1_under_trace_pct": 100.0,
+    "In1_under_exposed_strip_pct": 100.0,
+    "nearest_other_net_mm": 0.160498
+  },
+  "C202.2": {
+    "top_copper_contiguous": false,
+    "front_local_025mm_corridor": false,
+    "direct_top_line": false,
+    "nearest_EP_via_mm": 3.495401,
+    "direct_chord_clear": false,
+    "path_to_EP_mm": 3.821224,
+    "narrowest_radial_room_mm": 0.3095
+  },
+  "C203.2": {
+    "top_copper_contiguous": true,
+    "front_local_025mm_corridor": true,
+    "direct_top_line": false,
+    "nearest_EP_via_mm": 3.508379,
+    "direct_chord_clear": false,
+    "path_to_EP_mm": 3.858503,
+    "narrowest_radial_room_mm": 0.3995
+  },
+  "selected_rf_nets": [
+    "/915 MHz front end/RFI_N",
+    "/915 MHz front end/RFI_P",
+    "/915 MHz front end/RFO_LP",
+    "/915 MHz front end/VR_PA",
+    "Net-(AE501-FEED)",
+    "Net-(C401-Pad1)",
+    "Net-(C402-Pad2)",
+    "Net-(C404-Pad2)",
+    "Net-(C406-Pad2)",
+    "Net-(C408-Pad1)",
+    "Net-(U401-COMMON)",
+    "Net-(U401-RF1_RX)",
+    "Net-(U401-RF2_TX)",
+    "Net-(U501-RF_IN)"
+  ],
+  "nearest_selected_RF_mm": 2.326397,
+  "rf_spacing_mm": {
+    "LP": 7.663943,
+    "RXP": 4.421518,
+    "RXN": 6.558851,
+    "BIAS": 8.8546,
+    "TXA": 5.896967,
+    "TXB": 5.460662,
+    "TXC": 6.300573,
+    "SWT": 7.97,
+    "SWR": 4.36,
+    "COM": 7.826616,
+    "ANTA": 4.104779,
+    "ANTB": 2.326397,
+    "L1IN": 13.046754,
+    "L1FEED": 14.979947
+  },
+  "full_LX_copper_mm2": 6.591888,
+  "plane_under_full_LX_pct": 100.0,
+  "minimum_plane_border_at_LX_mm": 0.0595,
+  "pad_to_circle_mm": {
+    "L201.1": 2.740359,
+    "C202.2": 3.553535,
+    "U203.3": 1.355189,
+    "U201.3": 1.094588
+  },
+  "dc_contact_order": [
+    "C202.2",
+    "C203.2"
+  ],
+  "sheet_solve": [
+    {
+      "grid_um": 50.0,
+      "nodes": 14996,
+      "R_mohm": [
+        [
+          1.472985,
+          0.79123
+        ],
+        [
+          0.79123,
+          1.489094
+        ]
+      ]
+    },
+    {
+      "grid_um": 25.0,
+      "nodes": 59998,
+      "R_mohm": [
+        [
+          1.425537,
+          0.773874
+        ],
+        [
+          0.773874,
+          1.440345
+        ]
+      ]
+    },
+    {
+      "grid_um": 12.5,
+      "nodes": 239942,
+      "R_mohm": [
+        [
+          1.41421,
+          0.770159
+        ],
+        [
+          0.770159,
+          1.428974
+        ]
+      ]
+    }
+  ]
+}

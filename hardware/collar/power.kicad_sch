@@ -3059,17 +3059,6 @@
     )
     (uuid "21ed8ce5-c4af-41d0-ab00-eb8ee75be7c4")
   )
-  (text "Rev C     /     Electrical prototype"
-    (at 278.13 26.67 0)
-    (effects
-      (font
-        (size 1.5 1.5)
-        (color 64 87 96 1)
-      )
-      (justify right)
-    )
-    (uuid "e681024a-2801-4473-b4e0-52b757dcba80")
-  )
   (text "SEL low selects 3.00 V via R206."
     (at 223.52 38.1 0)
     (effects
@@ -3207,6 +3196,11 @@
     (at 223.52 48.26 0)
     (effects (font (size 1.28 1.28) (color 64 87 96 1)) (justify left))
     (uuid "7b9b2a87-e69e-48e9-9227-e5e69bdcb254")
+  )
+  (text "Rev D     /     Electrical prototype"
+    (at 278.13 26.67 0)
+    (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
+    (uuid "fb7f5d0a-4fcc-474f-af66-111ae4c43b6c")
   )
   (symbol
     (lib_id "Device:Battery_Cell")

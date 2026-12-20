@@ -1,4 +1,4 @@
-"""Slice the compact Rev F fit plate locally for the AD5M Pro. Never sends to printer.
+"""Slice the compact Rev G fit plate locally for the AD5M Pro. Never sends to printer.
 One job includes all printed parts and two inert gauges.
 Pass a directory containing the generated STLs, or use this script's directory.
 """
@@ -21,7 +21,7 @@ proc.update(initial_layer_print_height='0.24',wall_loops='4',enable_support='0',
 fil=get('filament','Flashforge Generic PLA')
 fil.update(instantiation='true',filament_settings_id=[fil['name']],filament_colour=['#408584'],
            textured_plate_temp_initial_layer=['55'],textured_plate_temp=['50'])
-sets=[('rogi-home-5m-pro',['tray','cover','deck','hood','pcb-gauge','pack-gauge']+4*['keeper'])]
+sets=[('rogi-home-5m-pro',['tray','cover','deck','hood','pcb-gauge','pack-gauge']+4*['keeper']+2*['saddle'])]
 results=[]
 for name,parts in sets:
     with tempfile.TemporaryDirectory()as temp:

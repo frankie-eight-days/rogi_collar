@@ -1,18 +1,23 @@
 {
-  "checkpoint": "c5cfd57a5a78bbd3487e38195c3894c5c65c53ef",
-  "before_pcb_sha256": "8959a5332d889eb49c0dce5f6ba003589c3517cf5b24a4349696fe0396ce9509",
-  "after_pcb_sha256": "0d63db9fc84fb347d6b674f1c648d92f8b8706156b500c6cef395bb4ea9f5eef",
+  "checkpoint": "f0019762077c63e3f25a7bdbcbf4c6c913c74eef",
+  "before_pcb_sha256": "0d63db9fc84fb347d6b674f1c648d92f8b8706156b500c6cef395bb4ea9f5eef",
+  "after_pcb_sha256": "951de689048ad2742de5f2379d81c1152e23e6e29a1077d44962597fdd67ea86",
   "common_pad_instances": 322,
-  "original_centers_changed": 83,
-  "rev_E": {
-    "track_mm": 1334.691,
-    "bottom_mm": 471.558,
-    "vias": 240,
-    "non_ground_vias": 112,
-    "signal_and_power_vias_excluding_planes": 93,
-    "common_pad_tree_mm": 929.274,
-    "no_plane_track_mm": 1201.511
-  },
+  "original_centers_changed": 8,
+  "added_references": [
+    "C25",
+    "C26"
+  ],
+  "moved_references": [
+    "C13",
+    "C14",
+    "J2",
+    "R23",
+    "R24",
+    "R31",
+    "R33",
+    "R5"
+  ],
   "rev_F": {
     "track_mm": 1226.733,
     "bottom_mm": 376.316,
@@ -21,5 +26,14 @@
     "signal_and_power_vias_excluding_planes": 64,
     "common_pad_tree_mm": 806.093,
     "no_plane_track_mm": 1102.7
+  },
+  "rev_G": {
+    "track_mm": 1226.601,
+    "bottom_mm": 380.059,
+    "vias": 201,
+    "non_ground_vias": 82,
+    "signal_and_power_vias_excluding_planes": 63,
+    "common_pad_tree_mm": 804.551,
+    "no_plane_track_mm": 1102.18
   }
 }

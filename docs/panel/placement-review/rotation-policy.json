@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "policy_id": "rogi-d1-standalone-preview-r2",
+  "provenance": "D1 IPC-2581 and single-board JLCPCB reference view, 2026-12-20. Exact codes only. See placement review before use.",
+  "footprint_rules": [],
+  "component_overrides": [
+    {
+      "id": "d1-u201",
+      "designator": "U201",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "d1-u203",
+      "designator": "U203",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "d1-u204",
+      "designator": "U204",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "d1-u301",
+      "designator": "U301",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "d1-u401",
+      "designator": "U401",
+      "rotation_degrees": 90,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "d1-u601",
+      "designator": "U601",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "d1-u701",
+      "designator": "U701",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "d1-u702",
+      "designator": "U702",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "d1-u703",
+      "designator": "U703",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "d1-mk701",
+      "designator": "MK701",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "d1-ae501",
+      "designator": "AE501",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    }
+  ]
+}

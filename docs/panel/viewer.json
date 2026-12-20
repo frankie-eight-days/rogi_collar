@@ -1,0 +1,32 @@
+{
+  "six-up": {
+    "('top', 'copper')": 6981,
+    "('top', 'mask')": 2257,
+    "('top', 'silk')": 2322,
+    "('top', 'paste')": 2058,
+    "('bottom', 'copper')": 1605,
+    "('bottom', 'mask')": 121,
+    "('bottom', 'silk')": 636,
+    "('bottom', 'paste')": 12,
+    "('inner_2', 'copper')": 1536,
+    "('inner_1', 'copper')": 1056,
+    "('mechanical', 'outline')": 152,
+    "PTH": 1050,
+    "NPTH": 100
+  },
+  "single": {
+    "('top', 'copper')": 1163,
+    "('top', 'mask')": 363,
+    "('top', 'silk')": 280,
+    "('top', 'paste')": 343,
+    "('bottom', 'copper')": 265,
+    "('bottom', 'mask')": 7,
+    "('bottom', 'silk')": 106,
+    "('bottom', 'paste')": 2,
+    "('inner_1', 'copper')": 176,
+    "('inner_2', 'copper')": 256,
+    "('mechanical', 'outline')": 2,
+    "PTH": 175,
+    "NPTH": 4
+  }
+}

@@ -1,14 +1,15 @@
 """Rogi Home component and routing views. Use KiCad's Python, on a saved board.
 
-Run after check_layout.py. Copper and silk are KiCad CLI SVG plots. The
+Run after check_layout.py and compare_routes.py. Copper and silk are KiCad CLI SVG plots. The
 annotated placement and routing drawings are read-only overlays derived
 from the same PCB, in mm as viewed through the front of the board.
 """
-import csv, json, subprocess, gc, re, html, hashlib, tempfile, sys
+import csv, json, subprocess, gc, re, html, hashlib, tempfile, sys, os
 from pathlib import Path
 import pcbnew as pcb
 gc.disable()
-root=Path(__file__).resolve().parents[2]
+repo=Path(__file__).resolve().parents[2]
+root=Path(os.environ.get('ROGI_LAYOUT_ROOT',repo)).resolve()
 src=root/'hardware/home/rogi-home.kicad_pcb'
 out=root/'docs/home'
 cfg=json.loads((out/'layout.json').read_text())
@@ -17,6 +18,8 @@ model=pcb.LoadBoard(str(src))
 parts={p.GetReference():p for p in model.GetFootprints()}
 positions={p['reference']:p for p in csv.DictReader((out/'placement.csv').open())}
 assert parts.keys()==positions.keys()
+assert cfg['revision']==model.GetTitleBlock().GetRevision()=='G'
+assert len(parts)==cfg['positions']==101 and cfg['fitted']==84
 def pt(q):return [round(i-100,5) for i in pcb.ToMM(q)]
 def s(q):return html.escape(str(q),quote=True)
 def label(x,y,text,sz,fg='#152f3a',w=550,anchor='start'):
@@ -36,6 +39,10 @@ front='#ff8769';bottom='#67bfea';ground='#78b8a9';board='#102b3a'
 fills={'F.Cu':front,'B.Cu':bottom,'In1.Cu':'#44bfa3','In2.Cu':'#cca5f5','F.Silkscreen':'#fbf3c8','B.Silkscreen':'#fbf3c8'}
 blocks={'Radio':['U1','J2'],'Weather':['U11','U12','J5'],'Storage':['U13'],'Power':['U5','U6','U7','U8','L1','J3','J4','Q1','Q2','Q3'],'Metering':['U9','U10','R27','R28','R29'],'USB':['U2','U3','U4','J1','D2'],'Status':['D1','D3'],'Test points':['TP'+str(i) for i in range(1,13)]}
 part_names=dict(U1='STM32 + LoRa',U2='USB to UART',U3='USB supply',U4='UART interface',U5='Charger',U6='Buck-boost',U7='USB current limit',U8='Source selection',U9='Current monitor',U10='Fuel gauge',U11='Temperature and humidity',U12='Barometer',U13='16 MiB flash',J1='USB-C',J2='Tag-Connect',J3='Solar',J4='Battery',J5='Expansion',D1='RX',D3='TX',D2='USB protection',L1='Inductor')
+blocks['Radio'].append('C26')
+blocks['Power'].extend(['C13','C14','C15'])
+blocks['USB'].extend(['C25','R12','R13'])
+part_names.update(C25='ESD rail bypass',C26='UART return bypass',R12='CC1 to ADC',R13='CC2 to ADC')
 inks=['#1d635f','#685490','#1d635f','#905020','#2a6489','#325186','#923f5b','#974719']
 colors={r:inks[i] for i,k in enumerate(blocks) for r in blocks[k]}
 routes={'F.Cu':[],'B.Cu':[]};holes=[];pads=[];labels=[];atlas=[];nets={};refs={};via_metals=[]
@@ -113,10 +120,10 @@ def panel(x,y,contents,scale):
 def svg(w,h,body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="Helvetica Neue,Arial,sans-serif">'+body+'</svg>'
 page=box(0,0,1380,1090,'#f9faf6')+box(0,0,1380,6,teal)
-page+=label(44,44,'ROGI    /    HOME STATION     +     FIELD RELAY',16,teal,700)+label(1336,44,'REV F     /     38 × 54 mm     /     FOUR LAYERS',16,teal,700,'end')
+page+=label(44,44,'ROGI    /    HOME STATION     +     FIELD RELAY',16,teal,700)+label(1336,44,'REV G     /     38 × 54 mm     /     FOUR LAYERS',16,teal,700,'end')
 page+=label(42,99,'Component placement',35,ink,700)+label(735,99,'Outer-layer routing',35,ink,700)
 page+=panel(44,135,place,15.75)+panel(741,135,base+both,15.75)
-page+=label(44,1060,'Component side up   ·   USB-C at bottom   ·   82 fitted parts',19,ink,500)
+page+=label(44,1060,'Component side up   ·   USB-C at bottom   ·   84 fitted parts',19,ink,500)
 for x,c,t in [(742,'#d74d38','Front'),(852,'#277aad','Back'),(961,'#b4771f','Pads')]:
     page+=dot(x+7,1054,7,c)+label(x+23,1060,t,18,ink,600)
 page+=label(1333,1060,'Pours hidden for clarity',18,'#526770',500,'end')
@@ -145,9 +152,23 @@ check=json.loads((out/'layout-check.json').read_text())
 assert check['after_pcb_sha256']==cfg['board_sha256']
 for row in csv.DictReader((out/'routes.csv').open()):
     n=nets[row['net']]
-    assert abs(n['mm']-float(row['F_mm']))<.005 and n['vias']==int(row['F_vias'])
-    n.update(before=float(row['E_mm']),prior_vias=int(row['E_vias']))
-meta=dict(parts=refs,nets=nets,blocks=blocks,colors=colors)
+    assert abs(n['mm']-float(row['G_mm']))<.005 and n['vias']==int(row['G_vias'])
+    n.update(before=float(row['F_mm']),prior_vias=int(row['F_vias']))
+# Reuse the exact Rev F plots, pad membership and placements from the pinned
+# checkpoint. Prefix all its SVG IDs. Analysis tools consume the G IDs only.
+old=subprocess.check_output(['git','show',check['checkpoint']+':docs/home/layout.html'],cwd=repo,text=True)
+assert check['before_pcb_sha256'][:12] in old
+prior,_=json.JSONDecoder().raw_decode(old.split('const data=',1)[1])
+assert prior['nets'].keys()==nets.keys() and len(prior['parts'])==99
+for key,previous in prior['nets'].items():
+    if 'before' in nets[key]:
+        assert abs(previous['mm']-nets[key]['before'])<.005
+        assert previous['vias']==nets[key]['prior_vias']
+old_layers=old[old.index('<g id="positions">'):old.index('<circle id="marker"')]
+assert re.findall(r' id="([^"]+)"',old_layers)==['positions','routes','back','front','pads',*[k.replace('.','') for k in fills]]
+layers.append(old_layers.replace(' id="',' id="prior-'))
+meta=dict(parts=refs,nets=nets,blocks=blocks,colors=colors,prior=prior,checkpoint=check['before_pcb_sha256'][:12],
+          current=cfg['board_sha256'][:12])
 template=Path(__file__).with_name('layout_view.html').read_text()
 payload=template.replace('<!--BOARD-->',''.join(layers)).replace('/*DATA*/',json.dumps(meta,separators=(',',':')).replace('<',r'\u003c')).replace('BOARD_ID',cfg['board_sha256'][:12])
 (out/'layout.html').write_text('\n'.join(line.rstrip() for line in payload.splitlines())+'\n')

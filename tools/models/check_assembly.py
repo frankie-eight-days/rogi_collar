@@ -8,7 +8,7 @@ import csv, hashlib, itertools, json, math, os, re, subprocess, sys
 
 ROOT=Path(__file__).resolve().parents[2]
 PCB=ROOT/'hardware/collar/rogi-collar.kicad_pcb'
-ASM=ROOT/'mechanical/rogi-revc.step'
+ASM=ROOT/'mechanical/rogi-revd.step'
 DEST=PCB.parent/'verification'
 
 def board_data():

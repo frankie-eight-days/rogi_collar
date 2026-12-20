@@ -4,6 +4,8 @@
 
 [Sensor land coordinates](sensor-leads.csv) are in mm, relative to each package center, looking at a component mounted on the **top** face with X to the right and Y down. Width runs along X. The CSV gives unrotated board copper. Pin 3 of the microphone includes a concentric separate nonplated sound hole. A board-side flip or placement rotation must transform all pads and that hole together. Net names are functional labels for the wiring below.
 
+[Rev D hardware and assembly checks](rev-d/README.md) · [Actual 3.0 V / 1.8 V wake domains and timing](rev-d/sleep.md)
+
 ## Voltage domains
 
 | Device | Supply and input thresholds | Output limits |
@@ -77,4 +79,4 @@ Example starting point for testing, based on [ST registers 0x20–0x23 and 0x34�
 
 [Figure 18, p. 56](https://www.st.com/resource/en/datasheet/lis2dw12.pdf#page=56) gives a 2.00 ± 0.10 mm square body, 0.70 mm maximum height and 0.50 mm pitch. Mirror the bottom view horizontally so pin 1 is at upper left. The side-pad center offset is 1.0 − 0.100 − 0.275/2 = 0.7625 mm. The terminal dimensions are 0.275 × 0.250 mm, with the long dimension normal to the edge.
 
-[ST TN0018 rev 8, Figure 13 and sections 3.7–3.10](https://www.st.com/resource/en/technical_note/tn0018-surface-mounting-guidelines-for-mems-sensors-in-an-lga-package-stmicroelectronics.pdf#page=12) adds 0.100 mm to each copper dimension for nominal terminal gaps above 0.200 mm. This gives **0.375 × 0.350 mm** on the sides, rotated on top and bottom. Copper clearance is 0.150 mm between neighbors. ST's additional 0.100 mm total mask expansion would leave a 0.050 mm web. Confirm mask capability with the actual fab process. Stencil area guidance is 70–90% of each land. Use symmetric escape traces, connect ground through short traces, and avoid routing or vias underneath on the mounting face. Review [JLC C189624](https://jlcpcb.com/partdetail/C189624) orientation, X-ray and assembly constraints.
+[ST TN0018 rev 8, Figure 13 and sections 3.7–3.10](https://www.st.com/resource/en/technical_note/tn0018-surface-mounting-guidelines-for-mems-sensors-in-an-lga-package-stmicroelectronics.pdf#page=12) adds 0.100 mm to each copper dimension for nominal terminal gaps above 0.200 mm. This gives **0.375 × 0.350 mm** on the sides, rotated on top and bottom. Copper clearance is 0.150 mm between neighbors. ST's additional 0.100 mm total mask expansion would leave a 0.050 mm web. Rev D instead uses +0.020 mm per side for a 0.110 mm web and 81% paste area. Require green LDI mask and confirm registration with the actual fab process. Stencil area guidance is 70–90% of each land. Use symmetric escape traces, connect ground through short traces, and avoid routing or vias underneath on the mounting face. Review [JLC C189624](https://jlcpcb.com/partdetail/C189624) orientation, X-ray and assembly constraints.

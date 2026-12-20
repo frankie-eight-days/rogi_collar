@@ -1,5 +1,6 @@
 {
-  "board_sha256": "0d63db9fc84fb347d6b674f1c648d92f8b8706156b500c6cef395bb4ea9f5eef",
+  "board_sha256": "951de689048ad2742de5f2379d81c1152e23e6e29a1077d44962597fdd67ea86",
+  "before_sha256": "0d63db9fc84fb347d6b674f1c648d92f8b8706156b500c6cef395bb4ea9f5eef",
   "copper_um": 35,
   "temperature_degC": 20,
   "results": [
@@ -28,7 +29,7 @@
       "error_mA_at_593mA": 4.6858
     },
     {
-      "case": "Candidate",
+      "case": "Rev G",
       "contact": "full",
       "grid_um": 20.0,
       "R_added_mOhm": 0.0,
@@ -36,7 +37,7 @@
       "error_mA_at_593mA": 0.0
     },
     {
-      "case": "Candidate",
+      "case": "Rev G",
       "contact": "full",
       "grid_um": 10.0,
       "R_added_mOhm": 0.0,
@@ -44,7 +45,7 @@
       "error_mA_at_593mA": 0.0
     },
     {
-      "case": "Candidate",
+      "case": "Rev G",
       "contact": "full",
       "grid_um": 7.5,
       "R_added_mOhm": 0.0,
@@ -76,7 +77,7 @@
       "error_mA_at_593mA": 5.946
     },
     {
-      "case": "Candidate",
+      "case": "Rev G",
       "contact": "central",
       "grid_um": 20.0,
       "R_added_mOhm": 0.00584,
@@ -84,7 +85,7 @@
       "error_mA_at_593mA": 0.0346
     },
     {
-      "case": "Candidate",
+      "case": "Rev G",
       "contact": "central",
       "grid_um": 10.0,
       "R_added_mOhm": 0.004131,
@@ -92,7 +93,7 @@
       "error_mA_at_593mA": 0.0245
     },
     {
-      "case": "Candidate",
+      "case": "Rev G",
       "contact": "central",
       "grid_um": 7.5,
       "R_added_mOhm": 0.004056,

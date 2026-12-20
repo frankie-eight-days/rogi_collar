@@ -1,12 +1,12 @@
-"""Rogi F gateway and outdoor relay, millimetres. FreeCAD 1.1, offscreen.
+"""Rogi G gateway and outdoor relay, millimetres. FreeCAD 1.1, offscreen.
 Regenerate with the exact KiCad PCBA STEP.
 Use --study for a disposable preview before PCB export, --meshes DIR for
 individual assembled-space render meshes plus index.json, --save DIR to
 publish into a new folder, and --fast for draft mesh export only.
 """
 from pathlib import Path
-import os, sys, tempfile, json, math, hashlib, shutil, traceback, re, argparse
-scratch=tempfile.TemporaryDirectory(prefix='rogi-f-')
+import os, sys, csv, tempfile, json, math, hashlib, shutil, traceback, re, argparse
+scratch=tempfile.TemporaryDirectory(prefix='rogi-g-')
 T=Path(scratch.name)
 os.environ['FREECAD_USER_HOME']=str(T)
 os.environ['QT_QPA_PLATFORM']='offscreen'
@@ -19,6 +19,7 @@ cmd.add_argument('--fast',action='store_true')
 cmd.add_argument('--save',type=Path,default=D)
 cmd.add_argument('--meshes',type=Path)
 cmd.add_argument('--pcba',type=Path,default=D/'rogi-home-pcba.step')
+cmd.add_argument('--placement',type=Path,default=D.parents[1]/'docs'/'home'/'placement.csv')
 args=cmd.parse_args()
 out=args.save.resolve()
 assert not args.study or out!=D or args.fast,'Use --save with a study to protect production CAD'
@@ -106,11 +107,42 @@ sw,sh,z0=M['slot_width'],M['slot_height'],M['slot_floor']
 er=M['exit_radius']
 bw_t,bt=M['band_width'],M['band_thickness']
 pr=M['pole_diameter']/2
+# Common axis for both saddle faces, steel post, strap tangencies and locks.
+gap=M['center_relief']
+pole_z=-pr-gap
+pocket=M['keeper_pocket_radius'];keeper=M['keeper_radius']
+ri,ro=M['saddle_inner'],M['saddle_outer']
+mid_y=sum(rows)/2
+span=M['saddle_length']
+kw,kh=M['saddle_key_width'],M['saddle_key_height']
+ks,kd,ke=(M['key_'+k+'_clearance'] for k in ('side','depth','end'))
+land=mid_y-span/2
+assert 6.25<keeper<pocket and all(x==W/2 for x,y in magnets)
+assert min(b[1]-a[1] for a,b in zip(magnets,magnets[1:]))-2*pocket>=1.2
+assert 0<ri<ro<pr and land-ke-rows[0]-sw/2>=1.5
+assert back-kh-kd>=3.5 and (ri+ro-kw)/2-ks-pocket>=1.5
+def saddles(cup):
+    # Print twice on the flat end, rotate the second runner 180° in the back
+    # plane. Recessed keys locate both parts while bonding. The independent
+    # tie paths stay inside the solid tray even if a runner comes loose.
+    tool=along(land-1,pole_z,pr,span+2,W/2)
+    for i,side in enumerate((-1,1),1):
+        x=W/2+side*(ro+ri)/2
+        cup=cup.cut(block(x-kw/2-ks,land-ke,-1,kw+2*ks,span+2*ke,1+kh+kd))
+        depth=gap+pr-math.sqrt(pr**2-ro**2)+1
+        shoe=block(x-(ro-ri)/2,land,-depth,ro-ri,span,depth).cut(tool)
+        # Ease the two free longitudinal edges, preserving cylindrical contact.
+        shoe=shoe.makeFillet(.5,[e for e in shoe.Edges if e.BoundBox.YLength>span-.01 and e.CenterOfMass.z<-.1])
+        key=block(x-kw/2,land,-.1,kw,span,kh+.1)
+        shoe=shoe.fuse(key).removeSplitter()
+        assert shoe.isValid() and len(shoe.Solids)==1
+        add('Print','Saddle'+str(i),'R38.1 keyed pole saddle '+str(i),shoe,'28636B','end')
+    return cup
 def cut_slots(cup):
     assert sw>bw_t and sh>bt and z0-er>=.8 and back-z0-sh>=1.19
     for y in rows:
         assert y-sw/2>=R and y+sw/2<=H-R
-        assert min(abs(y-v)-sw/2-7.95 for x,v in magnets)>.8
+        assert min(abs(y-v)-sw/2-pocket for x,v in magnets)>.8
         # The floor rolls away at the two lips. The roof spans just 6 mm.
         f=y-sw/2
         def p(x,z):return (x,f,z)
@@ -127,10 +159,10 @@ def band_wire(y,t):
     # Offset the common external tangents between the pole and the two
     # radiused slot exits by t. The lower arc passes behind the pole.
     d=W/2-er;z=z0-er
-    theta=math.atan2(z+pr,d)-math.acos((pr-er)/math.hypot(d,pr+z))
+    theta=math.atan2(z-pole_z,d)-math.acos((pr-er)/math.hypot(d,z-pole_z))
     def q(off,r,a,sign=1):
         return (W/2+sign*(off+(r+t)*math.cos(a)),y,
-                (z if off else -pr)+(r+t)*math.sin(a))
+                (z if off else pole_z)+(r+t)*math.sin(a))
     n=math.pi/2
     def e(a,side=1):return q(d,er,a,side)
     def b(a,side=1):return q(0,pr,a,side)
@@ -142,14 +174,14 @@ def band_wire(y,t):
 def mount():
     # A short pole segment and trimmed cable ties are visualization hardware.
     # The ratchet head is a fit envelope, without internal teeth.
-    add('Mount','Pole','Pole, 76.2 mm OD',along(-58,-pr,pr,380,W/2),'9CA4A7')
+    add('Mount','Pole','Pole, 76.2 mm OD',along(-58,pole_z,pr,380,W/2),'9CA4A7')
     for n,y in enumerate(rows,1):
         inner,outer=(Part.Face(band_wire(y-bw_t/2,t)) for t in [0,bt])
         strap=outer.cut(inner).extrude(V(0,bw_t,0))
-        head=block(W/2+pr+.18,y-4.0,-pr-3.85,5.5,8.,7.7)
+        head=block(W/2+pr+.18,y-4.0,pole_z-3.85,5.5,8.,7.7)
         head=head.makeFillet(.72,head.Edges)
-        head=head.cut(block(W/2+pr+4.54,y-2.45,-pr-1.,1.4,4.9,1.6))
-        head.rotate(V(W/2,0,-pr),YAX,18.)
+        head=head.cut(block(W/2+pr+4.54,y-2.45,pole_z-1.,1.4,4.9,1.6))
+        head.rotate(V(W/2,0,pole_z),YAX,18.)
         strap=strap.fuse(head).removeSplitter()
         assert strap.isValid() and len(strap.Solids)==1
         add('Mount','Band'+str(n),'Cable tie '+str(n)+' with lock envelope',strap,'181F24')
@@ -166,12 +198,32 @@ def check_mount():
         clear('Pole','Band'+str(n))
         # Larger than the specified band, including width and print allowance.
         gauge=block(-12,y-2.7,z0+.18,W+24,5.4,1.8)
-        for k in ['Tray',*[f'Disc{i}' for i in range(1,5)],*[f'Keeper{i}' for i in range(1,5)]]:
+        for k in ['Tray','Saddle1','Saddle2',*[f'Disc{i}' for i in range(1,5)],*[f'Keeper{i}' for i in range(1,5)]]:
             clear(('Tie feed '+str(n),gauge),k)
         assert parts['Tray'].distToShape(parts['Band'+str(n)])[0]<.001
         assert parts['Pole'].distToShape(parts['Band'+str(n)])[0]<.001
     clear('Band1','Band2')
-    assert parts['Tray'].distToShape(parts['Pole'])[0]<.001
+    post=parts['Pole']
+    assert abs(parts['Tray'].distToShape(post)[0]-gap)<.001
+    contacts=[]
+    for n in (1,2):
+        shoe=parts[f'Saddle{n}']
+        assert shoe.distToShape(post)[0]<.001
+        assert shoe.distToShape(parts['Tray'])[0]<.001
+        faces=[f for f in shoe.Faces if isinstance(f.Surface,Part.Cylinder) and abs(f.Surface.Radius-pr)<1e-5]
+        assert len(faces)==1 and faces[0].Area>span*12
+        contacts.append(round(faces[0].Area,2))
+        assert min(shoe.distToShape(parts[f'Band{i}'])[0] for i in (1,2))>2.5
+    assert abs(contacts[0]-contacts[1])<.01
+    gaps=[round(parts[f'Disc{i}'].distToShape(post)[0],3) for i in range(1,5)]
+    assert max(abs(g-.8-gap) for g in gaps)<.001
+    extra=-min(parts[f'Saddle{i}'].BoundBox.ZMin for i in (1,2))
+    stats.update(saddle_projection_mm=round(extra,3),saddle_nominal_face_mm2=contacts,
+        pole_to_magnets_mm=gaps,center_relief_mm=gap,magnet_centers_mm=magnets,
+        key_floor_thickness_mm=round(back-kh-kd,3),
+        min_slot_to_key_web_mm=round(land-ke-rows[0]-sw/2,3),
+        keeper_web_mm=round(min(b[1]-a[1] for a,b in zip(magnets,magnets[1:]))-2*pocket,3),
+        outer_with_saddles_mm=P['outer_with_lip_and_tether'][:2]+[round(P['outer_with_lip_and_tether'][2]+extra,3)])
     stats.update(mount_checks=len(checks)-test_start,feed_gauge_mm=[5.4,1.8])
 
 def tray_lid():
@@ -180,8 +232,8 @@ def tray_lid():
     for x,y in P['tether_holes_cad']:
         cup=cup.fuse(rounded(x-4.3,y-7,0,8.6,10.8,3.5,3.8)).cut(cyl(x,y,-1,2,6))
     for x,y in magnets:
-        cup=cup.cut(cyl(x,y,.8,6.25,6)).cut(cyl(x,y,4.,7.95,3))
-    cup=cut_slots(cup)
+        cup=cup.cut(cyl(x,y,.8,6.25,6)).cut(cyl(x,y,4.,pocket,3))
+    cup=saddles(cut_slots(cup))
     # Deck rests on two insulating rails. Top-left notch passes the battery loom.
     for x in [8,49.2]:
         cup=cup.fuse(rounded(x,4,back-.1,8.8,79,base-back+.1,1.5))
@@ -301,7 +353,7 @@ def screws():
             add('Screws',key+'Screw'+str(i+1),key+' M2.5 x '+str(t)+' mm',s,'A6B0B5')
     for i,(x,y) in enumerate(magnets):
         add('Magnet','Disc'+str(i+1),'Encapsulated disc 12 x 3',cyl(x,y,.8,6,3),'A5AEB5')
-        add('Print','Keeper'+str(i+1),'Keeper, bond after magnet',cyl(x,y,4.,7.66,1.05),'126268','flat')
+        add('Print','Keeper'+str(i+1),'Keeper, bond after magnet',cyl(x,y,4.,keeper,1.05),'126268','flat')
     for (k,c),(x,y) in zip([('RX','71D38A'),('TX','FFB348')],lamps):
         add('Optics',k,k+' clear PMMA rod',cyl(x,y,Z-P['light_rod_length'],P['light_rod_dia']/2,P['light_rod_length']),c)
 def energy():
@@ -333,6 +385,42 @@ def energy():
     add('Solar','CellLinks','Conductive ribbons',compound([block(175.4+j*18.6,2.,11.56,.47,107.,.07)for j in range(8)]),'8393A1')
     add('Solar','Regulator','Regulated 5 V output box, envelope',rounded(182.,3,-6.,40.,23.,9.,3.0),'24313B')
     add('Solar','SolarCable','Separate external lead with drip loop',lead([(sx,-3,sz),(sx,-15,sz),(24,-29.,28),(64,-33.,19.),(138.,-28.,7.),(189.,-22.,-1.5),(200.,-10.,-1.5),(200.,3.,-1.5)],2.),'26353A')
+def register_board(refs,comps):
+    # Verify the actual STEP children and drill faces before moving them onto
+    # the deck. KiCad placement coordinates grow down, STEP Y grows up.
+    with args.placement.open(newline='') as stream:
+        rows={r['reference']:r for r in csv.DictReader(stream)}
+    assert len(set(refs))==len(refs)
+    assert set(refs)=={r for r,row in rows.items() if int(row['fitted'])}, 'STEP component inventory'
+    def pos(ref):
+        return tuple(float(rows[ref][k]) for k in ['x_mm_from_left','y_mm_from_top'])
+    err={}
+    for ref,solid in zip(refs,comps):
+        x,y=pos(ref)
+        if ref=='J1':y-=.3  # Shell center is offset from its footprint datum.
+        c=solid.BoundBox.Center
+        err[ref]=math.hypot(c.x-x,c.y+y)
+        assert err[ref]<.02, (ref,'STEP registration',err[ref])
+    datums=dict(J1='usb',J2='swd',J3='j3_solar',J4='j4_battery',J5='j5_exp',
+                U1='module',U11='sht40',U12='lps22',D1='rx_led',D3='tx_led')
+    for ref,key in datums.items():
+        assert math.dist(pos(ref),P[key+'_center_pcb'])<.001,(ref,pos(ref))
+    assert float(rows['J2']['angle_deg'])==P['swd_rotation_deg']==0
+    holes=[]
+    for face in comps[-1].Faces:
+        surf=face.Surface
+        if isinstance(surf,Part.Cylinder) and face.BoundBox.ZLength>1.4:
+            holes.append((surf.Center.x,-surf.Center.y,surf.Radius))
+    x,y=pos('J2')
+    expected=[(x+dx,y+dy,.4953) for dx,dy in [(-2.54,0),(2.54,-1.016),(2.54,1.016)]]
+    for ref,loc in [(f'H{i}',p) for i,p in enumerate(P['clamp_centers'],1)]+list(P['debug_pcb'].items()):
+        assert math.dist(pos(ref),loc)<.001,ref
+        expected.append((*loc,1.5 if ref.startswith('H') else .5))
+    for hole in expected:
+        assert any(math.dist(hole,h)<.001 for h in holes), ('STEP bore missing',hole)
+    stats.update(placement_sha256=sha(args.placement),registered_centers=len(err),
+                 max_center_error_mm=round(max(err.values()),5),registered_bores=len(expected),
+                 swd_center_pcb_mm=[x,y])
 def board():
     if args.study:
         add('PCBA','PCB','Gauge only',board_shape(),'247366')
@@ -342,6 +430,7 @@ def board():
     refs=re.findall(r"NEXT_ASSEMBLY_USAGE_OCCURRENCE\('\d+','([A-Z]+\d+)'",f.read_text(errors='ignore'))
     print('STEP children',len(comps),'references',len(refs),flush=True)
     assert len(comps)==len(refs)+1 and {'U1','J1','J3','J4','J5','U11','U12'}<=set(refs)
+    register_board(refs,comps)
     boardbox=comps[-1].BoundBox
     assert abs(boardbox.XLength-pw)<.005 and abs(boardbox.YLength-ph)<.005,boardbox
     offset=V(X-boardbox.XMin,H-Y-boardbox.YMax,seat-boardbox.ZMin+(pt-boardbox.ZLength)/2)
@@ -352,6 +441,28 @@ def board():
         if ref in ['J1','J3','J4','J5','D1','U1','U11','U12','PCB']:print(ref,s.BoundBox,flush=True)
         c={'D1':'81CE83','D3':'F8B65F','U1':'A5ACAF','J1':'B8C1C5','PCB':'216A5A'}.get(ref,'EAEADD' if ref.startswith('J') else '333C42')
         add('PCBA',ref,ref,s,c)
+def nearest_pair(pairs):
+    # AABB separation is a lower bound. Evaluate exact STEP shape distance
+    # only for pairs that can improve the current minimum.
+    best=math.inf
+    boxes={name:shape.BoundBox for name,shape in parts.items()}
+    def lower(shape,other):
+        return math.hypot(*[max(getattr(shape,k+'Min')-getattr(other,k+'Max'),
+                        getattr(other,k+'Min')-getattr(shape,k+'Max'),0.) for k in 'XYZ'])
+    queue=[]
+    for name,k in pairs:
+        if isinstance(name,tuple):
+            label,sh=name
+            boxes[label]=sh.BoundBox
+        else:
+            label,sh=name,parts[name]
+        queue.append((lower(boxes[label],boxes[k]),label,k,sh))
+    for gap,label,k,shape in sorted(queue,key=lambda item:item[0]):
+        if gap>=best and gap>0:break
+        exact=shape.distToShape(parts[k])[0]
+        if exact<=1.e-6:clear((label,shape),k)
+        if exact<best:best,first,second=exact,label,k
+    return round(best,4),first,second
 def verify():
     # Intended contact interfaces are checked separately from the interference
     # sweep. Rubber, screws and RF mating contacts have nominal compression.
@@ -362,7 +473,7 @@ def verify():
     # Check the insertion sweep before the battery is installed.
     for i,(x,y) in enumerate(magnets):
         clear(('Magnet approach '+str(i+1),cyl(x,y,.8,6.,L+2)), 'Tray')
-        clear(('Keeper approach '+str(i+1),cyl(x,y,4.,7.66,L+2)), 'Tray')
+        clear(('Keeper approach '+str(i+1),cyl(x,y,4.,keeper,L+2)), 'Tray')
     growth=block(px,py,pz,bw,bh,bd+2.5)
     for n in [*prints,*names('RF Magnet Screws Optics')]:clear(n,('ExpandedPack',growth))
     for n in names('PCBA'):
@@ -382,6 +493,20 @@ def verify():
         block(tx-3.6195,ty-1.9055,top+.1,7.239,3.811,4.90),
         block(tx-4.953,ty-3.048,top+5.,9.906,6.096,25.)])))
     gauges.append(('Rear guide exits',block(tx-4.,ty-2.1,top-7.2,8.,4.2,seat-top+7.2)))
+    # The rear exit gauge is wider than the three guide pins combined.
+    # Check its true distance to the filleted slot and the expanded cell.
+    rear=gauges[-1][1]
+    clear(('Rear guide exits',rear),('ExpandedPack',growth))
+    stats.update(swd_slot_clearance_mm=round(rear.distToShape(parts['Deck'])[0],4),
+                 swd_to_expanded_pack_mm=round(rear.distToShape(growth)[0],4))
+    if not args.study:
+        members=[ref for ref in names('PCBA') if ref!='PCB']
+        dist,_,closest=nearest_pair((gauges[-2],ref) for ref in members)
+        pairs=[(ref,other)for i,ref in enumerate(members)for other in members[i+1:]]
+        minimum,first,second=nearest_pair(pairs)
+        stats.update(swd_body_clearance_mm=dist,swd_nearest_part=closest,
+                     component_pairs=len(pairs),nearest_parts=sorted([first,second]),
+                     minimum_component_gap_mm=minimum)
     # Top-entry plug approach with the lid and the selected cable removed.
     for ref,name,width in [('J3','j3_solar',4.5),('J4','j4_battery',5.5),('J5','j5_exp',7.5)]:
         x,y=at(name)
@@ -410,18 +535,19 @@ def publish():
     out.mkdir(exist_ok=True,parents=True)
     printlist={}
     for k,pose in list(prints.items())+[('PCB-Gauge','flat'),('Pack-Gauge','flat')]:
-        if k.startswith('Keeper')and k!='Keeper1':continue
+        if (k.startswith('Keeper') and k!='Keeper1') or k=='Saddle2':continue
         s=board_shape() if k=='PCB-Gauge' else rounded(px,py,pz,bw,bh,bd,1.5)if k=='Pack-Gauge'else parts[k].copy()
-        name='keeper'if k=='Keeper1'else k.lower()
+        name='keeper' if k=='Keeper1' else 'saddle' if k=='Saddle1' else k.lower()
         assert s.isValid()and len(s.Solids)==1,name
         if pose=='invert':s.rotate(O,XAX,180)
+        if pose=='end':s.rotate(O,XAX,90)
         b=s.BoundBox
         s.translate(V(-b.XMin,-b.YMin,-b.ZMin))
         f=T/(name+'.stl')
         m=stl(s,f,.026,.12)
         assert m.isSolid(),name
         printlist[name]=dict(dimensions_mm=[round(c,3)for c in (b.XLength,b.YLength,b.ZLength)],
-            qty=4 if name=='keeper'else 1,bed=pose,triangles=m.CountFacets,sha256=sha(f))
+            qty=4 if name=='keeper' else 2 if name=='saddle' else 1,bed=pose,triangles=m.CountFacets,sha256=sha(f))
     print('STL valid',printlist.keys(),flush=True)
     # The native file stores colors via FreeCAD's offscreen view provider.
     # It never connects to the desktop window server or to a running CAD session.
@@ -431,8 +557,8 @@ def publish():
     Gui.showMainWindow()
     for w in QtWidgets.QApplication.topLevelWidgets():w.hide()
     App.ParamGet('User parameter:BaseApp/Preferences/Document').SetBool('SaveThumbnail',False)
-    doc=App.newDocument('RogiStationF')
-    doc.Label='Rogi F    /    915 MHz home and field station'
+    doc=App.newDocument('RogiStation'+P['revision'])
+    doc.Label='Rogi '+P['revision']+'    /    915 MHz home and field station'
     helptext={'Print':'Printed shell and chassis','RF':'Whip, SMA stack and coax','Cell':'Protected cell','PCBA':'Populated KiCad board',
               'Optics':'Light pipes','Seals':'Gaskets and pads','Harness':'Wiring looms','Solar':'External solar study',
               'Screws':'M2.5 fasteners','Magnet':'Mounting magnets','Front':'Removable front cover and optics','Mount':'Pole and two cable ties'}
@@ -505,6 +631,7 @@ OrthographicCamera {{
         assert len(checkdoc.GroupMount.Group)==3 and len(checkdoc.GroupMagnet.Group)==4
         App.closeDocument(checkdoc.Name)
     checkdoc=App.openDocument(str(native))
+    assert checkdoc.Saddle1.Shape.isValid() and checkdoc.Saddle2.Shape.isValid()
     assert checkdoc.Tray.Shape.isValid()and checkdoc.Cover.Shape.isValid()and checkdoc.Deck.Shape.isValid()
     assert len([o for o in checkdoc.Objects if o.TypeId=='Part::Feature'])==len(idx)
     App.closeDocument(checkdoc.Name)
@@ -513,8 +640,8 @@ OrthographicCamera {{
         bad=[j for j,s in enumerate(whole.Solids)if not s.isValid()]
         raise RuntimeError('Invalid STEP '+str(bad))
     assert nf==len(whole.Solids),(nf,len(whole.Solids))
-    stats.update(step_solids=nf,doc_components=len(idx),mounted_fcstd_sha256=sha(mounted),assembled_step_sha256=sha(step))
-    result=dict(revision='F',mechanical_status='Draft. Nominal fits only. No sample assembly, spray, printed tolerance or loading tests.',
+    stats.update(step_solids=nf,doc_components=len(idx),fcstd_sha256=sha(native),mounted_fcstd_sha256=sha(mounted),assembled_step_sha256=sha(step))
+    result=dict(revision=P['revision'],mechanical_status='Draft. Nominal fits only. No sample assembly, spray, printed tolerance or loading tests.',
         body_mm=[W,H,Z],outer_mm=P['outer_with_lip_and_tether'],tests=len(checks),max_pack_mm=P['pack_max'],
         above_pack_mm=round(swelling,3),tested_pack_growth_mm=2.5,interferences=issues,
         prints=printlist,**stats)

@@ -1,4 +1,4 @@
-# Rogi station · Revision F
+# Rogi station · Revision G
 
 [Five-page KiCad PDF](../schematic.pdf) · [Native project](../../../hardware/home/rogi-home.kicad_pro) · [Parts and prices](../assembly.csv) · [Electrical checks](validation.json)
 
@@ -51,9 +51,17 @@ All three are vertical **JST SH, 1.0 mm pitch**. The assembled PCB includes the 
 
 J3 and J4 can stay empty for desktop reception. Use a protected 4.2 V single-cell pack with a compatible bonded 10 kΩ thermistor. Confirm the pack lead matches the J4 pin order. Never bypass the temperature input. Leave J5 empty if no accessory is installed. Keep any accessory lead short and avoid adding pull-ups or driving the station while it is off.
 
-### Changes from revision E
+### Changes from revision F
 
-All 319 previous terminals retain their original nets. Each of the four mounting holes gained a grounded pin, and the twelve test points tap nine existing nets. All 82 fitted components keep their values, footprints and instance IDs. J2 remains a bare programming pattern. The native KiCad BOM excludes J2, the test points and the mounting holes.
+[Page 4](radio.png) shows all four electrical changes. The [review](review.md) includes the source impedance calculation, layout guidance and bench checks.
+
+| Reference | Rev G | Purpose |
+|---|---|---|
+| R12, R13 | 27 kΩ each, 0402WGF2702TCE, C25771 | Lower the source resistance seen by the CC1 and CC2 ADC inputs. R1 and R2 remain 5.1 kΩ at the connector. |
+| C25 | 100 nF, CL05B104KO5NNNC, C1525 | Bypass the VBUS pin of D2 directly to ground at the USB entry. |
+| C26 | 100 nF, CL05B104KO5NNNC, C1525 | Provide a local AC return between 3.3 V and ground near the UART layer transitions at U1. |
+
+All 335 previous terminals retain their original nets. The two new capacitors add four terminals to three existing nets. J2 remains a bare programming pattern. The KiCad BOM excludes J2, the twelve test points and all four mounting holes.
 
 U1 pad 18 (PA9) is again available on J5 pin 5. Keep it high impedance at startup. Pad 26 (PC13) remains the charger's active-low PGOOD_N input, respecting the [ST DS13105 Rev 12, p. 58, note 1](https://www.st.com/resource/en/datasheet/stm32wle5cc.pdf#page=58) restriction on sourcing current from PC13. Keep USART2 assigned to the Mac link.
 
@@ -83,7 +91,7 @@ python3 -B docs/home/sheets/check_home.py
 python3 -B tools/check_excerpts.py docs/home/schematic.pdf
 ```
 
-[KiCad ERC](../erc.json) reports zero violations across five sheets. The project retains its ignored rules for single-use global labels, four-way junctions, SPICE models and footprint filters. The [verification record](validation.json) identifies the source hashes and all 335 terminals across 58 wired groups and 21 intentional no-connects. The script checks the physical probe connections, 23 MCU functions, 82 fitted components and the native KiCad BOM. All 29 footprint types resolved. The MP pads on J3–J5 are mechanical hold-downs.
+[KiCad ERC](../erc.json) reports zero violations across five sheets. The project retains its ignored rules for single-use global labels, four-way junctions, SPICE models and footprint filters. The [verification record](validation.json) identifies the source hashes and all 339 terminals across 58 wired groups and 21 intentional no-connects. The script checks the physical probe connections, 23 MCU functions, 84 fitted components and the native KiCad BOM. All 29 footprint types resolved. The MP pads on J3–J5 are mechanical hold-downs.
 
 Konnect wrote the saved schematic files. Its separate live PCB save command had no editor attached to the isolated staging copy. Fresh XML, ERC and PDF exports came directly from that copy. The annotation, wire, pin, sheet interface, short, orphan and symbol overlap checks returned no findings. All five plots were inspected at page scale and the edited areas at higher magnification. Each embedded manufacturer image matched its original RGB pixels.
 
@@ -91,6 +99,6 @@ The [schematic review](review.md) covers the changes and lists the separate layo
 
 ## Assembly budget
 
-The [component screen](../stock.jsonl) separates JLC assembly quantities from retail LCSC availability. The December 20, 2026 price snapshot gives **$35.36 per station** for the 82 fitted components across 40 codes. For five stations, the estimated components total **$180.31** after fixed loss, minimum order and minimum placement allowances. Fourteen lines show placement minimums above the demand for five boards. Confirm the applicable quantities in the order preview.
+The [component screen](../stock.jsonl) separates JLC assembly quantities from retail LCSC availability. The December 20, 2026 price snapshot gives **$35.36 per station** for the 84 fitted components across 40 codes. For five stations, the estimated components total **$180.34** using the largest of five-board demand plus fixed loss, order minimum and placement minimum for each line. This estimate excludes any additional percentage loss, vendor rounding rules or new price breaks. Fourteen lines show placement minimums above the demand for five boards. The snapshot records historical stock. Confirm current stock and quantities in the order preview.
 
 JLC Standard assembly is needed for U1 and U12. U12 is flagged for review. The estimate excludes bare boards, assembly, setup for the 21 Extended part codes, inspection, freight, tax and external hardware. JLC showed stock for every line, including the E77 and SHT40 whose separate LCSC retail records could not be verified. C1525 showed zero at LCSC retail. Confirm the actual allocation, stencil, orientations and full quote before ordering.

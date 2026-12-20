@@ -4067,16 +4067,6 @@
     )
     (uuid "53b9e541-849e-4414-98d3-d1aa8ee1767e")
   )
-  (text "1S Li-ion     /     4.20 V     /     Rev F     /     Engineering prototype"
-    (at 398.78 21.59 0)
-    (effects (font (size 1.54 1.54) (color 64 87 96 1)) (justify right))
-    (uuid "b449017c-7961-4f97-b3a1-e5fbec82ed27")
-  )
-  (text "F"
-    (at 391.16 280.289 0)
-    (effects (font (size 1.22 1.22) (bold yes) (color 23 58 74 1)) (justify left))
-    (uuid "eb10e6ea-8431-47b2-906d-4d46f86c57e6")
-  )
   (text "Power probes    /    2.54 mm pitch"
     (at 320.04 125.73 0)
     (effects (font (size 1.56 1.56) (bold yes) (color 0 106 103 1)) (justify left))
@@ -4091,6 +4081,16 @@
     (at 320.04 157.48 0)
     (effects (font (size 1.33 1.33) (bold yes) (color 161 71 20 1)) (justify left))
     (uuid "7a0daa54-5bc7-4286-9969-a23f581a18d8")
+  )
+  (text "1S Li-ion     /     4.20 V     /     Rev G     /     Engineering prototype"
+    (at 398.78 21.59 0)
+    (effects (font (size 1.54 1.54) (color 64 87 96 1)) (justify right))
+    (uuid "fbc135ca-4f6e-41a5-b267-75b1db2848ef")
+  )
+  (text "G"
+    (at 391.16 280.289 0)
+    (effects (font (size 1.22 1.22) (bold yes) (color 23 58 74 1)) (justify left))
+    (uuid "d2a2e74e-39b7-44f1-869f-64621036b3b7")
   )
   (symbol
     (lib_id "RogiHome:TPS2116")

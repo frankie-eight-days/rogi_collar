@@ -1119,9 +1119,9 @@
     (effects (font (size 1.13 1.13) (color 64 87 96 1)))
     (uuid "4abd171f-471c-40bd-a10d-5e8f9e94b992")
   )
-  (text "Rev C     /     Electrical prototype"
+  (text "Rev D     /     Electrical prototype"
     (at 278.13 26.67 0)
-    (effects (font (size 1.6 1.6) (color 64 87 96 1)) (justify right))
-    (uuid "eae146e8-e0c1-43df-a8ef-7d33d8de671c")
+    (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
+    (uuid "860856af-48b7-470d-bc95-2125c61ccf60")
   )
 )

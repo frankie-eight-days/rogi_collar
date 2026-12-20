@@ -1,0 +1,62 @@
+{
+  "code": "C1986260",
+  "checked_utc": "2026-12-20T20:46:28+00:00",
+  "lcsc": {
+    "mpn": "NX2016SA-32M-EXS00A-CS06465",
+    "stock": 44316
+  },
+  "jlcpcb": {
+    "mpn": "NX2016SA-32M-EXS00A-CS06465",
+    "package": "SMD2016-4P",
+    "displayed": 44316,
+    "limit_field": "canPresaleNumber",
+    "limit": 43878,
+    "screen_quantity": 43878,
+    "tier": "Economic + Standard",
+    "process": "SMT",
+    "prototype": "smtWeld",
+    "library": "expand",
+    "listed": "yes",
+    "xray": false,
+    "review": false,
+    "minimum": 5,
+    "min_placement": 5,
+    "loss_qty": 0,
+    "loss_ratio": 0.002,
+    "price_breaks_usd": [
+      {
+        "startNumber": 1,
+        "endNumber": 9,
+        "productPrice": 0.4136
+      },
+      {
+        "startNumber": 10,
+        "endNumber": 29,
+        "productPrice": 0.324
+      },
+      {
+        "startNumber": 30,
+        "endNumber": 99,
+        "productPrice": 0.2866
+      },
+      {
+        "startNumber": 100,
+        "endNumber": 499,
+        "productPrice": 0.2377
+      },
+      {
+        "startNumber": 500,
+        "endNumber": 999,
+        "productPrice": 0.2166
+      },
+      {
+        "startNumber": 1000,
+        "endNumber": -1,
+        "productPrice": 0.2036
+      }
+    ],
+    "manufacturer": "NDK"
+  },
+  "identity": "match",
+  "price_utc": "2026-12-20T20:46:30+00:00"
+}

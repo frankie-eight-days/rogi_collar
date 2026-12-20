@@ -1,4 +1,4 @@
-"""Blender 5.2 Cycles product photographs of the Rogi station design, units mm.
+"""Blender 5.2 Cycles product renders of the Rev G station, units mm.
 
 Run home_e.sh at the repo root after exporting the FreeCAD meshes. The pigtail
 views are parametrically drawn assembly illustrations, not vendor photographs.
@@ -378,6 +378,10 @@ def electronics(parent,origin=(11,57,24.8)):
     t.links.new(art.outputs[0],relief.inputs['Height'])
     t.links.new(bs.inputs['Normal'].links[0].from_socket,relief.inputs['Normal'])
     t.links.new(relief.outputs[0],bs.inputs['Normal'])
+    # The contact pads are bare. Match the six exported J2 land centers
+    # specifically, so no weather sensor termination receives the same finish.
+    j2={(17.80+u,2.30+v) for u in (-1.27,0,1.27) for v in (-.635,.635)}
+    bare=set()
     def assembly(ref,part):
         xyz=[];normal=[];faces=[];slots=[];materials=[];start=0
         kind=ref.split('_')[-1]
@@ -389,8 +393,12 @@ def electronics(parent,origin=(11,57,24.8)):
             mat={'copper':tin,'via':tin,'silkscreen':ink,'soldermask':mask,
                  'PCB':fr4,'pad':solder}.get(kind,pal[group['material']])
             if kind=='pad':
-                cx,cy,_=pos.mean(0);tx,ty=4.5,12.65
-                if abs(cx-tx)<2.1 and abs(-cy-ty)<1.6:mat=gold
+                cx,cy,_=pos.mean(0)
+                for tx,ty in j2:
+                    if abs(cx-tx)<.045 and abs(-cy-ty)<.045:
+                        mat=gold
+                        bare.add((tx,ty))
+                        break
             if mat not in materials:materials.append(mat)
             slots.append(np.full(len(idx),materials.index(mat),dtype='i4'))
         points=np.vstack(xyz).astype('f4');faces=np.vstack(faces)
@@ -445,7 +453,8 @@ def electronics(parent,origin=(11,57,24.8)):
 
     for ob in populated:ob.location.z+=lift
     print('Models instantiated',len(parts),'PCB base offset',lift,flush=True)
-    expected={ref+str(i) for ref,n in [('C',24),('D',3),('L',1),('R',34),('U',13),
+    assert bare==j2, j2-bare
+    expected={ref+str(i) for ref,n in [('C',26),('D',3),('L',1),('R',34),('U',13),
                                       ('Q',3),('J',5)] for i in range(1,n+1)}-{'J2'}
     assert set(parts)==expected, set(parts)^expected
     for ref,xy in [('U1',(18.1,12.35)),('J5',(5,24.2)),('D1',(2.08,18.64)),('D3',(6.65,18.64))]:
@@ -501,7 +510,8 @@ def casing(parent,opened=False,whip_on=True,solar=False,explode=False):
         name=row['name'];g=row['group']
         is_lid=name in ('Cover','Hood') or name.startswith('LidScrew') or g=='Optics'
         if g=='PCBA':continue
-        if g=='Mount' and mode not in ('pole','pole_full','pole_side'):continue
+        if g=='Mount' and mode not in ('pole','pole_full','pole_side','saddle'):continue
+        if name.startswith('Saddle') and mode not in ('pole','pole_full','pole_side','saddle','exploded'):continue
         if opened and is_lid:continue
         if mode in ('field','closed') and g=='Harness' and name!='SolarTail':continue
         if g=='Solar' and not solar:continue
@@ -631,10 +641,37 @@ def pole_study(unit):
         if k!='Pole':bevel(ob,.105)
     for k in ('SolarTail','SolarSeal','SolarPlug','PanelWire1','PanelWire2'):
         nodes[k].hide_render=True
+    if mode=='saddle':
+        # Ghost the skin over the discs in this view only. No holes in the CAD.
+        nodes['Pole'].hide_render=True
+        nickel=finish("Protected disc",(.54,.58,.61),.39,.72,.006)
+        for i in range(1,5):nodes["Disc"+str(i)].data.materials[0]=nickel
+        mat=sea.copy()
+        nodes['Tray'].data.materials[0]=mat
+        tree=mat.node_tree
+        xyz=tree.nodes.new('ShaderNodeSeparateXYZ')
+        tree.links.new(tree.nodes.new('ShaderNodeTexCoord').outputs['Object'],xyz.inputs[0])
+        def op(kind,a,b=None):
+            n=tree.nodes.new('ShaderNodeMath');n.operation=kind
+            tree.links.new(a,n.inputs[0])
+            if isinstance(b,(int,float)):n.inputs[1].default_value=b
+            elif b is not None:tree.links.new(b,n.inputs[1])
+            return n.outputs[0]
+        def within(axis,center,r):
+            return op('LESS_THAN',op('ABSOLUTE',op('SUBTRACT',xyz.outputs[axis],center)),r)
+        central=op('MULTIPLY',within(0,33,8.3),within(1,46.2,32))
+        skin=op('MULTIPLY',central,op('LESS_THAN',xyz.outputs[2],.82))
+        mix=tree.nodes.new('ShaderNodeMixShader')
+        tree.links.new(op('MULTIPLY',skin,.94),mix.inputs[0])
+        tree.links.new(tree.nodes['Principled BSDF'].outputs[0],mix.inputs[1])
+        tree.links.new(tree.nodes.new('ShaderNodeBsdfTransparent').outputs[0],mix.inputs[2])
+        tree.links.new(mix.outputs[0],tree.nodes['Material Output'].inputs[0])
+        light('Rear softbox',(64,163,96),(0,0,45),(60,140),230000,(.8,.94,1))
     # Long lens, two close-ups plus one view of the whole whip.
     direction,tilt,point,field,ratio={
        'pole':(49,10,(0,6,49),183,.85),
-       'pole_side':(105,15,(0,13,46),176,.89),
+       'pole_side':(99,23,(0,11,46),160,.89),
+       'saddle':(143,2,(0,14,47),152,.83),
        'pole_full':(57,4,(0,1,126),204,1.58)}[mode]
     s.render.resolution_y=round(width*ratio)
     c=Vector(point)
@@ -658,7 +695,7 @@ def pole_study(unit):
 
 def station():
     unit=part(None,name='Rogi station • assembly')
-    if mode in ('pole','pole_side','pole_full'):
+    if mode in ('pole','pole_side','pole_full','saddle'):
         pole_study(unit)
     elif mode=='board':
         electronics(unit,(0,54,.02))
@@ -674,7 +711,23 @@ def station():
         unit.rotation_euler.z=radians(-13)
         casing(unit,opened=True,whip_on=False)
         electronics(unit)
-        frame(list(s.objects),(.1,-1,2.45),85,1.21)
+        camera=frame(list(s.objects),(.1,-1,2.45),85,1.21)
+        # The SVG uses a 1192 x 1300 crop. Project real component centers
+        # for checking its leader endpoints after each placement change.
+        def projected(point):
+            v=world_to_camera_view(s,camera,point)
+            scale=max(1192/s.render.resolution_x,1300/s.render.resolution_y)
+            return [round(596+(v.x-.5)*s.render.resolution_x*scale,1),
+                    round(650+(.5-v.y)*s.render.resolution_y*scale,1)]
+        anchors={}
+        for ref in ('U1','U11','U12','J5','U10','J4','J3','U9','U13','U5','U6','U2','J1'):
+            shape=bpy.data.objects[ref]
+            p=np.asarray([list(shape.matrix_world@Vector(v)) for v in shape.bound_box])
+            x,y,_=p.mean(axis=0)
+            anchors[ref]=projected(Vector((x,y,p[:,2].max())))
+        for ref,xx,yy in [('J2',17.80,2.30),('TP2',36.54,21.03),('TP3',36.54,23.57)]:
+            anchors[ref]=projected(unit.matrix_world@Vector((11+xx,57-yy,26.4)))
+        (work/'leader-centers.json').write_text(json.dumps(anchors,indent=2))
     elif mode=='cable':
         casing(unit,opened=True,whip_on=False)
         electronics(unit)
@@ -683,7 +736,7 @@ def station():
         unit.rotation_euler.z=radians(-30)
         casing(unit,whip_on=False,explode=True)
         electronics(unit,(11,57,24.8+65))
-        frame(list(s.objects),(.13,-1,.745),92,1.26)
+        frame(list(s.objects),(.13,-1,.745),92,1.26,foot=min(v.co.z for v in bpy.data.objects['Saddle1'].data.vertices))
     elif mode=='field':
         unit.rotation_euler.z=radians(-24)
         casing(unit,solar=True)

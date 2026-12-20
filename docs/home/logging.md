@@ -1,6 +1,6 @@
 # Station storage and offline history
 
-Revision F includes the **Winbond W25Q128JVSIQ** for 16 MiB of external SPI NOR. Keep the latest collar position and urgent power faults moving over LoRa. A relay can save detailed sensor readings locally, radio a small health summary every 15 minutes, and upload the full log over USB when retrieved. A collected relay still needs a USB connection or a requested radio backfill for the Mac to see those details.
+Revision G includes the **Winbond W25Q128JVSIQ** for 16 MiB of external SPI NOR. Keep the latest collar position and urgent power faults moving over LoRa. A relay can save detailed sensor readings locally, radio a small health summary every 15 minutes, and upload the full log over USB when retrieved. A collected relay still needs a USB connection or a requested radio backfill for the Mac to see those details.
 
 The [E77-900M22S manual, rev 1.2, p. 4](https://datasheet.lcsc.com/datasheet/pdf/7bbcad7506ab0c3fe9d5c6ca821e3409.pdf?productCode=C5124422#page=6) specifies an [STM32WLE5CCU6](https://www.st.com/en/microcontrollers-microprocessors/stm32wle5cc.html) with **256 KiB flash and 64 KiB SRAM**. Firmware, configuration and any bootloader share the internal flash. The linker map will determine how much remains. Even dedicating all 256 KiB to 64-byte samples at one per minute would hold only 2.84 days before overhead.
 

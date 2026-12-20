@@ -1,4 +1,4 @@
-"""Run with KiCad's bundled Python. Audit Rev C switch loops and potential via-in-pad.
+"""Run with KiCad's bundled Python. Audit Rev D switch loops and potential via-in-pad.
 Screens actual via drills against component copper bounding rectangles. Conservative at round corners.
 """
 import pcbnew as k

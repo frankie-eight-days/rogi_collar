@@ -2096,10 +2096,10 @@
 		)
 		(uuid "f3f05ab2-9744-401e-898f-a1e721b5f951")
 	)
-  (text "Rev C     /     Electrical prototype"
+  (text "Rev D     /     Electrical prototype"
     (at 278.13 26.67 0)
     (effects (font (size 1.5 1.5) (color 64 87 96 1)) (justify right))
-    (uuid "88fa58af-6b1e-4c15-99e4-822e3443b255")
+    (uuid "39cc06ed-430b-4cea-ba84-62efc66d8d8b")
   )
   (symbol
 		(lib_id "Rogi:TPS7A02")

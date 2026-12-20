@@ -1,0 +1,61 @@
+{
+  "C": {
+    "sd_to_C503_mm": 0.10999999999998523,
+    "body_in1_missing_mm2": 0.45570765914584155,
+    "body_to_via_land_mm": 0.0,
+    "body_via_land_mm2": 0.1500210879278058,
+    "body_gnd_fill_mm2": 1.2117687657615386,
+    "body_track_outside_lands_mm2": 0.315660318324692,
+    "track_inset_beyond_toes_mm2": 0.1769615726316829,
+    "strip_fill_mm2": {
+      "F.Cu": 0.41247689857369335,
+      "In1.Cu": 0.9828774489999881,
+      "In2.Cu": 0.9828774489999881,
+      "B.Cu": 0.97778759739999
+    },
+    "osc_trace_off_in1_mm2": {
+      "Net-(U301-OSC_IN)": 0.0,
+      "Net-(U301-OSC_OUT)": 0.0
+    },
+    "sd_track_to_land_mm": {
+      "MK701.1": 0.5400000000000063,
+      "MK701.6": 0.7496372644586032,
+      "MK701.7": 0.1150000000000091,
+      "C503.1": 0.10999999999998523
+    }
+  },
+  "D": {
+    "sd_to_C503_mm": 0.43999999999996925,
+    "body_in1_missing_mm2": 0.05218738837285623,
+    "body_to_via_land_mm": 0.01999999999999602,
+    "body_via_land_mm2": 0.0,
+    "body_gnd_fill_mm2": 0.0,
+    "body_track_outside_lands_mm2": 0.1411725896487463,
+    "track_inset_beyond_toes_mm2": 0.0,
+    "strip_fill_mm2": {
+      "F.Cu": 0.0,
+      "In1.Cu": 0.5371585687987757,
+      "In2.Cu": 0.0,
+      "B.Cu": 0.0
+    },
+    "osc_trace_off_in1_mm2": {
+      "Net-(U301-OSC_IN)": 0.0,
+      "Net-(U301-OSC_OUT)": 0.0
+    },
+    "u601_min_dam_mm": 0.10999999999999943,
+    "u601_mask_to_other_net_line_mm": 0.15500000000001535,
+    "u601_mask_to_any_fill_mm": 0.0900000000000034,
+    "u601_mask_to_foreign_copper_mm": 0.12938144448356353,
+    "drill_counts": [
+      175,
+      1,
+      3
+    ],
+    "sd_track_to_land_mm": {
+      "MK701.1": 0.5400000000000063,
+      "MK701.6": 0.7595367593952025,
+      "MK701.7": 0.14500000000001023,
+      "C503.1": 0.43999999999996925
+    }
+  }
+}

@@ -1,8 +1,13 @@
 {
-  "board_sha256": "0d63db9fc84fb347d6b674f1c648d92f8b8706156b500c6cef395bb4ea9f5eef",
-  "tracks": 736,
-  "vias": 200,
-  "pad_instances": 363,
+  "revision": "G",
+  "checkpoint": "f0019762077c63e3f25a7bdbcbf4c6c913c74eef",
+  "before_pcb_sha256": "0d63db9fc84fb347d6b674f1c648d92f8b8706156b500c6cef395bb4ea9f5eef",
+  "board_sha256": "951de689048ad2742de5f2379d81c1152e23e6e29a1077d44962597fdd67ea86",
+  "tracks": 778,
+  "vias": 201,
+  "pad_instances": 367,
+  "fitted": 84,
+  "terminal_groups": 79,
   "konnect_shorts": {
     "field": 0,
     "meter": 0,
@@ -34,7 +39,7 @@
   "refilled_kicad_drc": {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-20T14:12:52",
+    "date": "2026-12-20T14:34:29",
     "ignored_checks": [
       {
         "description": "Footprint has no courtyard defined",
@@ -67,5 +72,49 @@
     "source": "rogi-home.kicad_pcb",
     "unconnected_items": [],
     "violations": []
+  },
+  "reference_screen": {
+    "samples": 4688,
+    "misses": 0,
+    "scope": "Main USB, LX, SPI and SWD on L1. See reference.csv for full traces, including launches."
+  },
+  "simulation_inputs": {
+    "F": "KiCad API export of checkpoint, results checked byte for byte for the seven reference data files in compare.sh",
+    "G": "KiCad API export of final saved station, filled KiCad copper plots and saved zone boundaries"
+  },
+  "open_items": [
+    "Confirm filled and capped vias under U5, stencil and local copper imbalance.",
+    "Check reversible USB ties, ESD, ADC loading and current downgrade.",
+    "Verify closed-case temperatures, signed current, switching noise, radio sensitivity and physical fit."
+  ],
+  "sha256": {
+    "hardware/home/rogi-home.kicad_pcb": "951de689048ad2742de5f2379d81c1152e23e6e29a1077d44962597fdd67ea86",
+    "docs/home/sheets/validation.json": "dbc7e27be3efd8fb760f14e3f7f7b65e14e125038ee2d3a40e63099f69ee69c6",
+    "docs/home/layout.json": "55de1bce090eb7f352b98cc0ec28bb1bfa281f40e5847fb223190e85b286fe8a",
+    "docs/home/layout-check.json": "bdc14fd942aff7af5fdb948b7f8b7430056f2054ae74cb4a32896c03f56ad2b2",
+    "docs/home/layout.html": "e0e86d035e3d9ee2e475f08230924712c90841e3cd93445b0fc9206578cb3e4f",
+    "docs/home/tiles.csv": "95495d7ba8eac791d9f9226a5992866db4a0379569855ddd2f07c792757e81d8",
+    "docs/home/routes.csv": "a4c06c17dd92c5783957dee14e32c0e4893cd888ad97f009591a5a24e98a8675",
+    "docs/home/placement.csv": "5ea1c9ddacbb7909856c68ec5e56e76b98f3ed8d8e859d5ce867c1cc6fc88951",
+    "mechanical/home/fit.json": "66bb2309eaf60123e67312c07aa68c78f805b5c60c61bb72dd18828e6e37dbb2",
+    "docs/home/review.pdf": "de77952d88c51beb3bc98215b109b468db6b957e007049b7d61614c7a02f336a",
+    "docs/home/physics/clock-field.csv": "ed544ed1aa60214f3f6c5ee64de88bd1f3c0ec134741f1fb44cf713e663ce524",
+    "docs/home/physics/contacts.csv": "10dd6490bab34e9b7824313d2865898c7a027a573a31f6c21c7a6ebe911a55e1",
+    "docs/home/physics/modes.csv": "fa08baa28cf24f8360a308f7e933087ae3faa3d80fc1cc0de13497b5b57be140",
+    "docs/home/physics/parallel.csv": "140d5480fba7488f18d850c7df2d192b71c6c30f39433223a1e5480a11dc801d",
+    "docs/home/physics/reference.csv": "c0170a8a92f2e782523f41bb654f0ea7b8ac4e766b154e710d09c683d1591b07",
+    "docs/home/physics/spreading.csv": "8025186aec4e03c7ed3bb6841b727a241aa12a5208532b91d8d4a4d8a0bd654c",
+    "docs/home/physics/transitions.csv": "f4137b26c956d0ca1bbb5b1db7bae20cfd8384176214f0a7adab145634eca3d6",
+    "docs/home/physics/clock-field.png": "0563b494e99a422d20981ea299d325200acf14408610f345156b3e572aaada87",
+    "docs/home/physics/contacts.png": "66156986dc18920f44ad7c827ef33471da16935c3134ef3d58ecb7c009f081ee",
+    "docs/home/physics/power.png": "41812f2ae3536ab4c2f54ce9d4c74ed1f8492a5f48ab8b40c0798f2945464843",
+    "docs/home/physics/radio.png": "773cfe3b261921eb981a083be2275c9a4daa816b6650a89dd8c69766405745a1",
+    "docs/home/physics/returns.png": "7dfe5fccf7914e733e47617d40c5c941e8115f7414540de7ab1c27c6e9626b29",
+    "docs/home/physics/shunt.png": "2e087aa3e987e9f9f9a4cf18cf773109ad59bb26947df3acb9b53c1f9ae1b181",
+    "docs/home/physics/spreading.png": "d931ef4ea6cb68606a99b363fde766c486be86e2f9e50c1f5250bd3f867231c6",
+    "docs/home/physics/usb.png": "3195f9f079dfbb185233cf986cc46f5848a29d643c9724164de75af3bc378995",
+    "docs/home/physics/usb-sections.json": "a160d139280cbd42c201282f53d782629e47edb5afb45f0dc9d32224240057ca",
+    "docs/home/physics/shunt.json": "c7e4b4ce059364ba0608b2d48c3962a09d4f667eb6b37d913da38e6f891e6461",
+    "docs/home/physics/review.pdf": "03c96268450f1130076900a50ba69f035e1f4fc2917c06eb92d3cf681d3b9ebe"
   }
 }

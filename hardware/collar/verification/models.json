@@ -1,6 +1,6 @@
 {
-  "pcb_sha256": "a38cc3afb9dfbd9f884debbf8b9036a254fadc620c8c66d6a8be00def47f20ff",
-  "assembly_sha256": "66218fe23391f639451abd848ac96916add7d6799c89f6d316454f046ac3b336",
+  "pcb_sha256": "dc681422aecfe2d62eff0cec1709b9fb6206c550518fed93dccbbbf17cd760ac",
+  "assembly_sha256": "9b64ceb2769f8a71d53e197db8403e9694f145c21a62306a0e9b68f2aa2e2da8",
   "assembly_bounds_mm": [
     -14.55,
     -14.55,

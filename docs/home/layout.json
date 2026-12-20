@@ -1,27 +1,58 @@
 {
-  "revision": "F",
-  "board_sha256": "0d63db9fc84fb347d6b674f1c648d92f8b8706156b500c6cef395bb4ea9f5eef",
-  "fitted": 82,
-  "positions": 99,
+  "revision": "G",
+  "board_sha256": "951de689048ad2742de5f2379d81c1152e23e6e29a1077d44962597fdd67ea86",
+  "fitted": 84,
+  "positions": 101,
   "copper_layers": 4,
-  "tracks": 736,
-  "vias": 200,
-  "ground_vias": 118,
+  "tracks": 778,
+  "vias": 201,
+  "ground_vias": 119,
   "via_drill_mm": 0.3,
   "via_land_mm": 0.6,
+  "filled_capped_vias_required": {
+    "U5.17": [
+      [
+        14.95,
+        25.63
+      ],
+      [
+        14.95,
+        26.63
+      ],
+      [
+        15.95,
+        25.63
+      ],
+      [
+        15.95,
+        26.63
+      ]
+    ]
+  },
   "closest_drill_to_smd_pad_bounds_mm": 0.2,
   "closest_pad": "U2.1",
+  "clearance_excludes": "Only the four U5.17 GND vias against their own exposed pad",
+  "usb_connector_ties": {
+    "/Radio/USB_DM": {
+      "planar_mm": 3.46456,
+      "via_barrels": 2
+    },
+    "/Radio/USB_DP": {
+      "planar_mm": 4.27037,
+      "via_barrels": 0
+    }
+  },
   "main_usb_length_mm": {
-    "/Radio/USB_DM": 9.89422,
-    "/Radio/USB_DP": 9.89422
+    "/Radio/USB_DM": 9.60842,
+    "/Radio/USB_DP": 9.60842
   },
   "switched_nets_mm": {
     "/Power/LX1": 2.1571,
     "/Power/LX2": 2.1571,
-    "/Field/LOG_SCK": 10.5937
+    "/Field/LOG_SCK": 12.2854
   },
   "non_ground_vias": 82,
-  "gnd_via_within_2mm": 72,
+  "gnd_via_within_2mm": 66,
   "most_distant_gnd_via_mm": [
     3.714,
     "/SCL",
@@ -33,36 +64,54 @@
   "drop_mV_at_869mA": 21.879,
   "L2_reference": {
     "/Radio/USB_DM": {
-      "centerline_samples": 409,
-      "off_ground_fill": 0
+      "centerline_samples": 396,
+      "off_ground_fill": 0,
+      "trace_edge_to_fill_boundary_mm": 0.3695
     },
     "/Radio/USB_DP": {
-      "centerline_samples": 409,
-      "off_ground_fill": 0
+      "centerline_samples": 396,
+      "off_ground_fill": 0,
+      "trace_edge_to_fill_boundary_mm": 0.3695
     },
     "/Power/LX1": {
       "centerline_samples": 92,
-      "off_ground_fill": 0
+      "off_ground_fill": 0,
+      "trace_edge_to_fill_boundary_mm": 0.75638
     },
     "/Power/LX2": {
       "centerline_samples": 92,
-      "off_ground_fill": 0
+      "off_ground_fill": 0,
+      "trace_edge_to_fill_boundary_mm": 2.24737
+    },
+    "/Radio/SWDIO": {
+      "centerline_samples": 422,
+      "off_ground_fill": 0,
+      "trace_edge_to_fill_boundary_mm": 0.1142
+    },
+    "/Radio/SWCLK": {
+      "centerline_samples": 523,
+      "off_ground_fill": 0,
+      "trace_edge_to_fill_boundary_mm": 0.0495
     },
     "/Field/LOG_CS_N": {
-      "centerline_samples": 915,
-      "off_ground_fill": 0
+      "centerline_samples": 1016,
+      "off_ground_fill": 0,
+      "trace_edge_to_fill_boundary_mm": 0.0495
     },
     "/Field/LOG_SCK": {
-      "centerline_samples": 431,
-      "off_ground_fill": 0
+      "centerline_samples": 505,
+      "off_ground_fill": 0,
+      "trace_edge_to_fill_boundary_mm": 0.4095
     },
     "/Field/LOG_MOSI": {
-      "centerline_samples": 515,
-      "off_ground_fill": 0
+      "centerline_samples": 694,
+      "off_ground_fill": 0,
+      "trace_edge_to_fill_boundary_mm": 0.26764
     },
     "/Field/LOG_MISO": {
-      "centerline_samples": 520,
-      "off_ground_fill": 0
+      "centerline_samples": 552,
+      "off_ground_fill": 0,
+      "trace_edge_to_fill_boundary_mm": 0.0595
     }
   }
 }

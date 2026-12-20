@@ -1,0 +1,179 @@
+{
+  "source": "dc681422aecfe2d62eff0cec1709b9fb6206c550518fed93dccbbbf17cd760ac",
+  "panel": "5ce283a0b037c74875f70e55736546b263186b6e2d86cd26678b53eb1c684cf3",
+  "drill_check": {
+    "vias_native_x2_excellon": 1050,
+    "filling": 1050,
+    "capping": 1050,
+    "npth_excluded": 100,
+    "excluded_drills_mm": {
+      "0.50": 6,
+      "0.80": 72,
+      "0.991": 18,
+      "2.00": 4
+    },
+    "C503_ground_vias": 6
+  },
+  "artwork": {
+    "gts": {
+      "unit_features": 363,
+      "repeated": 2178,
+      "auxiliary": 79
+    },
+    "gtp": {
+      "unit_features": 343,
+      "repeated": 2058,
+      "auxiliary": 0
+    },
+    "gbs": {
+      "unit_features": 7,
+      "repeated": 42,
+      "auxiliary": 79
+    },
+    "gbp": {
+      "unit_features": 2,
+      "repeated": 12,
+      "auxiliary": 0
+    }
+  },
+  "units": {
+    "A": {
+      "shift_mm": [
+        -23.375,
+        -30.95
+      ],
+      "C503_SD_mm": 0.44,
+      "region_count_each_U601_layer": 12,
+      "body_top_fill_and_via_mm2": 0,
+      "window_mm2": {
+        "F.Cu": 5.7783912,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "thermal_fill_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.5371584,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "paths_checked": 16,
+      "off_plane_outside_window_mm2": 0.0
+    },
+    "B": {
+      "shift_mm": [
+        23.375,
+        -30.95
+      ],
+      "C503_SD_mm": 0.44,
+      "region_count_each_U601_layer": 12,
+      "body_top_fill_and_via_mm2": 0,
+      "window_mm2": {
+        "F.Cu": 5.7783912,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "thermal_fill_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.5371584,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "paths_checked": 16,
+      "off_plane_outside_window_mm2": 0.0
+    },
+    "C": {
+      "shift_mm": [
+        -23.375,
+        -0.14999999999999858
+      ],
+      "C503_SD_mm": 0.44,
+      "region_count_each_U601_layer": 12,
+      "body_top_fill_and_via_mm2": 0,
+      "window_mm2": {
+        "F.Cu": 5.7783912,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "thermal_fill_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.5371584,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "paths_checked": 16,
+      "off_plane_outside_window_mm2": 0.0
+    },
+    "D": {
+      "shift_mm": [
+        23.375,
+        -0.14999999999999858
+      ],
+      "C503_SD_mm": 0.44,
+      "region_count_each_U601_layer": 12,
+      "body_top_fill_and_via_mm2": 0,
+      "window_mm2": {
+        "F.Cu": 5.7783912,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "thermal_fill_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.5371584,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "paths_checked": 16,
+      "off_plane_outside_window_mm2": 0.0
+    },
+    "E": {
+      "shift_mm": [
+        -23.375,
+        30.650000000000006
+      ],
+      "C503_SD_mm": 0.44,
+      "region_count_each_U601_layer": 12,
+      "body_top_fill_and_via_mm2": 0,
+      "window_mm2": {
+        "F.Cu": 5.7783912,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "thermal_fill_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.5371586,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "paths_checked": 16,
+      "off_plane_outside_window_mm2": 0.0
+    },
+    "F": {
+      "shift_mm": [
+        23.375,
+        30.650000000000006
+      ],
+      "C503_SD_mm": 0.44,
+      "region_count_each_U601_layer": 12,
+      "body_top_fill_and_via_mm2": 0,
+      "window_mm2": {
+        "F.Cu": 5.7783912,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "thermal_fill_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.5371586,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "paths_checked": 16,
+      "off_plane_outside_window_mm2": 0.0
+    }
+  }
+}

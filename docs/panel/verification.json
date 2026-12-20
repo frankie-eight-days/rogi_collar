@@ -1,0 +1,115 @@
+{
+  "sha256": "5ce283a0b037c74875f70e55736546b263186b6e2d86cd26678b53eb1c684cf3",
+  "source_sha256": "dc681422aecfe2d62eff0cec1709b9fb6206c550518fed93dccbbbf17cd760ac",
+  "signal_nets": 582,
+  "unit_footprints": 510,
+  "models_resolved": 462,
+  "pads_compared": 2388,
+  "tracks_and_vias_compared": 5640,
+  "zones": 78,
+  "rule_contours_compared": 54,
+  "fill_and_cap_overrides": 1050,
+  "total_footprints": 532,
+  "profile": {
+    "contours": 9,
+    "lines": 54,
+    "arcs": 98,
+    "max_join_rounding_nm": 35.85,
+    "smallest_inside_diameter_mm": 1.6,
+    "outer_width_mm": 100,
+    "outer_height_mm": 100,
+    "rail_and_spine_width_mm": 6.5,
+    "minimum_rail_to_rim_mm": 5.575,
+    "measured_throat_range_mm": [
+      5.02,
+      5.02
+    ],
+    "throat_measurement_count": 36,
+    "ink_bounds_in_gbrjob_mm": {
+      "X": 100.05,
+      "Y": 100.05
+    }
+  },
+  "drc": {
+    "KiCad": "10.0.4",
+    "violations": 0,
+    "unconnected": 0,
+    "schematic_parity": "single-board source only, no panel schematic"
+  },
+  "npth_by_diameter_mm": {
+    "0.5": 6,
+    "0.8": 72,
+    "0.991": 18,
+    "2.0": 4
+  },
+  "pth_by_diameter_mm": {
+    "0.2": 1050
+  },
+  "breakaway": {
+    "rows": 12,
+    "arc_center_inset_mm": 0.11,
+    "throat_mm": 5.02,
+    "bridge_material_per_row_mm": 1.5,
+    "holes_per_row": 6,
+    "drill_pitch_mm": 1.1,
+    "between_holes_nominal_mm": 0.3,
+    "end_bores_open_to_route": 24,
+    "min_nominal_overlap_mm": 0.1118,
+    "deepest_scallop_inboard_mm": 0.51,
+    "pieces_after_ideal_cut": 7,
+    "ideal_max_radius_mm": 14.55
+  },
+  "placement_positions_and_angles_compared": 462,
+  "placement_by_side": {
+    "bottom": 6,
+    "top": 456
+  },
+  "recorded_parts_only_usd": "182.15",
+  "parts_after_catalog_minimums_usd": "183.47",
+  "F_Paste_flashes": 1986,
+  "B_Paste_flashes": 12,
+  "centred_rows_rejected_clearance_mm": {
+    "pad": 0.1288,
+    "trace": 0.0895,
+    "via": 0.204
+  },
+  "bore_wall_min_copper_clearance": {
+    "pad": {
+      "mm": 0.379,
+      "feature": "BT6201.1"
+    },
+    "trace": {
+      "mm": 0.7424,
+      "feature": "/UnitD/V_SYS"
+    },
+    "via": {
+      "mm": 0.3105,
+      "feature": "/UnitF/GND"
+    },
+    "fill F.Cu": {
+      "mm": 0.36,
+      "feature": "F.Cu"
+    },
+    "fill B.Cu": {
+      "mm": 0.36,
+      "feature": "B.Cu"
+    },
+    "fill In1.Cu": {
+      "mm": 0.36,
+      "feature": "In1.Cu"
+    },
+    "fill In2.Cu": {
+      "mm": 0.36,
+      "feature": "In2.Cu"
+    }
+  },
+  "routed_edge_min_copper_clearance_mm": {
+    "pad": 0.5459,
+    "trace": 0.5258,
+    "via": 0.5185,
+    "fill F.Cu": 0.5005,
+    "fill B.Cu": 0.5005,
+    "fill In1.Cu": 0.5005,
+    "fill In2.Cu": 0.5005
+  }
+}

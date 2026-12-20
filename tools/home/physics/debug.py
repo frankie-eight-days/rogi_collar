@@ -37,7 +37,7 @@ with (out/'contacts.csv').open('w') as f:
   vd,vn=min((Point(v['at']).distance(a)-radius(p)-v['width']/2,name(v)) for v in vs if v['net']!=p['net'])
   writer.writerow([i,name(p),n,round(d,6),vn,round(vd,6),limit,min(d,vd)>=limit])
   dists[i]=min(d,vd)
-assert [i for i in dists if dists[i]<limit]==[2]
+assert [i for i in dists if dists[i]<limit]==[]
 p=pads[2]
 t=min((t for t in ts if t['net']!=p['net']),key=lambda t:line(t).distance(Point(p['at']))-t['width']/2)
 assert name(t)=='SWCLK'
@@ -47,9 +47,9 @@ scale=(radius(p)+dists[2]/2)/math.hypot(dx,dy)
 hot=(left+dx*scale,top+dy*scale)
 ink='#132F3B';gnd='#007774';gray='#485F67';red='#C94124';blue='#0068AD';gold='#EAB64F'
 fig=plt.figure(figsize=(14.4,8.6),facecolor='#F8F8F4')
-fig.text(.048,.941,'ROGI    /    HOME REV F                                        PROGRAMMING    /    COMPONENT SIDE',color=gnd,size=10,weight='bold')
-fig.text(.048,.874,'The clock trace clips the SWDIO clearance at J2',color=ink,size=24,weight='bold')
-fig.text(.048,.819,'The central keepout is clear. The separate clearance around contact 2 needs a local change.',size=14,color=gray)
+fig.text(.048,.941,'ROGI    /    HOME REV G                                        PROGRAMMING    /    COMPONENT SIDE',color=gnd,size=10,weight='bold')
+fig.text(.048,.874,'All six programming contacts clear the clock and data traces',color=ink,size=24,weight='bold')
+fig.text(.048,.819,'J2 moved 0.14 mm inward. SWCLK exits toward the board edge and clears the SWDIO pad.',size=14,color=gray)
 ax=fig.add_axes([.055,.15,.59,.62])
 ax.set_aspect('equal');ax.set_xlim(14.0,21.6);ax.set_ylim(4.55,-.2)
 ax.set_facecolor('#FFFFFF')
@@ -77,8 +77,8 @@ ax.text(14.14,1.04,'SWDIO',weight='bold',color=blue,fontsize=12)
 ax.annotate(f'{dists[2]:.3f} mm',xy=hot,xytext=(17.90,.43),fontsize=12,color=red,fontweight='bold',arrowprops=dict(arrowstyle='->',color=ink,lw=1.4,shrinkB=0))
 for y,title,lines in [
  (.70,'Measure from the pad edge',['Contact 2 has a 0.7874 mm diameter.','The dashed circle adds the required','0.508 mm clearance to other tracks.']),
- (.49,'Where the gap closes',['The nearest point on the clock trace','centerline is at (16.9775, 1.0775) mm.',f'The copper gap falls short by {limit-dists[2]:.3f} mm.']),
- (.28,'How to clear the pad',['Shift J2 inward and fan the clock out','toward the edge before turning left.','Recheck guide holes, vias and fit.'])]:
+ (.49,'Margin at contact 2',['The nearest point on the clock trace',f'centerline is at ({q.x:.3f}, {q.y:.3f}) mm.',f'The gap has {dists[2]-limit:.3f} mm to spare.']),
+ (.28,'Check the cable',['Verify guide-pin and cable clearance','on a printed deck. Exercise SWD with','the battery disconnected.'])]:
  fig.text(.675,y,title,size=15,color=ink,weight='bold')
  for j,l in enumerate(lines):fig.text(.675,y-.045-.036*j,l,size=12.2,color=gray)
 fig.text(.048,.048,'Tag-Connect TC2030-IDC-NL Rev B, sheet 1, notes 1 and 2.   •   Front traces, J2 and vias only. Copper pours hidden.',size=11,color=gray)

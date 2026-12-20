@@ -1,4 +1,4 @@
-"""Re-export Rev C and cross-check the package nets and a frozen physical connectivity baseline."""
+"""Re-export Rev D and cross-check the package nets and a frozen physical connectivity baseline."""
 import argparse, csv, json, subprocess, tempfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -61,7 +61,7 @@ def verify(args):
                 named(lead['net'],pin)
             elif not lead['net']:
                 check(by_pin[pin].startswith('unconnected-'),f'{pin} should be open')
-    check(len(root.findall('design/sheet'))==8 and len(refs)==85, 'Rev C sheet or reference count changed')
+    check(len(root.findall('design/sheet'))==8 and len(refs)==85, 'Rev D sheet or reference count changed')
     check(len(by_pin)==329, 'Electrical lead count changed')
     check({r for r,c in refs.items() if c.findtext('value')=='DNP'} == {'C407','C408','C413','C502','C503'}, 'DNP list changed')
     baseline=HW/'verification'/'connectivity.json'
@@ -79,7 +79,7 @@ def verify(args):
             for ref in batch:
                 check(ref not in bom, f'Duplicate BOM site {ref}')
                 bom[ref]=row
-                if ref in {'U201','U202','L201','C202','C203','R205','R206','R201','R203','R204','C401','C405','C412','L401','L405'}:
+                if ref in {'Y301','U201','U202','L201','C202','C203','R205','R206','R201','R203','R204','C401','C405','C412','L401','L405'}:
                     for field,column in [('MPN','proposed_mpn'),('LCSC','lcsc_code')]:
                         assigned = refs[ref].findtext(f'fields/field[@name="{field}"]')
                         check(assigned and assigned==row[column], f'Wrong {field} for {ref}')

@@ -1,0 +1,194 @@
+{
+  "scope": "Rogi Home Rev G single-board prototype. Local checks passed. Order preflight INCOMPLETE until live PCBA review, quote and authorization.",
+  "checked": "2026-12-20",
+  "pcb": "hardware/home/rogi-home.kicad_pcb",
+  "pcb_sha256": "951de689048ad2742de5f2379d81c1152e23e6e29a1077d44962597fdd67ea86",
+  "candidate_files": [
+    {
+      "path": "docs/home/jlcpcb/Rogi-Home-G-Gerbers.zip",
+      "bytes": 206025,
+      "sha256": "ad90f8cf86e48693058e4ca54c55e9e74a48d46eefeb831c953f85782ffe01df"
+    },
+    {
+      "path": "docs/home/jlcpcb/Rogi-Home-G-BOM.csv",
+      "bytes": 2353,
+      "sha256": "0097d89c3886d3f758c58ca3d8d7411fc922c24e53112a274f1de0a05ba39876"
+    },
+    {
+      "path": "docs/home/jlcpcb/Rogi-Home-G-CPL.csv",
+      "bytes": 3450,
+      "sha256": "61b313bdf708cd79b18c4f6d450511ee587854aaa216b27e39dd99b437724d8c"
+    }
+  ],
+  "archive_members": [
+    {
+      "name": "rogi-home-B_Cu.gbl",
+      "bytes": 116665,
+      "sha256": "dd15b76044145e1591a8d224f49418939a7f8acd1c4f6bbb80818bd6b939f2ed"
+    },
+    {
+      "name": "rogi-home-B_Mask.gbs",
+      "bytes": 1619,
+      "sha256": "a3653555cbea9d1fc50755d6ea3f95de5837bd0a0bd1e383d1196ceee4c18e6e"
+    },
+    {
+      "name": "rogi-home-B_Paste.gbp",
+      "bytes": 451,
+      "sha256": "4ce779865cc11b3d0d883640f6f0b9a0a1929f0de4054fa7d1d8e7d3e8f08087"
+    },
+    {
+      "name": "rogi-home-B_Silkscreen.gbo",
+      "bytes": 35108,
+      "sha256": "6197697d11fb5a1180c5c61b5d7dc0aca56ea6a7edd99dbf85554c19f00d6d54"
+    },
+    {
+      "name": "rogi-home-Edge_Cuts.gm1",
+      "bytes": 999,
+      "sha256": "80f9bd81824e3e5ecb7eaffa2574130a6bdc5b7cb6a2ffd9ffcbb76c92926873"
+    },
+    {
+      "name": "rogi-home-F_Cu.gtl",
+      "bytes": 316609,
+      "sha256": "43b4d4cbc0bd40c0e40b81d680a3bf54d3aa38caafe17e2174f4e001a8995d20"
+    },
+    {
+      "name": "rogi-home-F_Mask.gts",
+      "bytes": 17873,
+      "sha256": "24a23d09fd01ed25b7ba99c5f0d9d50f049b5f8a678a46d8b9658b2ebb13388b"
+    },
+    {
+      "name": "rogi-home-F_Paste.gtp",
+      "bytes": 16372,
+      "sha256": "d4f8201abd34d4cf2d212ea5e6310598c2a617575f3124d4e505ca7a64e0049b"
+    },
+    {
+      "name": "rogi-home-F_Silkscreen.gto",
+      "bytes": 31769,
+      "sha256": "9b470b50ea446be95f9c9c4edb06712043617402543a7b6cd347e65ba449047a"
+    },
+    {
+      "name": "rogi-home-In1_Cu.g1",
+      "bytes": 117406,
+      "sha256": "5905d04d42ea13dde3b248afacdbbbd6b2d471fb7acf73475acd74c48d247e72"
+    },
+    {
+      "name": "rogi-home-In2_Cu.g2",
+      "bytes": 231079,
+      "sha256": "60ee1b7d0787efafe1c6c972af4abde13c4e5eb5deb00e0ada0d8e5607f3df76"
+    },
+    {
+      "name": "rogi-home-NPTH.drl",
+      "bytes": 473,
+      "sha256": "681c21fa12ead715bd46bdeebcd8fa7cc78df6c4e40af718c2ac769dec3ea7d3"
+    },
+    {
+      "name": "rogi-home-PTH.drl",
+      "bytes": 4026,
+      "sha256": "2f47deb384a6b733eaa57fe30b9921ca25e14b5309c67214bd5e28a9647c8925"
+    }
+  ],
+  "konnect_validate_for_manufacturing": {
+    "board_info": {
+      "copper_layers": 4,
+      "footprint_count": 101,
+      "net_count": 79,
+      "track_count": 979
+    },
+    "drc": {
+      "design_rule_violations": 0,
+      "errors": 0,
+      "schematic_parity": 0,
+      "unconnected_items": 0
+    },
+    "fab_house": "jlcpcb",
+    "issues": [],
+    "summary": "READY: 0 issues found. 101 footprints, 4 copper layers.",
+    "verdict": "READY"
+  },
+  "direct_refilled_drc": {
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-20T14:42:44",
+    "ignored_checks": [
+      {
+        "description": "Footprint has no courtyard defined",
+        "key": "missing_courtyard"
+      },
+      {
+        "description": "Track endpoint not centered on via",
+        "key": "track_not_centered_on_via"
+      },
+      {
+        "description": "Tuning profile track geometries",
+        "key": "tuning_profile_track_geometries"
+      },
+      {
+        "description": "Footprint doesn't match symbol's footprint filters",
+        "key": "footprint_filters_mismatch"
+      },
+      {
+        "description": "Footprint component type doesn't match footprint pads",
+        "key": "footprint_type_mismatch"
+      }
+    ],
+    "included_severities": [
+      "error",
+      "warning",
+      "exclusion"
+    ],
+    "kicad_version": "10.0.4",
+    "schematic_parity": [],
+    "source": "rogi-home.kicad_pcb",
+    "unconnected_items": [],
+    "violations": []
+  },
+  "direct_erc_findings": 0,
+  "assembly": {
+    "top": 84,
+    "bottom": 0,
+    "distinct_jlc_codes": 40,
+    "source": "Final BOM checked against independent schematic BOM and assembly.csv. CPL coordinates and side matched the saved board. Rotation deltas in degrees from KiCad were checked against rotation-policy.json. Confirm physical pin 1 for all 84 placements in JLCPCB preview.",
+    "rotation_delta_deg": {
+      "D2": 270,
+      "J3": 180,
+      "J4": 180,
+      "J5": 180,
+      "Q1": 180,
+      "Q2": 180,
+      "Q3": 180,
+      "U1": 270,
+      "U2": 270,
+      "U3": 270,
+      "U4": 180,
+      "U7": 180,
+      "U8": 270,
+      "U10": 270,
+      "U13": 270
+    },
+    "rotation_policy_sha256": "8094107ac206a4b30ba4402bca77af303ce4f55aacbb9f847891a19eb6dbfafe"
+  },
+  "cam": {
+    "source": "All populated Gerber layers and both drills match independent Konnect output apart from timestamps. Rear paste contains no artwork. Gerbonara used a KiCad route-mode drill re-export for the four G85 slots. Each endpoint and tool matched. PTH and NPTH classification checked from KiCad file functions. G90 header position warning reviewed. Inspected the saved layer image and independently rendered layers.",
+    "size_mm": [
+      38,
+      54
+    ],
+    "vias_mm_0.30": 201,
+    "plated_usb_slots": 4,
+    "probe_holes": 12,
+    "mount_holes": 4,
+    "nonplated_holes": 5,
+    "U5_center_paste_windows": 4,
+    "U5_vias_requiring_fill_and_cap": 4
+  },
+  "cad": {
+    "source": "mechanical/home/fit.json",
+    "checks": 7893,
+    "interferences": 0,
+    "printed_fit_verified": false
+  },
+  "quote_assumptions": "JLCPCB Standard PCBA prototype, single 38x54 mm, 4 layers JLC04161H-3313, FR4 1.6 mm, outer 1 oz inner 0.5 oz, green ENIG, resin POFV, top only, assembly stencil by vendor, no extra stencil. Compare minimum vs 5 assembled. Check stack/impedance before order, no transmission line guarantee assumed. See JLCPCB capabilities, via covering and BOM/CPL docs, checked 2026-12-20.",
+  "live_stock_checked": false,
+  "jlcpcb_preview_checked": false,
+  "order_placed": false
+}

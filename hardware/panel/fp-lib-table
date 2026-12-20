@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+
+  (lib (name "Rogi") (type "KiCad") (uri "${KIPRJMOD}/../collar/Rogi.pretty") (options "") (descr ""))
+  (lib (name "RogiPanel") (type "KiCad") (uri "${KIPRJMOD}/RogiPanel.pretty") (options "") (descr "")))

@@ -82,7 +82,7 @@ if __name__=='__main__':
     with (ROOT/'docs/home/usb.csv').open('w',newline='') as f:
         out=csv.writer(f,lineterminator='\n')
         out.writerow(['trace_mm','pair_edge_gap_mm','ground_side_gap_mm','mesh_um','extent_heights','Zdiff_ohm','effective_Dk'])
-        for gap in [.28,.34,1.11,1.74]:
+        for gap in [.28,.34,1.11,1.74,1.88]:
             for side in [.16,.25,None]:
                 for step,extent in [(.006,32),(.003,32),(.003,64)]:
                     z,er=pair(.16,gap,side,step,extent)

@@ -1,0 +1,214 @@
+{
+  "tool": "KiCad 10.0.4",
+  "base": "a224740",
+  "C": {
+    "refs": 85,
+    "pins": 329,
+    "physical_sets": 97,
+    "sorted_memberships_sha256": "871135b638bdb42bfcd6541b6b8cd3b9b69e92f705a0b22bd08fd57b9dab00b0"
+  },
+  "D": {
+    "refs": 85,
+    "pins": 329,
+    "physical_sets": 97,
+    "sorted_memberships_sha256": "871135b638bdb42bfcd6541b6b8cd3b9b69e92f705a0b22bd08fd57b9dab00b0"
+  },
+  "physical_sets_equal": true,
+  "placements_mm_deg_side": {
+    "C503": {
+      "C": [
+        94.63,
+        91.76,
+        270.0,
+        "F.Cu"
+      ],
+      "D": [
+        94.99,
+        91.76,
+        270.0,
+        "F.Cu"
+      ]
+    },
+    "C601": {
+      "C": [
+        96.75,
+        104.38,
+        0,
+        "F.Cu"
+      ],
+      "D": [
+        96.7,
+        104.46,
+        0,
+        "F.Cu"
+      ]
+    },
+    "R601": {
+      "C": [
+        94.78,
+        103.74,
+        90.0,
+        "F.Cu"
+      ],
+      "D": [
+        94.72,
+        104.084,
+        90.0,
+        "F.Cu"
+      ]
+    }
+  },
+  "via_moves_mm": [
+    {
+      "net": "/Power and protection/GNSS_EN",
+      "C": [
+        94.05,
+        105.2
+      ],
+      "D": [
+        93.78,
+        105.2
+      ]
+    },
+    {
+      "net": "/Motion sensing/MOTION_INT",
+      "C": [
+        96.3,
+        102.35
+      ],
+      "D": [
+        95.237,
+        103.075
+      ]
+    },
+    {
+      "net": "GND",
+      "C": [
+        97.25,
+        101.35
+      ],
+      "D": [
+        97.18,
+        101.28
+      ]
+    },
+    {
+      "net": "/Motion sensing/I2C_SDA",
+      "C": [
+        97.6,
+        103.65
+      ],
+      "D": [
+        97.64,
+        103.89
+      ]
+    }
+  ],
+  "reference_origin": "Top view, +x right, +y down. Unchanged coordinates and vias omitted.",
+  "strict_erc_equal_except_date": true,
+  "strict_drc_equal_except_date_and_uuids": true,
+  "konnect_candidate_before_final_note_serialization": {
+    "update_pcb_from_schematic": {
+      "dry_run": true,
+      "changes": [],
+      "coverage": {
+        "atomicity": "single_kicad_undo_commit",
+        "board_only_preserved": {
+          "applied": 0,
+          "planned": 0
+        },
+        "conflicts": {
+          "applied": 0,
+          "planned": 0
+        },
+        "footprints_added": {
+          "applied": 0,
+          "planned": 0
+        },
+        "footprints_updated": {
+          "applied": 0,
+          "planned": 0
+        },
+        "hierarchy_files": 8,
+        "pads_reassigned": {
+          "applied": 0,
+          "planned": 0
+        },
+        "skipped_by_flag": {
+          "applied": 0,
+          "planned": 0
+        },
+        "source": "saved_schematic_hierarchy",
+        "transport": "live_kicad_ipc",
+        "unassigned_footprint": {
+          "applied": 0,
+          "planned": 0
+        }
+      }
+    },
+    "update_footprints_from_library": {
+      "dry_run": true,
+      "changes": [],
+      "coverage": {
+        "atomicity": "single_kicad_undo_commit",
+        "changed": {
+          "applied": 0,
+          "planned": 0
+        },
+        "conflicts": {
+          "applied": 0,
+          "planned": 0
+        },
+        "selected": {
+          "applied": 0,
+          "planned": 2
+        },
+        "skipped_unlinked": {
+          "applied": 0,
+          "planned": 0
+        },
+        "transport": "live_kicad_ipc",
+        "unchanged": {
+          "applied": 0,
+          "planned": 2
+        }
+      }
+    }
+  },
+  "konnect_sheet_checks": [
+    "audio.kicad_sch check_schematic_overlaps {'bounds_resolved': 24, 'bounds_unresolved': [], 'overlap_count': 0, 'overlaps': []}",
+    "audio.kicad_sch validate_wire_connections {'floating_count': 0, 'floating_endpoints': [], 'valid': True}",
+    "audio.kicad_sch validate_component_connections {'unconnected_count': 0, 'unconnected_pins': [], 'valid': True}",
+    "controller.kicad_sch check_schematic_overlaps {'bounds_resolved': 18, 'bounds_unresolved': [], 'overlap_count': 0, 'overlaps': []}",
+    "controller.kicad_sch validate_wire_connections {'floating_count': 0, 'floating_endpoints': [], 'valid': True}",
+    "controller.kicad_sch validate_component_connections {'unconnected_count': 0, 'unconnected_pins': [], 'valid': True}",
+    "debug.kicad_sch check_schematic_overlaps {'bounds_resolved': 4, 'bounds_unresolved': [], 'overlap_count': 0, 'overlaps': []}",
+    "debug.kicad_sch validate_wire_connections {'floating_count': 0, 'floating_endpoints': [], 'valid': True}",
+    "debug.kicad_sch validate_component_connections {'unconnected_count': 0, 'unconnected_pins': [], 'valid': True}",
+    "gnss.kicad_sch check_schematic_overlaps {'bounds_resolved': 18, 'bounds_unresolved': [], 'overlap_count': 0, 'overlaps': []}",
+    "gnss.kicad_sch validate_wire_connections {'floating_count': 0, 'floating_endpoints': [], 'valid': True}",
+    "gnss.kicad_sch validate_component_connections {'unconnected_count': 0, 'unconnected_pins': [], 'valid': True}",
+    "motion.kicad_sch check_schematic_overlaps {'bounds_resolved': 8, 'bounds_unresolved': [], 'overlap_count': 0, 'overlaps': []}",
+    "motion.kicad_sch validate_wire_connections {'floating_count': 0, 'floating_endpoints': [], 'valid': True}",
+    "motion.kicad_sch validate_component_connections {'unconnected_count': 0, 'unconnected_pins': [], 'valid': True}",
+    "power.kicad_sch check_schematic_overlaps {'bounds_resolved': 28, 'bounds_unresolved': [], 'overlap_count': 0, 'overlaps': []}",
+    "power.kicad_sch validate_wire_connections {'floating_count': 0, 'floating_endpoints': [], 'valid': True}",
+    "power.kicad_sch validate_component_connections {'unconnected_count': 0, 'unconnected_pins': [], 'valid': True}",
+    "radio.kicad_sch check_schematic_overlaps {'bounds_resolved': 38, 'bounds_unresolved': [], 'overlap_count': 0, 'overlaps': []}",
+    "radio.kicad_sch validate_wire_connections {'floating_count': 0, 'floating_endpoints': [], 'valid': True}",
+    "radio.kicad_sch validate_component_connections {'unconnected_count': 0, 'unconnected_pins': [], 'valid': True}",
+    "rogi-collar.kicad_sch check_schematic_overlaps {'bounds_resolved': 0, 'bounds_unresolved': [], 'overlap_count': 0, 'overlaps': []}",
+    "rogi-collar.kicad_sch validate_wire_connections {'floating_count': 0, 'floating_endpoints': [], 'valid': True}",
+    "rogi-collar.kicad_sch validate_component_connections {'unconnected_count': 0, 'unconnected_pins': [], 'valid': True}"
+  ],
+  "pdf_2200px_raster_sha256": [
+    "1a79e463b6d06208e6ef9db1dd12ed7afd9cdb6f390619b2eca1088d5ef73536",
+    "823f92edb64d9ec9a09974b2faceebf19574faf051021ff42aadb452e89d235b",
+    "db330890a8b7d25c6ae309d57cabf5ae9aba9e13def3515b0e64074b475ade38",
+    "79cb1b0750ccd7e6447a92243e8aa8e31b85e25cb80ab1bb2c97cbc3f5a5ac42",
+    "30a95e0b02bcc11f8ba0c9cb2fd38ca86e38cb41bdabfc241f38e5fac6f38b92",
+    "7851a352e8d6455b5a61a8dc234053913a15e044a5f940eea5d4e1dce0345d02",
+    "956b3e2cdc433ef35fb303a5c9b3b10e63280f86e673deb18ae7e4c6842ca18b",
+    "b30b8655b583b5e158aaf06b75ed4a532ee752c727238bd38f1ffb611962f9b5"
+  ]
+}

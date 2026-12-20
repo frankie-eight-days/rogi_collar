@@ -21,7 +21,7 @@ for t in b.GetTracks():
 for f in b.GetFootprints():
  for a in f.Pads():
   pd.append(dict(net=a.GetNetname(),ref=f.GetReference(),pin=a.GetNumber(),value=f.GetValue(),at=pt(a.GetPosition()),size=list(p.ToMM(a.GetSize())),angle=a.GetOrientationDegrees(),drill=list(p.ToMM(a.GetDrillSize())),shape=int(a.GetShape())))
-assert len(tr)==736 and len(vs)==200 and len(set(a['ref'] for a in pd))==99
+assert len(tr)==778 and len(vs)==201 and len(set(a['ref'] for a in pd))==101
 (out/'board.json').write_text(json.dumps(dict(sha=sha,tracks=tr,vias=vs,pads=pd)))
 print(len(tr),len(vs),len(pd))
 for z in b.Zones():

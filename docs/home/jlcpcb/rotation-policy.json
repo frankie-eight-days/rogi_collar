@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "policy_id": "rogi-home-g-jlc-r1",
+  "provenance": "Rev G only. KiCad IPC-2581, mapped supplier lands and package landmarks, USB-C down. See README for preview checks.",
+  "footprint_rules": [],
+  "component_overrides": [
+    {
+      "id": "g-d2",
+      "designator": "D2",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-j3",
+      "designator": "J3",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-j4",
+      "designator": "J4",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-j5",
+      "designator": "J5",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-q1",
+      "designator": "Q1",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-q2",
+      "designator": "Q2",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-q3",
+      "designator": "Q3",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-u1",
+      "designator": "U1",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-u2",
+      "designator": "U2",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-u3",
+      "designator": "U3",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-u4",
+      "designator": "U4",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-u7",
+      "designator": "U7",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-u8",
+      "designator": "U8",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-u10",
+      "designator": "U10",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    },
+    {
+      "id": "g-u13",
+      "designator": "U13",
+      "rotation_degrees": 270,
+      "offset_x_mm": 0,
+      "offset_y_mm": 0
+    }
+  ]
+}

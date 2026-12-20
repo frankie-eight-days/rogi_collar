@@ -1,4 +1,4 @@
-"""Physical review plates generated from board-local Rev F geometry, no edits to the design."""
+"""Physical review plates generated from board-local Rev G geometry, no edits to the design."""
 from pathlib import Path
 from collections import defaultdict
 import sys,json,csv,math
@@ -23,7 +23,7 @@ def plate(k,title,desc):
     f=plt.figure(figsize=(13,7.85),facecolor='#fbfbf9')
     def tx(x,y,s,sz=11,c=ink,b=False,**kw):
         return f.text(x,y,s,size=sz,color=c,fontweight='bold' if b else 'normal',**kw)
-    tx(.045,.934,'ROGI HOME     /     REV F                                     '+k,10,teal,True)
+    tx(.045,.934,'ROGI HOME     /     REV G                                     '+k,10,teal,True)
     tx(.045,.859,title,22,ink,True)
     tx(.045,.805,desc,13,gray)
     return f,tx
@@ -48,7 +48,7 @@ def via(a,v,c):
 def footer(tx,n):
     tx(.045,.038,n+'     /     Coordinates in mm from upper left     /     PCB '+d['sha'][:12],9,gray)
 # USB. Classify parallel run lengths on either conductor after clipping off pads.
-f,tx=plate('USB    /    DATA PATH','Equal length, variable coupling','The two 9.894 mm main traces sit above ground. The plug reversal adds a separate branch to each line.')
+f,tx=plate('USB    /    DATA PATH','Equal length, variable coupling','The two 9.608 mm main traces sit above ground. The plug reversal adds a separate branch to each line.')
 a=axes(f,[.05,.149,.278,.601],(20.45,36.82,27.55,50.05),[21,22,23,24,25,26,27],[38,40,42,44,46,48,50])
 colors={'USB_DP':teal,'USB_DM':blue}
 for t in T:
@@ -74,13 +74,13 @@ for n in colors:
         gap=round(2*abs(24-x)-.16,3) if abs(x-t['b'][0])<.00001 else 'fan'
         groups[gap]+=length
     spans[n]={k:round(v,6) for k,v in groups.items()}
-    assert abs(sum(groups.values())-5.5442)<.0001
+    assert abs(sum(groups.values())-5.258416)<.0001
 assert all(abs(val-spans['USB_DM'][k])<.0001 for k,val in spans['USB_DP'].items())
 (out/'usb-sections.json').write_text(json.dumps(spans,indent=2)+'\n')
 tx(.37,.715,'Between pads on each main line',15,ink,True)
 table=list(csv.DictReader((out/'modes.csv').open()))
 for x,t in zip([.37,.512,.65,.815],['Edge gap','Length','Differential Z','Coupling k']):tx(x,.652,t,11,gray,True)
-for i,g in enumerate([.28,.34,1.11,1.74,'fan']):
+for i,g in enumerate([.34,1.11,1.74,1.88,'fan']):
     rows=[r for r in table if float(r['gap_mm'])==g and int(r['extent_h'])==64]
     def rng(key,k,unit):
         return ('–'.join(f'{float(r[key]):.{k}f}'for r in rows)+unit) if rows else 'Varies'
@@ -88,7 +88,7 @@ for i,g in enumerate([.28,.34,1.11,1.74,'fan']):
         tx(x,.59-.056*i,s,11.4,teal if i==3 else ink,i==3)
 tx(.37,.292,'The widest section couples weakly to its partner.',13,ink,True)
 tx(.37,.24,'L2 sits only 0.0994 mm below the traces. The narrowest gap lasts',11.3,gray)
-tx(.37,.203,'just 0.030 mm. Adding meanders would lengthen the path.',11.3,gray)
+tx(.37,.203,'0.670 mm. The primary return is the plane underneath.',11.3,gray)
 tx(.37,.137,'2-D field model with 0.16 mm side ground or open sides. Coupling k is',10,gray)
 tx(.37,.101,'the modal impedance difference divided by the sum. Pads and vias excluded.',10,gray)
 footer(tx,'Selected geometry and ideal straight cross sections')
@@ -110,11 +110,11 @@ for p in P:
         xy=np.mean([q['at']for q in P if q['ref']==p['ref']],axis=0)
         a.plot(*xy,'s',ms=5.5,mec='white',mew=.65,mfc=gold,zorder=6)
 r=list(csv.DictReader((out/'transitions.csv').open()))
-assert len(r)==64
+assert len(r)==63
 for v in r:
     a.plot(float(v['x_mm']),float(v['y_mm']),'o',ms=5.5 if short(v) in clrs else 3.8,mew=.6,mfc=clrs.get(short(v),'#799595'),mec='white',zorder=5)
 tx(.045,.078,'●   Layer change',10,gray,True);tx(.19,.078,'■   3.3 V bypass',10,gold,True)
-tx(.391,.697,'64 vias change layers outside GND and +3V3',14,ink,True)
+tx(.391,.697,'63 vias change layers outside GND and +3V3',14,ink,True)
 tx(.391,.635,'Selected net',10,gray,True);tx(.581,.635,'L4 length',10,gray,True);tx(.73,.635,'Farthest via to bypass¹',10,gray,True)
 for i,n in enumerate(['UART_RX','EXT_IO','SWO','USB_DM']):
     y=.576-i*.057
@@ -123,9 +123,9 @@ for i,n in enumerate(['UART_RX','EXT_IO','SWO','USB_DM']):
     tx(.391,y,n.replace('USB_DM','USB D−'),11.5,clrs[n],True)
     tx(.581,y,f'{t:.2f} mm',11.5,ink)
     tx(.73,y,m['distance_to_body_center_mm']+' mm   /   '+m['nearest_cap'],11.5,ink)
-tx(.391,.319,'Start with the UART receive path',13,ink,True)
-tx(.391,.269,'The main L4 run is 11.46 mm. TP3 adds 9.97 mm on L4.',11.3,gray)
-tx(.391,.23,'Compare the waveform at U1 with the tap open and probed.',11.3,gray)
+tx(.391,.319,'UART signal paths stay on L1',13,ink,True)
+tx(.391,.269,'Only the TP2 and TP3 probe branches change layers.',11.3,gray)
+tx(.391,.23,'Check both waveforms with and without the probes.',11.3,gray)
 tx(.391,.155,'¹ Largest straight-line distance to the nearest bypass center.',10,gray)
 tx(.391,.114,'This ranks transitions. It cannot predict loop inductance or current.',10,gray)
 footer(tx,'All bottom traces shown from the component side')

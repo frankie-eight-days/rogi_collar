@@ -1,0 +1,16 @@
+# Rogi Home Rev G · JLCPCB prototype handoff
+
+**Five Rev G stations and five individual D1 collars are saved in the [JLCPCB cart](https://cart.jlcpcb.com/shopcart/cart).** No order or payment has been made. See the [live quote, shared freight, factory checks and saved instructions](jlcpcb/README.md). The two-station comparison and collar panel are outside the cart.
+
+[Gerbers + drills](jlcpcb/Rogi-Home-G-Gerbers.zip) · [BOM](jlcpcb/Rogi-Home-G-BOM.csv) · **[Cart CPL r2](jlcpcb/Rogi-Home-G-CPL-r2.csv)** · [Pin-one guide](jlcpcb/pin-one.svg) · [Layer preview](jlcpcb/layers.png)
+
+Use the saved [station PCB](../../hardware/home/rogi-home.kicad_pcb). Commit `f001976` is Rev F. The [original handoff checks](handoff-checks.json) describe the baseline before live review. All original hashes matched. The JLCPCB preview exposed a USB-C origin difference. **CPL r2 supersedes the original CPL for JLCPCB.** Only J1 Y changed, from −151.250 to −149.840 mm. Do not apply this correction again. Verify the [cart checksums](jlcpcb/cart.sha256) with `python3 -B tools/home/check_jlcpcb.py`.
+
+KiCad reported zero ERC, refilled DRC, parity or routing findings on 2026-12-20. Konnect manufacturing preflight returned READY. The [review record](jlcpcb/README.md#evidence-and-limitations) explains the separate schematic warnings. The live placement check matched all 84 locations. **Factory proof and production approval remain open.**
+
+1. **Confirm Standard PCBA**, single 38 × 54 mm PCB, top assembly only. The saved job uses 1.6 mm FR-4, [JLC04161H-3313](https://jlcpcb.com/impedance), 1 oz outer and 0.5 oz inner copper, green mask, ENIG and JLC-managed rails. The 70 × 70 mm processing frame is removed for delivery.
+2. **Require [epoxy-filled, planarized and copper-capped vias](https://jlcpcb.com/blog/via-in-pad-pcb)**. Four 0.30 mm vias sit under charger U5.17. Confirm four paste windows, four plated USB shell slots and five unplated guide holes. Stop if JLC proposes tenting alone.
+3. **Match 40 codes and 84 top placements.** Recheck U2 C84681, J5 C160391 and U12 C2827824 after any upload. Verify U1 E77-900M22S C5124422 with IPEX selected, J1 slot fit and U12 pad spacing and solder mask with the factory. Leave J2, TP1–12 and H1–4 bare. The [r2 policy](jlcpcb/placement-policy-r2.json) includes 15 rotation corrections and the J1 shift. Compare [pin 1 and polarity](review.pdf) with USB down. U1 pin 1 is lower left, J4 pin 1 left, J3/J5 pin 1 right.
+4. **Recheck the final charges before placing an order.** Combined U.S. merchandise and shipping show US$786.19. Including provisional rail removal and the [estimated prepaid import fee](jlcpcb/README.md#joint-cost) gives US$1,054.27 before sales tax and review charges. Check DDP, import fees and sales tax before payment. This exceeds the $300 project target. No substitutions, payment or factory approval authorized here.
+
+**Prototype judgment.** Keep the [USB routing](physics/README.md#usb-c-data-and-esd) if JLC accepts copper balance. D+ measures 4.27 mm between pad centers and 2.82 mm outside the lands. Test both plug orientations under sustained traffic. Start with [current-limited power](solar.md), charging and TX disabled. Verify charger temperature with the lid fitted.

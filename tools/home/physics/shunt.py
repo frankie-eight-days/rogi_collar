@@ -1,7 +1,4 @@
-"""Rogi Home Rev F, PACK terminal only. Supply a board.json KiCad geometry export
-and an output directory. Python 3 with shapely>=2, numpy, scipy and matplotlib.
-The candidate traces are a local numerical comparison. No circuit edits.
-"""
+"""Compare two exported KiCad geometries at the PACK terminal of R29."""
 import json
 from pathlib import Path
 import sys
@@ -27,16 +24,16 @@ def pad(key,rad):
     if p['angle']%180: w,h=h,w
     # Rounded corner radii approximate the installed footprint class.
     return g.box(x-w/2+rad,y-h/2+rad,x+w/2-rad,y+h/2-rad).buffer(rad)
-def copper(width):
-    return sp.union_all([g.LineString([t['a'],t['b']]).buffer(width/2) for t in board['tracks']
-        if t['net']=='/Metering/PACK' and t['layer']=='F.Cu' and t['width']==width])
-def stroke(seq,w): return g.LineString(seq).buffer(w/2)
-def actual():
+after=json.loads(Path(sys.argv[3]).read_text())
+assert after['sha']==json.loads(Path('docs/home/layout.json').read_text())['board_sha256']
+for key in ['J4.1','U9.2','R29.1']:
+    p=next(p for p in after['pads'] if p['ref']+'.'+p['pin']==key)
+    assert p==by_pin[key]
+def actual(data):
+    def copper(width):
+        return sp.union_all([g.LineString([t['a'],t['b']]).buffer(width/2) for t in data['tracks']
+            if t['net']=='/Metering/PACK' and t['layer']=='F.Cu' and t['width']==width])
     return (copper(.50),copper(.16)&g.box(9.9,34.5,14,39))
-def alternate():
-    return (stroke([(12.75,35.565),(12.75,36.35),(13.5375,37.1375),(13.5375,38.24)],.50),
-            stroke([(10.35,38.4),(10.35,36.4),(10.90,35.85),(11.55,35.85),(12.6,36.90),
-                 (12.60,37.5),(13.05,37.95),(13.5375,37.95),(13.5375,38.24)],.16))
 j4=pad('J4.1',.15)
 u9=pad('U9.2',.07)
 r29=pad('R29.1',.25)
@@ -75,7 +72,7 @@ def solve(f,s,h,contact):
 
 records=[]
 for name,contact in [('full',r29),('central',g.box(13.25,37.54,13.825,38.94))]:
-    for label,(f,s) in [('Rev F',actual()),('Candidate',alternate())]:
+    for label,(f,s) in [('Rev F',actual(board)),('Rev G',actual(after))]:
         for h in [.02,.01,.0075]:
             R,image=solve(f,s,h,contact)
             records.append(dict(case=label,contact=name,grid_um=round(h*1000,1),
@@ -84,11 +81,11 @@ for name,contact in [('full',r29),('central',g.box(13.25,37.54,13.825,38.94))]:
             if h==.01 and name=='central':
                 if label=='Rev F': image_a=image
                 else: image_b=image
-(out/'shunt.json').write_text(json.dumps(dict(board_sha256=board['sha'],
+(out/'shunt.json').write_text(json.dumps(dict(board_sha256=after['sha'],before_sha256=board['sha'],
     copper_um=35,temperature_degC=20,results=records),indent=2)+'\n')
 fig=plt.figure(figsize=(12,7.1),facecolor='#f6f6f0')
-fig.text(.04,.947,'ROGI HOME   /   REV F      •      CHANNEL 3      /      PACK',fontsize=10,weight='bold',color='#006d69')
-fig.text(.04,.878,'The battery sense trace joins the current path too early',weight='bold',fontsize=20,color='#122d36')
+fig.text(.04,.947,'ROGI HOME   /   REV F + G      •      CHANNEL 3      /      PACK',fontsize=10,weight='bold',color='#006d69')
+fig.text(.04,.878,'Separate current and sense paths meet at the shunt',weight='bold',fontsize=20,color='#122d36')
 ink='#122d36'
 cmap=LinearSegmentedColormap.from_list('pack',['#064347','#02827b','#52b7a3','#ffe2a0','#ee8f38','#b34225'])
 for i,arr in enumerate((image_a,image_b)):
@@ -97,7 +94,7 @@ for i,arr in enumerate((image_a,image_b)):
     im=ax.imshow(arr,cmap=cmap,vmin=0,vmax=1.45,extent=(10,14.25,39.2,34.5),interpolation='nearest')
     ax.set_xticks([10,11,12,13,14]);ax.set_yticks([35,36,37,38,39]);ax.tick_params(colors='#456871',labelsize=9)
     for spine in ax.spines.values():spine.set_color('#b9cdca')
-    ax.set_title(('Saved layout    /    +1.00 mΩ','Local reroute study    /    +0.004 mΩ')[i],loc='left',pad=10,color=ink,fontsize=12,fontweight='bold')
+    ax.set_title(('Rev F    /    +1.00 mΩ','Rev G    /    +0.004 mΩ')[i],loc='left',pad=10,color=ink,fontsize=12,fontweight='bold')
     for pad_obj in [j4,r29,u9]:
         ax.plot(*pad_obj.exterior.xy,color=ink,lw=.8)
     ax.text(11.97,35.41,'J4.1\nPack +',ha='right',va='center',size=10,weight='bold',color=ink)
