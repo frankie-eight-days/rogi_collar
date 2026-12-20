@@ -34,9 +34,9 @@ def tag(name,content,net='',ref=''):
 ink='#112938';teal='#00695e';gold='#ffce7b';white='#fbfbf6'
 front='#ff8769';bottom='#67bfea';ground='#78b8a9';board='#102b3a'
 fills={'F.Cu':front,'B.Cu':bottom,'In1.Cu':'#44bfa3','In2.Cu':'#cca5f5','F.Silkscreen':'#fbf3c8','B.Silkscreen':'#fbf3c8'}
-blocks={'Radio':['U1','J2'],'Weather':['U11','U12','J5'],'Storage':['U13'],'Power':['U5','U6','U7','U8','L1','J3','J4','Q1','Q2','Q3'],'Metering':['U9','U10','R27','R28','R29'],'USB':['U2','U3','U4','J1','D2'],'Status':['D1','D3']}
+blocks={'Radio':['U1','J2'],'Weather':['U11','U12','J5'],'Storage':['U13'],'Power':['U5','U6','U7','U8','L1','J3','J4','Q1','Q2','Q3'],'Metering':['U9','U10','R27','R28','R29'],'USB':['U2','U3','U4','J1','D2'],'Status':['D1','D3'],'Test points':['TP'+str(i) for i in range(1,13)]}
 part_names=dict(U1='STM32 + LoRa',U2='USB to UART',U3='USB supply',U4='UART interface',U5='Charger',U6='Buck-boost',U7='USB current limit',U8='Source selection',U9='Current monitor',U10='Fuel gauge',U11='Temperature and humidity',U12='Barometer',U13='16 MiB flash',J1='USB-C',J2='Tag-Connect',J3='Solar',J4='Battery',J5='Expansion',D1='RX',D3='TX',D2='USB protection',L1='Inductor')
-inks=['#1d635f','#685490','#1d635f','#905020','#2a6489','#325186','#923f5b']
+inks=['#1d635f','#685490','#1d635f','#905020','#2a6489','#325186','#923f5b','#974719']
 colors={r:inks[i] for i,k in enumerate(blocks) for r in blocks[k]}
 routes={'F.Cu':[],'B.Cu':[]};holes=[];pads=[];labels=[];atlas=[];nets={};refs={};via_metals=[]
 def netinfo(n):return nets.setdefault(n,{'pins':[],'vias':0,'mm':0})
@@ -78,13 +78,16 @@ for ref,row in positions.items():
         elem=reflected_rect(u,v,w,h,r,gold,a)
         pads.append(tag('pad',elem,net,ref))
         footprint.append(reflected_rect(u,v,w,h,r,'#92aeb4',a))
-    if ref.startswith('H'):
-        atlas.append(tag('part',dot(x,y,1.5,'#c4d4d7')+dot(x,y,1.16,white)+label(x,y+.21,ref,.58,ink,650,'middle'),'',ref))
+    if ref.startswith('TP'):
+        atlas.append(tag('part',dot(x,y,1.07,'#974719')+label(x,y+.16,ref,.50,white,700,'middle'),'',ref))
         continue
-    shapes={'U1':(13.3,19.4),'U2':(9.6,3.7),'U3':(1.65,2.75),'U4':(2.1,2.2),'U5':(3,3),'U6':(2.36,1.95),'U7':(1.8,2.6),'U8':(1.7,1.45),'U9':(4,4),'U10':(2.1,2.1),'U11':(1.57,1.55),'U12':(2,2),'U13':(5.36,5.4),'D2':(2.95,1.62),'J1':(8.9,6.55),'J2':(3.24,1.34),'J3':(3.75,2.6),'J4':(4.7,2.6),'J5':(6.42,2.68),'L1':(1.78,2)}
+    if ref.startswith('H'):
+        atlas.append(tag('part',dot(x,y,3.0,'#dbab58')+dot(x,y,1.50,white)+label(x,y+.21,ref,.58,ink,650,'middle'),'',ref))
+        continue
+    shapes={'U1':(19.4,13.3),'U2':(9.6,3.7),'U3':(1.65,2.75),'U4':(2.1,2.2),'U5':(3,3),'U6':(2.36,1.95),'U7':(1.8,2.6),'U8':(1.7,1.45),'U9':(4,4),'U10':(2.1,2.1),'U11':(1.57,1.55),'U12':(2,2),'U13':(5.36,5.4),'D2':(2.95,1.62),'J1':(8.9,6.55),'J2':(3.24,1.34),'J3':(3.75,2.6),'J4':(4.7,2.6),'J5':(6.42,2.68),'L1':(1.78,2)}
     w,h=shapes.get(ref,(1.62,2.81) if ref[0]=='Q' else (2.24,1.2) if ref[0]=='D' else (2.34,1.19) if '1206' in row['footprint'] else (1.87,1.08) if '0805' in row['footprint'] else (1.55,.85) if '0603' in row['footprint'] else (1.23,.66))
     if vertical and ref not in shapes:w,h=h,w
-    cx=x;cy=y+(-3.74 if ref=='J2' else .22 if ref=='J1' else 0)
+    cx=x;cy=y+(0 if ref=='J2' else .22 if ref=='J1' else 0)
     color=colors.get(ref,'#425e6c')
     lo=min(w,h);long=max(w,h)
     fsize=min(.63*lo,long/(.7*len(ref)+.15),1.16 if ref.startswith(('U','J')) else .82)
@@ -96,12 +99,12 @@ for ref,row in positions.items():
     if ref in ('U1','U2','J1','U13'):
         caption={'U1':'STM32 + LoRa','U2':'USB to UART','J1':'USB-C','U13':'Flash'}[ref]
         mark+=label(cx,cy+(2.1 if ref=='U1' else 1.28 if ref=='J1' else 1.17),caption,.78 if ref=='U1' else .61,white,500,'middle')
-    if ref=='U1':mark+=dot(21.7,5.3,1.16,'#f6cf84')+dot(21.7,5.3,.66,white)+dot(21.7,5.3,.24,ink)
+    if ref=='U1':mark+=dot(25.8,17.05,1.16,'#f6cf84')+dot(25.8,17.05,.66,white)+dot(25.8,17.05,.24,ink)
     atlas.append(tag('part',''.join(footprint)+body+mark,'',ref))
     if ref.startswith(('U','J','Q','L','D')):
         labels.append(tag('part',box(cx-w/2,cy-h/2,w,h,'#143747',.13)+mark,'',ref))
-base=box(0,0,40,60,board,2.5)
-place=box(0,0,40,60,'#e2ecec',2.5)+''.join(atlas)
+base=box(0,0,38,54,board,2.5)
+place=box(0,0,38,54,'#e2ecec',2.5)+''.join(atlas)
 through=''.join(holes)
 viewparts=''.join(labels)
 both=''.join(routes['B.Cu']+routes['F.Cu']+pads+via_metals)+through
@@ -110,9 +113,9 @@ def panel(x,y,contents,scale):
 def svg(w,h,body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="Helvetica Neue,Arial,sans-serif">'+body+'</svg>'
 page=box(0,0,1380,1090,'#f9faf6')+box(0,0,1380,6,teal)
-page+=label(44,44,'ROGI    /    HOME STATION     +     FIELD RELAY',16,teal,700)+label(1336,44,'REV E     /     40 × 60 mm     /     FOUR LAYERS',16,teal,700,'end')
+page+=label(44,44,'ROGI    /    HOME STATION     +     FIELD RELAY',16,teal,700)+label(1336,44,'REV F     /     38 × 54 mm     /     FOUR LAYERS',16,teal,700,'end')
 page+=label(42,99,'Component placement',35,ink,700)+label(735,99,'Outer-layer routing',35,ink,700)
-page+=panel(44,135,place,14.75)+panel(741,135,base+both,14.75)
+page+=panel(44,135,place,15.75)+panel(741,135,base+both,15.75)
 page+=label(44,1060,'Component side up   ·   USB-C at bottom   ·   82 fitted parts',19,ink,500)
 for x,c,t in [(742,'#d74d38','Front'),(852,'#277aad','Back'),(961,'#b4771f','Pads')]:
     page+=dot(x+7,1054,7,c)+label(x+23,1060,t,18,ink,600)
@@ -128,7 +131,7 @@ with tempfile.TemporaryDirectory() as tmp:
         if plots==tmp:
             subprocess.run(['kicad-cli','pcb','export','svg','-l',name,'--mode-single','--page-size-mode','2','--drill-shape-opt','2','--exclude-drawing-sheet','-o',str(dest),str(src)],check=True)
         raw=dest.read_text()
-        assert '39.9796 59.9948' in raw and 'Image generated by PCBNEW' in raw
+        assert '37.9984 53.9750' in raw and 'Image generated by PCBNEW' in raw
         data=raw[raw.index('<g '):raw.rindex('</svg>')]
         return re.sub('#[A-F0-9]{6}',lambda m:'#071623' if m[0]=='#FFFFFF' else fills[name],data)
     images={k:base+get_plot(k) for k in fills}
@@ -137,7 +140,14 @@ def layer(id,stuff):
     return group(stuff,f'id="{id}"')
 layers=[layer("positions",place),layer("routes",base+layer("back",''.join(routes['B.Cu']))+layer("front",''.join(routes['F.Cu']))+layer("pads",''.join(pads))+''.join(via_metals)+through)]
 layers.extend(layer(k.replace('.',''),v) for k,v in images.items())
+# Bind the route ranking to the exact board used for the plotted layers.
+check=json.loads((out/'layout-check.json').read_text())
+assert check['after_pcb_sha256']==cfg['board_sha256']
+for row in csv.DictReader((out/'routes.csv').open()):
+    n=nets[row['net']]
+    assert abs(n['mm']-float(row['F_mm']))<.005 and n['vias']==int(row['F_vias'])
+    n.update(before=float(row['E_mm']),prior_vias=int(row['E_vias']))
 meta=dict(parts=refs,nets=nets,blocks=blocks,colors=colors)
 template=Path(__file__).with_name('layout_view.html').read_text()
 payload=template.replace('<!--BOARD-->',''.join(layers)).replace('/*DATA*/',json.dumps(meta,separators=(',',':')).replace('<',r'\u003c')).replace('BOARD_ID',cfg['board_sha256'][:12])
-(out/'layout.html').write_text(payload)
+(out/'layout.html').write_text('\n'.join(line.rstrip() for line in payload.splitlines())+'\n')

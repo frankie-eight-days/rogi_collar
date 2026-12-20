@@ -1,8 +1,8 @@
-# Rogi station E · Assembly views
+# Rogi station F · Assembly views
 
 [FreeCAD](../../../mechanical/home/rogi-home.FCStd) · [Assembly STEP](../../../mechanical/home/rogi-home.step) · [Mechanical details](../mechanical.md) · [Antenna kit](../antenna.md) · [Schematic](../schematic.pdf)
 
-These Blender renders show the draft geometry. The same 40 × 60 mm board serves the USB gateway and the outdoor relay. The cream lid has a shaded weather inlet, two light pipes and a recessed cat emblem. The green RX indication illustrates a received packet.
+These Blender renders show the draft geometry. The same 38 × 54 mm board serves the USB gateway and the outdoor relay. The cream lid has a shaded weather inlet, two light pipes and a recessed cat emblem. The green RX indication illustrates a received packet.
 
 ![Assembled station with a 170 mm vertical whip and down-facing entries](station.jpg)
 
@@ -18,7 +18,9 @@ The 93 mm body has two transverse cable-tie slots 72 mm apart in the closed back
 
 The E77 radio sits in the upper left. Its short black coax leads to the roof. The white headers accept [JST SH 1.0 mm plugs](../connectors.md). The board sits on an insulating deck above a removable protected battery.
 
-![Cover removed, showing carrier, harnesses, battery and RF cable](open.jpg)
+[![Rev F base station with the lid off. Callouts identify the LoRa module, antenna, battery, charger, regulator, power monitor, fuel gauge, weather sensors, flash, USB bridge, ports and test points.](open-callouts.png)](open-callouts.png)
+
+[Original render](open.jpg) · [Editable callouts](open-callouts.svg)
 
 The exploded view moves the battery out to the left and separates the lid, carrier and deck vertically. The harnesses and whip are omitted here for clarity. The [mechanical assembly notes](../mechanical.md) describe the actual installation order.
 

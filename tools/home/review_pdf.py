@@ -1,11 +1,11 @@
-"""Rebuild the illustrated Rev E station review from the saved CAD renders."""
+"""Rebuild the illustrated Rev F station review from the saved CAD renders."""
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib import colors
 from reportlab.lib.utils import simpleSplit
 from PIL import Image
 import subprocess
-import json, hashlib
+import json, hashlib, csv
 
 ROOT=Path(__file__).resolve().parents[2]
 doc=ROOT/'docs/home'
@@ -16,7 +16,7 @@ assert layout['board_sha256']==hashlib.sha256((ROOT/'hardware/home/rogi-home.kic
 assert not fit['interferences'] and fit['components']==layout['fitted']==82
 W,H=960,608
 c=canvas.Canvas(str(doc/'review.pdf'),pagesize=(W,H),pageCompression=1)
-c.setTitle('Rogi Home | Station E design review')
+c.setTitle('Rogi Home | Station F design review')
 c.setAuthor('Rogi')
 ink='#122D36';teal='#006D69';gray='#38525B';gold='#E9AC46';fog='#F5F5EF';line='#CCD9D7'
 regular='Helvetica';bold='Helvetica-Bold'
@@ -40,7 +40,7 @@ def link(x,y,label,url):
     c.linkURL(url,(x,H-y-6,x+l,H-y+14),relative=0,thickness=0)
 def frame(num,name,title):
     box(0,0,W,H,fog);box(0,0,W,5,teal)
-    txt(31,30,'ROGI    /    STATION E',11,teal,bold)
+    txt(31,30,'ROGI    /    STATION F',11,teal,bold)
     txt(930,30,f'{num:02}   /   {name.upper()}',11,teal,bold,True)
     if title:txt(30,74,title,31,ink,bold)
     box(31,569,898,.7,line)
@@ -56,7 +56,7 @@ def end():c.showPage()
 
 box(0,0,W,H,'#10232F')
 pic('station.jpg',326,17,634,543)
-txt(34,46,'ROGI    /    STATION E',11,'#88D9CE',bold)
+txt(34,46,'ROGI    /    STATION F',11,'#88D9CE',bold)
 txt(33,175,'Rogi Home',48,'#FFFFFF',bold)
 txt(35,216,'Gateway and field relay',21,'#FFFFFF')
 para(35,265,'The station will send Pierogi’s GPS fixes to the Mac mini at home. With relay firmware, the same board can forward LoRa packets and record local weather outdoors.',265,15.5,22,'#D3E3E5')
@@ -64,7 +64,7 @@ box(35,411,52,3,gold)
 txt(35,451,'66 × 93 × 43 mm',22,'#FFFFFF',bold)
 txt(35,476,'Case body with the cover fitted',13,'#CFDFDF')
 txt(35,497,'About 268 mm tall with the whip',13,'#CFDFDF')
-txt(35,579,'REV E    /    DECEMBER 2026',10,'#88D9CE',bold)
+txt(35,579,'REV F    /    DECEMBER 2026',10,'#88D9CE',bold)
 txt(925,579,'CAD RENDER    /    PROTOTYPE DESIGN',10,'#88D9CE',bold,True)
 end()
 
@@ -99,17 +99,17 @@ notes([('Cable support','Fit the bulkhead before snapping the plug straight down
        ('Radio check','The whip needs a center pin and an internally threaded nut. Check the installed antenna across 902–928 MHz with the lid and pole in place.')])
 end()
 
-frame(6,'Electronics','The routed 40 × 60 mm board')
+frame(6,'Electronics','The routed 38 × 54 mm board')
 pic('board.jpg',29,88,583,472)
 notes([('82 fitted components','All packages sit on the front. The six gold contacts accept the no-legs Tag-Connect cable. The inductor now sits alongside the converter. Each switch trace measures 2.16 mm.'),
-       ('Local history','The E77 has 256 KiB of flash shared with firmware. A separate 16 MiB SPI flash holds about 32 days at the proposed mixed logging rate. Live collar fixes take priority.'),
-       ('Verification','KiCad reports zero ERC and DRC violations, zero missing connections and a clean schematic comparison. Test the charger temperature, radio and USB power transitions before deployment.')],636,118,286)
+       ('Probe access','Three rows at 2.54 mm pitch expose UART on the right, I²C at upper left and power at lower left. Each row starts with ground. All four mounting holes expose ground on both faces.'),
+       ('Verification','KiCad reports no ERC, DRC, parity or routing errors. Review the charger thermal pad, USB current sensing and SWD clearance before assembly. See the separate electrical layout review.')],636,118,286)
 end()
 
 frame(7,'Copper','')
 pic('../copper.png',12,38,936,441)
-para(33,500,'The inner layers provide continuous ground and 3.3 V references. The outer pours differ by 5.03 percentage points overall. The most uneven local area is under the radio.',420,13.1,17)
-para(493,500,'Both primary USB traces measure 11.49 mm. A field model gives about 91–93 ohms differential for the close parallel section. The connector and ESD transitions need measurement.',420,13.1,17)
+para(33,500,'L2 carries ground and L3 carries 3.3 V. The outer copper layers differ by 2.42 percentage points overall. The largest local difference is under the USB bridge.',420,13.1,17)
+para(493,500,'Both USB paths measure 9.89 mm from the A contacts. The closest parallel run lasts only 0.03 mm. The model spans 91–99 ohms across four gaps. Review the connector ties and ESD bypass.',420,13.1,17)
 end()
 
 frame(8,'Field use','Where the energy goes')
@@ -129,7 +129,7 @@ frame(9,'Wiring','Which leads do I need?')
 pic('../board.png',315,75,330,490)
 txt(31,125,'USB gateway',17,ink,bold)
 para(31,148,'Leave all three white sockets empty. Connect USB-C for power and data, and fit the antenna and coax.',261,13.3,18)
-for y,x1,x2 in [(275,299,358),(414,299,358),(190,640,590)]:
+for y,x1,x2 in [(300,299,386),(421,299,379),(371,640,460)]:
     c.setLineWidth(1.35)
     c.setStrokeColor(colors.HexColor(teal))
     c.line(x1,H-y,x2,H-y)
@@ -140,12 +140,12 @@ def socket(x,y,head,housing,order,pin):
     txt(x,y+22,housing,12.2,teal,bold)
     txt(x,y+47,order,13.1,gray)
     txt(x,y+67,pin,12,gray,bold)
-socket(31,245,'J4    Battery','3-pin JST SH    /    SHR-03V-S-B','1  Pack +     2  10k NTC     3  Pack -','Pin 1 is on the left.')
+socket(652,321,'J4    Battery','3-pin JST SH    /    SHR-03V-S-B','1  Pack +     2  10k NTC     3  Pack -','Pin 1 is on the left.')
 socket(31,384,'J3    Solar input','2-pin JST SH    /    SHR-02V-S-B','1  Regulated 5 V     2  GND','Pin 1 is on the right.')
-socket(652,160,'J5    Optional expansion','5-pin JST SH    /    SHR-05V-S-B','1  3V3    2  GND    3  SCL    4  SDA    5  PA9','Pin 1 is on the right.')
-txt(652,290,'Pre-crimped leads',17,ink,bold)
-para(652,313,'JLC installs the headers. Supply your own 1.0 mm SH leads. Pre-crimped wires let you skip the crimp tool.',270,13.2,17)
-link(652,381,'Amazon US  /  elechawk bench kit','https://www.amazon.com/dp/B0D2MQ85LK')
+socket(31,252,'J5    Optional expansion','5-pin JST SH    /    SHR-05V-S-B','1  3V3    2  GND    3  SCL    4  SDA    5  PA9','Pin 1 is on the right.')
+txt(652,146,'Pre-crimped leads',17,ink,bold)
+para(652,169,'JLC installs the headers. Supply your own 1.0 mm SH leads. Pre-crimped wires let you skip the crimp tool.',270,13.2,17)
+link(652,239,'Amazon US  /  elechawk bench kit','https://www.amazon.com/dp/B0D2MQ85LK')
 txt(652,430,'Check the battery plug',17,ink,bold)
 para(652,453,'The reference pack has a 1.25 mm Molex plug. Specify the J4 lead on the pack or use an insulated adapter. Verify polarity and the thermistor before charging.',272,13.2,17)
 txt(31,518,'View from the component side',12,teal,bold)
@@ -153,7 +153,7 @@ para(31,538,'USB-C faces down. Match each wire to its numbered pad before applyi
 end()
 
 frame(10,'Placement','The two layouts at the same scale')
-for name,width,cx,caption in [('rev-d/board.png',48,184,'Rev D     /     48 × 66 mm'),('board.png',40,484,'Rev E     /     40 × 60 mm')]:
+for name,width,cx,caption in [('rev-e/board.png',40,184,'Rev E     /     40 × 60 mm'),('board.png',38,484,'Rev F     /     38 × 54 mm')]:
     path=doc/name
     with Image.open(path) as im:
         iw,ih=im.size
@@ -161,9 +161,9 @@ for name,width,cx,caption in [('rev-d/board.png',48,184,'Rev D     /     48 × 6
     scale=width*5.88/(right-left)
     c.drawImage(str(path),cx-(left+right)*scale/2,H-500-(ih-bottom)*scale,iw*scale,ih*scale,mask='auto')
     txt(cx-c.stringWidth(caption,bold,14)/2,537,caption,14,teal,bold)
-notes([('24.2% less board area','Removing the particle sensor also freed the space used by its power supply, connector and interface. The board now carries 82 parts, down from 93.'),
-       ('Shorter switch traces','U6 and L1 moved closer together. Each switching trace went from 5.18 mm to 2.16 mm. The bypass capacitors sit directly above and below U6.'),
-       ('Functional groups','The flash sits below J5. The solar and pack circuits follow their headers. The RX and TX LEDs sit above the charge controls. USB-C, ESD protection and the serial bridge line up vertically.')],641,131,279)
+notes([('14.5% less board area','All 82 fitted parts moved. Rotating the radio puts the flash beside the SPI pins. The clock and both data lines now run 10.6 to 12.8 mm on the top layer.'),
+       ('30 fewer non-ground vias','Combined SDA and SCL routing fell from 153 to 115 mm. Total trace length fell from 1,335 to 1,227 mm including the new test points.'),
+       ('Where length increased','PACK now spans 64.5 mm across its branches. The SYS_RAW test point adds a long tap. The flash select line grew to 22.5 mm but no longer changes layers.')],641,131,279)
 end()
 
 frame(11,'Fit and bring-up','What the draft establishes')
@@ -171,9 +171,9 @@ pic('../board.png',29,92,362,460)
 x=420
 for j,(head,body) in enumerate([
     ('Nominal fit',f'The assembly passed {fit["tests"]:,} modeled clearance and insertion checks. The envelope with the hood and mounting ears is 69.4 × 102 × 49.4 mm. Verify screw fit, cable routing and drip paths on a print.'),
-    ('One fit plate','The Adventurer 5M Pro slice estimates 113 g of PLA and 3 h 1 min for the case parts and fit gauges. Outdoor service requires a qualified material and a weather test.'),
+    ('One fit plate','The Adventurer 5M Pro slice estimates 111.61 g of PLA and 2 h 58 min 30 s for the case parts and fit gauges. Outdoor service requires a qualified material and a weather test.'),
     ('Power checks','Start with a battery simulator. Check the thermistor, independent pack protection, charge temperature limits and source transitions. The charger can dissipate over 1 W in a closed case.'),
-    ('Parts budget','Board components are estimated at $35.36 per station, down $18.01 including the removed sensor. Add fabrication, assembly, hardware, cables, battery, solar, freight and tax. No order or print was sent.')]):
+    ('Parts budget','The 82 fitted parts cost an estimated $35.36 per station. The probe rows are unpopulated. Add fabrication, assembly, hardware, cables, battery, solar, freight and tax. No order or print was sent.')]):
     y=121+111*j
     txt(x,y,head,17,ink,bold);para(x,y+23,body,495,13.4,17.5)
 end()
@@ -186,9 +186,41 @@ notes([('93 mm body','The two 6 × 2.2 mm channels sit 72 mm apart. They run thr
        ('76.2 mm example pole','The modeled path takes 270 mm per tie. Start with two outdoor ties about 350 mm long, with a strap up to 4.8 mm wide and 1.3 mm thick. Verify the actual length and tip fit.'),
        ('Before field use','Keep the whip upright. Use the tether holes for an independent restraint. Check for sliding, rotation, water entry and RF performance on the intended mount. The render shows a nominal fit.')],654,119,267)
 end()
+frame(13,'Bench reference','Probe the station with USB-C facing down')
+pic('../board.png',315,75,330,490)
+with (doc/'placement.csv').open() as f:
+    positions={r['reference']: r for r in csv.DictReader(f)}
+# 1:1 board-local mapping from the four plated hole centers on the KiCad render.
+assert layout['revision']=='F'
+with Image.open(doc/'board.png') as im:
+    assert abs(im.width/im.height - 1568/2296)<.012
+sx,sy=(592.39-367.40)/(34.35-3.65),(491.10-148.90)/(50.35-3.65)
+for first,heading,left in [(5,'Sensor bus',True),(9,'Power path',True),(1,'UART at the MCU',False)]:
+    for i in range(4):
+        ref='TP'+str(first+i)
+        row=positions[ref]
+        x=367.40+(float(row['x_mm_from_left'])-3.65)*sx
+        y=148.90+(float(row['y_mm_from_top'])-3.65)*sy
+        if not i:txt(32 if left else 668,y-26,heading,17,ink,bold)
+        color='#9D401C' if ref=='TP11' else teal
+        txt(33 if left else 668,y+4.7,ref,12.7,color,bold)
+        txt(92 if left else 723,y+4.7,row['value'],13.2,ink,bold)
+        c.setLineWidth(.95)
+        c.setStrokeColor(colors.HexColor(color))
+        c.line(190 if left else 654,H-y,x+(-8 if left else 8),H-y)
+        c.setFillColor(colors.HexColor(color))
+        c.circle(x+(-8 if left else 8),H-y,1.65,stroke=0,fill=1)
+txt(32,442,'Treat TP11 as live',16,'#9D401C',bold)
+para(32,465,'PACK connects directly to J4 before the shunt. Keep loose clips clear. Start with a current-limited battery simulator. Use all three rows for measurements only.',265,13,17.4)
+txt(668,127,'Three rows at 2.54 mm pitch',16,ink,bold)
+para(668,150,'Each row starts with ground. The 1.8 mm pads have 1.0 mm plated holes. Both faces are exposed.',252,13,17.4)
+para(668,349,'Use high-impedance probes. The USB bridge can drive RX. Keep the harness short on the shared sensor bus.',250,13,17.4)
+txt(668,453,'Four ground connections',16,ink,bold)
+para(668,476,'H1 to H4 have 6 mm exposed lands on both sides of each 3 mm hole. Conductive screws can ground attached hardware.',253,13,17.4)
+end()
 c.save()
 
-# The two printable guides use the same artwork and labels as the review.
-for page,name in [(9,'connectors'),(10,'placement')]:
+# The printable guides use the same artwork and labels as the review.
+for page,name in [(9,'connectors'),(10,'placement'),(13,'probes')]:
     subprocess.run(['pdftocairo','-f',str(page),'-l',str(page),'-scale-to','1800','-png',
                     '-singlefile',str(doc/'review.pdf'),str(img/name)],check=True)

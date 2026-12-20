@@ -22,13 +22,13 @@ mech = repo / 'mechanical/home'
 path = repo / 'hardware/home/rogi-home.kicad_pcb'
 board = pcb.LoadBoard(str(path))
 assert board.GetCopperLayerCount() == 4
-assert board.GetTitleBlock().GetRevision() == 'E'
+assert board.GetTitleBlock().GetRevision() == 'F'
 parts = {f.GetReference(): f for f in board.GetFootprints()}
 physical = json.loads((out / 'sheets/validation.json').read_text())['fitted']
 pose = json.loads((mech / 'interfaces.json').read_text())
-assert set(parts) - set(physical) == {'H1','H2','H3','H4','J2'}
+assert set(parts) - set(physical) == {'H1','H2','H3','H4','J2', *pose['debug_pcb']}
 assert len(physical) == 82
-assert tuple(pose['pcb']) == (40, 60, 1.6)
+assert tuple(pose['pcb']) == (38, 54, 1.6)
 assert math.isclose(pcb.ToMM(board.GetDesignSettings().GetBoardThickness()), 1.6)
 
 def pt(q):
@@ -50,7 +50,23 @@ for key, ref in [('swd_center_pcb','J2'), ('rx_led_center_pcb','D1'), ('tx_led_c
 for key, ref in [('j5_exp_center_pcb','J5'),
                  ('sht40_center_pcb','U11'), ('lps22_center_pcb','U12')]:
     check(loc(ref), pose[key])
-assert abs(parts['U1'].GetOrientationDegrees()) == 180
+assert abs(parts['U1'].GetOrientationDegrees()) == 90
+assert parts['J2'].GetOrientationDegrees()==pose['swd_rotation_deg']
+pins=['GND','UART_TX','UART_RX','+3V3','GND','SCL','SDA','+3V3','GND','SYS_RAW','PACK','VIN_CHG']
+for ref in set(parts)-set(physical):
+    assert parts[ref].IsExcludedFromBOM() and parts[ref].IsExcludedFromPosFiles(),ref
+    if ref=='J2':continue
+    pad,=parts[ref].Pads()
+    assert pad.GetAttribute()==pcb.PAD_ATTRIB_PTH and all(pad.IsOnLayer(l) for l in (pcb.F_Mask,pcb.B_Mask))
+    if ref.startswith('TP'):
+        i=int(ref[2:])
+        check(loc(ref),pose['debug_pcb'][ref])
+        if (i-1)%4:assert abs(math.dist(loc(ref),loc('TP'+str(i-1)))-2.54)<.0001
+        assert pad.GetNetname().split('/')[-1]==pins[i-1]
+        assert pcb.ToMM(pad.GetDrillSize().x)==1 and pcb.ToMM(pad.GetSize().x)==1.8
+    else:
+        assert pad.GetNetname()=='GND'
+        assert pcb.ToMM(pad.GetDrillSize().x)==3 and pcb.ToMM(pad.GetSize().x)==6
 with tempfile.TemporaryDirectory() as tmp:
     pos = Path(tmp)/'assembly.csv'
     subprocess.run(['kicad-cli','pcb','export','pos','--format','csv','--units','mm',
@@ -64,7 +80,7 @@ with tempfile.TemporaryDirectory() as tmp:
 with (out/'placement.csv').open('w', newline='') as fh:
     wr=csv.writer(fh,lineterminator='\n')
     wr.writerow(['reference','value','x_mm_from_left','y_mm_from_top','angle_deg','fitted','footprint'])
-    for ref, f in sorted(parts.items(), key=lambda t:(t[0][0],int(t[0][1:]))):
+    for ref, f in sorted(parts.items(), key=lambda t:(t[0].rstrip('0123456789'),int(t[0].lstrip('ABCDEFGHIJKLMNOPQRSTUVWXYZ')))):
         if ref in physical:
             assert len(f.Models()) > 0
             assert f.GetFPID().GetLibItemName() == physical[ref]['footprint'].split(':')[-1]
@@ -98,7 +114,7 @@ assert gap>.1, (gap,near)
 usb={}
 for name in ['/Radio/USB_DM','/Radio/USB_DP']:
     legs=[(a,b) for layer,a,b,w,lock in traces[name]
-          if layer==pcb.F_Cu and max(a[1],b[1])<=53.205 and lock and w==.16]
+          if layer==pcb.F_Cu and max(a[1],b[1])<=47.205 and lock and w==.16]
     assert len(legs)==9
     usb[name]=round(sum(math.dist(a,b) for a,b in legs),5)
 assert len(set(usb.values()))==1
@@ -111,7 +127,7 @@ returns=sorted((round(return_via(n,x,y),3),n,x,y) for n,x,y in vias if n!='GND')
 feed=[(a,b,w) for l,a,b,w,_ in traces['/Power/VIN_CHG'] if w>=.3]
 length=sum(math.dist(a,b) for a,b,w in feed)
 r=.01724/.035*sum(math.dist(a,b)/w for a,b,w in feed)/1000
-report=dict(revision='E',board_sha256=sha256(path.read_bytes()).hexdigest(),fitted=len(physical),
+report=dict(revision='F',board_sha256=sha256(path.read_bytes()).hexdigest(),fitted=len(physical),
             positions=len(parts),copper_layers=board.GetCopperLayerCount(),tracks=sum(map(len,traces.values())),
             vias=len(vias),ground_vias=sum(n=='GND' for n,x,y in vias),via_drill_mm=.30,via_land_mm=.60,
             closest_drill_to_smd_pad_bounds_mm=round(gap,4),closest_pad=near,
@@ -119,5 +135,23 @@ report=dict(revision='E',board_sha256=sha256(path.read_bytes()).hexdigest(),fitt
             non_ground_vias=len(returns),gnd_via_within_2mm=sum(r[0]<=2 for r in returns),
             most_distant_gnd_via_mm=returns[-1],mux_to_charger_trace_mm=round(length,3),
             mux_to_charger_trace_mohms_20C=round(1000*r,3),drop_mV_at_869mA=round(869*r,3))
+# Sample actual filled L2 copper underneath each critical top trace. Exclude
+# the connector rollover and the via launches from the main USB check.
+ground,=[z for z in board.Zones() if not z.GetIsRuleArea() and z.GetLayer()==pcb.In1_Cu]
+assert ground.GetNetname()=='GND'
+report['L2_reference']={}
+for n in [*usb,'/Power/LX1','/Power/LX2',*[f'/Field/LOG_{k}' for k in ('CS_N','SCK','MOSI','MISO')]]:
+    misses=0
+    count=0
+    for layer,a,b,w,locked in traces[n]:
+        if n in usb and max(a[1],b[1])>47.205:continue
+        assert layer==pcb.F_Cu and locked
+        steps=math.ceil(math.dist(a,b)/.025)
+        for i in range(steps+1):
+            q=pcb.VECTOR2I(*[pcb.FromMM(100+x+(y-x)*i/steps) for x,y in zip(a,b)])
+            count+=1
+            misses+=int(not ground.HitTestFilledArea(pcb.In1_Cu,q))
+    report['L2_reference'][n]=dict(centerline_samples=count,off_ground_fill=misses)
+    assert count and not misses, (n, count, misses)
 (out/'layout.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report))

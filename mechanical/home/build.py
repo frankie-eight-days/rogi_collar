@@ -1,4 +1,4 @@
-"""Rogi E gateway and outdoor relay, millimetres. FreeCAD 1.1, offscreen.
+"""Rogi F gateway and outdoor relay, millimetres. FreeCAD 1.1, offscreen.
 Regenerate with the exact KiCad PCBA STEP.
 Use --study for a disposable preview before PCB export, --meshes DIR for
 individual assembled-space render meshes plus index.json, --save DIR to
@@ -6,7 +6,7 @@ publish into a new folder, and --fast for draft mesh export only.
 """
 from pathlib import Path
 import os, sys, tempfile, json, math, hashlib, shutil, traceback, re, argparse
-scratch=tempfile.TemporaryDirectory(prefix='rogi-e-')
+scratch=tempfile.TemporaryDirectory(prefix='rogi-f-')
 T=Path(scratch.name)
 os.environ['FREECAD_USER_HOME']=str(T)
 os.environ['QT_QPA_PLATFORM']='offscreen'
@@ -31,6 +31,7 @@ def onpcb(pos):return (X+pos[0],H-Y-pos[1])
 def at(name):return onpcb(P[name+'_center_pcb'])
 clamps=[onpcb(q) for q in P['clamp_centers']]
 lamps=[at(k+'_led') for k in ['rx','tx']]
+lamps[1]=(lamps[1][0]-.42,lamps[1][1])  # offset TX optic away from E77 shield
 posts=P['closure_centers_cad']; magnets=P['magnet_centers_cad']
 base=P['deck_bottom'];deck_z=base+P['deck_base_thickness']
 ax,az=P['antenna_center_xz'];sx,sz=P['solar_entry_xz']
@@ -190,7 +191,7 @@ def tray_lid():
     deck=deck.cut(rounded(16.4,69.7,base-1,9.2,11,6,2.15))
     for x in (5.5,W-5.5):deck=deck.cut(cyl(x,6,base-1,3.78,5))
     tx,ty=at('swd')
-    deck=deck.cut(rounded(tx-2.65,ty-4.55,base-1,5.3,9.1,5.,1.1))
+    deck=deck.cut(rounded(tx-4.55,ty-2.65,base-1,9.1,5.3,5.,1.1))
     for x,y in clamps:deck=boss(deck,x,y,deck_z,seat,3.1,seat-base-.7)
     for x,y in deck_screws:
         cup=cup.cut(cyl(x,y,base-7,1.025,8))
@@ -211,16 +212,18 @@ def tray_lid():
     cup=cup.cut(along(H-4,az,P['antenna_hole_dia']/2,6))
     # Clear rods over separate LED wells, dash count identifies each.
     for k,(x,y) in enumerate(lamps):
-        lid=lid.fuse(cyl(x,y,top+1.65,2.58,L-top-1.57))
+        lid=lid.fuse(cyl(x,y,top+3.5,2.35,L-top-3.42))
         lid=lid.cut(cyl(x,y,top,P['light_bore_dia']/2,22))
         for j in range(k+1):lid=lid.cut(rounded(x-.60,y-6.9-2.4*j,Z-.5,1.2,1.8,1,.58))
+    # Drill both bores after the two wells have been joined.
+    for x,y in lamps:lid=lid.cut(cyl(x,y,top,P['light_bore_dia']/2,22))
     # Shaded barometer/humidity port and hollow lightwell.
-    lid=lid.fuse(rounded(34.7,55.85,32.25,13.2,7.15,L-32.18,1.4))
-    lid=lid.cut(rounded(36.0,56.90,32.15,10.6,4.84,Z-32.05,1.0))
-    hood=edge(rounded(30.70,52.4,Z,21.2,14.2,6.4,3.2),Z+6.4,1.35)
-    hood=hood.cut(rounded(32.75,49.,Z-.1,17.1,15.8,4.5,1.7))
+    lid=lid.fuse(rounded(12.46,41.18,32.25,7.4,9.75,L-32.18,1.4))
+    lid=lid.cut(rounded(13.52,42.18,32.15,5.25,7.64,Z-32.05,1.0))
+    hood=edge(rounded(8.92,40.84,Z,14.4,15.3,6.4,3.2),Z+6.4,1.35)
+    hood=hood.cut(rounded(10.86,37.3,Z-.1,10.52,16.73,4.5,1.7))
     # Integral, recessed logo and three arcs with broad lands between them.
-    cx,cy=25.2,24.
+    cx,cy=40.,23.
     def cutout(v):return poly([(cx+x,cy+y)for x,y in v],Z-.48,.98)
     cat=cutout([(-11,-2),(-11.4,9),(-5.5,5.8),(0,6.6),(5.5,5.8),(11.4,9),(11,-2),(8.2,-6),(4.7,-8),(0,-8.7),(-4.7,-8),(-8.2,-6)])
     for x in (-4.6,4.6):cat=cat.cut(cyl(cx+x,cy-.4,Z-1,1.4,2))
@@ -250,15 +253,15 @@ def rf():
     add('RF','UFL','Right-angle MHF1 snap plug',plug,kcol)
     add('RF','UFLCap','Plug crown',cyl(ix,iy,az+.55,1.12,.12),'C88631')
     # Tangential arcs, single plane. Solve for the first U-turn X coordinate.
-    start=ix-3.25;end=H-10.4;a=28.;r=7.;R0=12.
+    start=ix-3.25;end=H-10.4;a=30.;r=7.;R0=9.
     width=ax-r-a-2*r
     k=(start+math.pi*R0+a+1.5*math.pi*r+width+end-iy-2*R0+r-P['coax_length'])/2
-    assert k>R0+4
+    assert R0+4 < k < min(a,start), (k,a,start)
     def p(x,y):return (x,iy+y,az)
     d=r/math.sqrt(2)
-    A=p(start,0);B=p(k,0);C=p(k,24);D0=p(a,24);E=p(a+r,17);F=p(a+2*r,10);G=p(ax-r,10);I=p(ax,17);J=(ax,end,az)
-    path=[line(A,B),arc(B,p(k-R0,R0),C),line(C,D0),arc(D0,p(a+d,17+d),E),
-        arc(E,p(a+2*r-d,17-d),F),line(F,G),arc(G,p(ax-r+d,17-d),I),line(I,J)]
+    A=p(start,0);B=p(k,0);C=p(k,2*R0);D0=p(a,2*R0);E=p(a+r,2*R0-r);F=p(a+2*r,2*R0-2*r);G=p(ax-r,2*R0-2*r);I=p(ax,2*R0-r);J=(ax,end,az)
+    path=[line(A,B),arc(B,p(k-R0,R0),C),line(C,D0),arc(D0,p(a+d,2*R0-r+d),E),
+        arc(E,p(a+2*r-d,2*R0-r-d),F),line(F,G),arc(G,p(ax-r+d,2*R0-r-d),I),line(I,J)]
     stats['coax_centerline_mm']=round(sum(e.Length for e in path),3)
     stats['minimum_coax_radius_mm']=min(R0,r)
     assert abs(stats['coax_centerline_mm']-P['coax_length'])<.01
@@ -312,7 +315,7 @@ def energy():
     for i,c in enumerate(['C34339','F5F1E7','2B333B']):
         d=i-1
         ps=[(20.9+d,85,10.2),(20.9+d,87.1,12.8),(20.8+d,82.8,19.3),(20.8+d,76,27),
-            (18.3+d,69.7,34.1),(15.7+d,56,37.6),(x+d,44,37.2),(x+d,y,top+7.45)]
+            (22.8+d,69.7,34.1),(24+d,56,37.6),(x+d,37,37.2),(x+d,y,top+7.45)]
         add('Harness','CellWire'+str(i+1),'Protected pack '+['positive','10k NTC','negative'][i],lead(ps,.43),c)
     x,y=at('j3_solar')
     add('Harness','SolarPlug','J3 two-position SH adapter',rounded(x-1.65,y-1.5,top+4.45,3.3,3,3.,.3),'E6E7E2')
@@ -376,9 +379,9 @@ def verify():
     # Tag-Connect TC2030-IDC-NL Rev B p. 2. The nose projects 6 mm
     # beyond the wider body. Use 5 mm, reserving 1 mm of axial margin.
     gauges.append(('TagConnect access',compound([
-        block(tx-1.9055,ty-3.6195,top+.1,3.811,7.239,4.90),
-        block(tx-3.048,ty-4.953,top+5.,6.096,9.906,25.)])))
-    gauges.append(('Rear guide exits',block(tx-2.1,ty-4.,top-7.2,4.2,8.,seat-top+7.2)))
+        block(tx-3.6195,ty-1.9055,top+.1,7.239,3.811,4.90),
+        block(tx-4.953,ty-3.048,top+5.,9.906,6.096,25.)])))
+    gauges.append(('Rear guide exits',block(tx-4.,ty-2.1,top-7.2,8.,4.2,seat-top+7.2)))
     # Top-entry plug approach with the lid and the selected cable removed.
     for ref,name,width in [('J3','j3_solar',4.5),('J4','j4_battery',5.5),('J5','j5_exp',7.5)]:
         x,y=at(name)
@@ -392,6 +395,14 @@ def verify():
             if tag.startswith('Tag') and (n in ['Cover','Hood','Coax','UFL']or n.startswith('CellWire')):continue
             if tag.startswith('USB') and n=='J1':continue
             clear((tag,s),n)
+    # 1.6 mm probe with lid removed. Pack/solar leads may be unplugged.
+    for name,loc in P['debug_pcb'].items():
+        x,y=onpcb(loc)
+        gauge=cyl(x,y,top+.02,.80,19)
+        for other in names('PCBA RF Screws'):
+            clear((name+' probe',gauge),other)
+        tail=cyl(x,y,seat-2.5,.55,2.48)
+        for other in ['Deck',*names('Screws')]:clear((name+' stub',tail),other)
     check_mount()
     print('Tests',len(checks),'potential intersections',len(issues),stats,flush=True)
 def publish():
@@ -420,8 +431,8 @@ def publish():
     Gui.showMainWindow()
     for w in QtWidgets.QApplication.topLevelWidgets():w.hide()
     App.ParamGet('User parameter:BaseApp/Preferences/Document').SetBool('SaveThumbnail',False)
-    doc=App.newDocument('RogiStationE')
-    doc.Label='Rogi E    /    915 MHz home and field station'
+    doc=App.newDocument('RogiStationF')
+    doc.Label='Rogi F    /    915 MHz home and field station'
     helptext={'Print':'Printed shell and chassis','RF':'Whip, SMA stack and coax','Cell':'Protected cell','PCBA':'Populated KiCad board',
               'Optics':'Light pipes','Seals':'Gaskets and pads','Harness':'Wiring looms','Solar':'External solar study',
               'Screws':'M2.5 fasteners','Magnet':'Mounting magnets','Front':'Removable front cover and optics','Mount':'Pole and two cable ties'}
@@ -503,7 +514,7 @@ OrthographicCamera {{
         raise RuntimeError('Invalid STEP '+str(bad))
     assert nf==len(whole.Solids),(nf,len(whole.Solids))
     stats.update(step_solids=nf,doc_components=len(idx),mounted_fcstd_sha256=sha(mounted),assembled_step_sha256=sha(step))
-    result=dict(revision='E',mechanical_status='Draft. Nominal fits only. No sample assembly, spray, printed tolerance or loading tests.',
+    result=dict(revision='F',mechanical_status='Draft. Nominal fits only. No sample assembly, spray, printed tolerance or loading tests.',
         body_mm=[W,H,Z],outer_mm=P['outer_with_lip_and_tether'],tests=len(checks),max_pack_mm=P['pack_max'],
         above_pack_mm=round(swelling,3),tested_pack_growth_mm=2.5,interferences=issues,
         prints=printlist,**stats)

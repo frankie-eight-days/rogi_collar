@@ -813,11 +813,6 @@
     (effects (font (size 2.65 2.65) (bold yes) (color 23 58 74 1)) (justify left))
     (uuid "3441073e-ceae-4eca-a119-747bb5714c4d")
   )
-  (text "915 MHz     /     United States     /     Rev E     /     Engineering prototype"
-    (at 398.78 21.59 0)
-    (effects (font (size 1.54 1.54) (color 64 87 96 1)) (justify right))
-    (uuid "699fac3c-14b0-4cff-8a90-3b90d681ee4b")
-  )
   (text "ROGI    /    Base station"
     (at 303.53 258.445 0)
     (effects (font (size 1.94 1.94) (bold yes) (color 23 58 74 1)) (justify left))
@@ -837,11 +832,6 @@
     (at 342.9 280.289 0)
     (effects (font (size 1.18 1.18) (color 64 87 96 1)) (justify left))
     (uuid "ac478f93-628a-4a7a-9d18-56712b82b931")
-  )
-  (text "E"
-    (at 391.16 280.289 0)
-    (effects (font (size 1.22 1.22) (bold yes) (color 23 58 74 1)) (justify left))
-    (uuid "b44e9197-663b-4cd1-be9b-93d48fb09a9a")
   )
   (text "02    /    POWER"
     (at 82.55 62.23 0)
@@ -1092,6 +1082,36 @@
     (at 20.32 270.51 0)
     (effects (font (size 1.4 1.4) (bold yes) (color 149 70 26 1)) (justify left))
     (uuid "ae44581a-7278-43f8-a47c-f3893192d2ff")
+  )
+  (text "915 MHz     /     United States     /     Rev F     /     Engineering prototype"
+    (at 398.78 21.59 0)
+    (effects (font (size 1.54 1.54) (color 64 87 96 1)) (justify right))
+    (uuid "746e6c2e-ce33-4c13-964c-f1c8dfa68901")
+  )
+  (text "F"
+    (at 391.16 280.289 0)
+    (effects (font (size 1.22 1.22) (bold yes) (color 23 58 74 1)) (justify left))
+    (uuid "7f28e702-79eb-4b0c-aea1-a0bcb91e769f")
+  )
+  (text "TP9, TP10, TP12    /    Power"
+    (at 82.55 115.57 0)
+    (effects (font (size 1.36 1.36) (color 0 106 103 1)))
+    (uuid "4eb2b414-8508-4ed8-9143-9a0d92d2e8b7")
+  )
+  (text "TP11    /    Pack voltage"
+    (at 82.55 210.82 0)
+    (effects (font (size 1.36 1.36) (color 0 106 103 1)))
+    (uuid "cdbe61ad-7ed5-4725-978f-fbccafacd82d")
+  )
+  (text "TP1–4    /    UART"
+    (at 214.63 191.77 0)
+    (effects (font (size 1.36 1.36) (color 0 106 103 1)))
+    (uuid "ca95c223-5a80-4bc2-a00d-ec999d4255ac")
+  )
+  (text "TP5–8    /    I²C"
+    (at 350.52 137.16 0)
+    (effects (font (size 1.36 1.36) (color 0 106 103 1)))
+    (uuid "bec2e329-a62f-4441-ba46-a94992b763a9")
   )
   (symbol
 		(lib_id "power:+3V3")

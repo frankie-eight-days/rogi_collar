@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1480" viewBox="0 0 1920 1480">
-  <title>Rogi station E, 915 MHz antenna assembly</title>
+  <title>Rogi station F, 915 MHz antenna assembly</title>
   <desc>Three CAD views show the snap plug and SMA socket, the roof seal and whip coupling, and the complete service loop above the radio.</desc>
   <defs>
     <style>
@@ -21,7 +21,7 @@
   </defs>
   <rect width="1920" height="1480" fill="#f4f4ef"/>
   <path fill="#10565a" d="M0 0H1920V11H0Z"/>
-  <text x="58" y="63" class="caps">ROGI   /   STATION E</text>
+  <text x="58" y="63" class="caps">ROGI   /   STATION F</text>
   <text x="1862" y="63" class="caps" text-anchor="end">ASSEMBLY STUDY   /   915 MHz</text>
   <text x="55" y="139" class="title">From the radio to the whip</text>
   <text x="1862" y="117" class="code" text-anchor="end">Slinkdsco   ·   B0DPSB5F8R</text>

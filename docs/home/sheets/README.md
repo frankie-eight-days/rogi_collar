@@ -1,4 +1,4 @@
-# Rogi station · Revision E
+# Rogi station · Revision F
 
 [Five-page KiCad PDF](../schematic.pdf) · [Native project](../../../hardware/home/rogi-home.kicad_pro) · [Parts and prices](../assembly.csv) · [Electrical checks](validation.json)
 
@@ -15,6 +15,18 @@ One circuit serves two roles. At home it passes received packets to the always-o
 | [5 · Field](field.png) | Weather, local log and expansion | U11 measures air temperature and humidity. U12 measures pressure. U13 stores records. J5 exposes the shared 3.3 V bus and spare GPIO PA9. |
 
 The [power and charging note](../solar.md) specifies mode sequencing, pack protection, fault handling, thermal limits and the collection alert. With a valid supply the power path works independently of the logging code. Firmware must authorize charging after checking the source. On a default-current USB port, restrict operation to reception and leave charging off. Qualify the actual Mac port, cable and battery before deployment.
+
+## Probe guide
+
+The [annotated board](../views/probes.png) shows 12 plated test points on 2.54 mm pitch. Each has a 1.0 mm hole and a 1.8 mm copper pad exposed on both sides. Leave them empty for assembly. Check the silk reference before probing.
+
+| Test points | Signals in reference order | Where to look |
+|---|---|---|
+| TP1–TP4 | GND · UART_TX · UART_RX · +3V3 | [Radio](radio.png) · USART2 on the 3.3 V side of U4. TX and RX refer to U1. The bridge can drive RX with USB connected. |
+| TP5–TP8 | GND · SCL · SDA · +3V3 | [Field](field.png) · Shared I²C bus at PB6 and PB7. R30 and R31 supply the pull-ups. |
+| TP9–TP12 | GND · SYS_RAW · PACK · VIN_CHG | [Power](power.png) · TP10 measures the charger output feeding U6. TP12 measures the input selected by U8. [Metering](meter.png) · TP11 reads J4.1 before shunt R29. |
+
+Use high-impedance probes and the ground pad of each group. Do not drive the UART or inject power through the test points. **TP11 connects directly to the output of the protected battery pack.** Keep it clear of loose clips and grounded metal. H1–H4 each have a grounded 6 mm copper pad around a 3 mm plated hole. Metal screws can bond attached hardware to board ground.
 
 ## Bring-up map
 
@@ -39,9 +51,9 @@ All three are vertical **JST SH, 1.0 mm pitch**. The assembled PCB includes the 
 
 J3 and J4 can stay empty for desktop reception. Use a protected 4.2 V single-cell pack with a compatible bonded 10 kΩ thermistor. Confirm the pack lead matches the J4 pin order. Never bypass the temperature input. Leave J5 empty if no accessory is installed. Keep any accessory lead short and avoid adding pull-ups or driving the station while it is off.
 
-### Changes from revision D
+### Changes from revision E
 
-Removing the particle sensor eliminates its harness and eleven board components. All 87 remaining schematic references keep their original instance IDs, values, packages and physical connections to each other. The system rail and service GPIO now use the sheet-local names `/Power/SYS_RAW` and `/Field/EXT_IO`.
+All 319 previous terminals retain their original nets. Each of the four mounting holes gained a grounded pin, and the twelve test points tap nine existing nets. All 82 fitted components keep their values, footprints and instance IDs. J2 remains a bare programming pattern. The native KiCad BOM excludes J2, the test points and the mounting holes.
 
 U1 pad 18 (PA9) is again available on J5 pin 5. Keep it high impedance at startup. Pad 26 (PC13) remains the charger's active-low PGOOD_N input, respecting the [ST DS13105 Rev 12, p. 58, note 1](https://www.st.com/resource/en/datasheet/stm32wle5cc.pdf#page=58) restriction on sourcing current from PC13. Keep USART2 assigned to the Mac link.
 
@@ -71,9 +83,11 @@ python3 -B docs/home/sheets/check_home.py
 python3 -B tools/check_excerpts.py docs/home/schematic.pdf
 ```
 
-[Raw ERC](../erc.json) records zero reported violations and the ignored checks for single-use global labels, four-way junctions, SPICE models and footprint filters. The [verification record](validation.json) includes source hashes, 58 wired groups, 21 intentional no-connects, 23 MCU assignments checked separately by the script, Konnect checks and fitted part records. All 319 electrical terminals matched the planned pin groups. All 28 footprint geometries resolved. JST pads marked MP are mechanical hold-downs. J2 is a bare programming pattern and H1–H4 are holes.
+[KiCad ERC](../erc.json) reports zero violations across five sheets. The project retains its ignored rules for single-use global labels, four-way junctions, SPICE models and footprint filters. The [verification record](validation.json) identifies the source hashes and all 335 terminals across 58 wired groups and 21 intentional no-connects. The script checks the physical probe connections, 23 MCU functions, 82 fitted components and the native KiCad BOM. All 29 footprint types resolved. The MP pads on J3–J5 are mechanical hold-downs.
 
-Konnect’s file-based tools saved the staged sheets directly. The live IPC save command was unavailable with the editor closed. Byte-level comparisons and fresh KiCad exports confirmed the saved project matches the reviewed copies. The wire, pin, sheet interface, short, orphan and overlap checks returned no findings. All five plots were inspected and all five datasheet images matched the original RGB pixels.
+Konnect wrote the saved schematic files. Its separate live PCB save command had no editor attached to the isolated staging copy. Fresh XML, ERC and PDF exports came directly from that copy. The annotation, wire, pin, sheet interface, short, orphan and symbol overlap checks returned no findings. All five plots were inspected at page scale and the edited areas at higher magnification. Each embedded manufacturer image matched its original RGB pixels.
+
+The [schematic review](review.md) covers the changes and lists the separate layout and bench checks.
 
 ## Assembly budget
 

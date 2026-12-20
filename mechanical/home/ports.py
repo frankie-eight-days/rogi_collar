@@ -1,4 +1,4 @@
-"""Make the dimensional port key from the Rev E enclosure datums. Python 3."""
+"""Make the dimensional port key from the Rev F enclosure datums. Python 3."""
 from pathlib import Path
 import json, math, html
 D=Path(__file__).resolve().parent
@@ -25,14 +25,14 @@ def horizontal(x1,x2,y,y0,mark):
     for x in (x1,x2):line(x,y0,x,y+6,'#8aaba7',1);line(x-4,y+4,x+4,y-4,ink,1.4)
     line(x1,y,x2,y,ink,1.3);text((x1+x2)/2,y-10,mark,18,600,ink,'middle')
 text(70,49,'ROGI   /   HOME + FIELD',16,700,teal,spacing=2.2)
-text(1320,49,'MECHANICAL DRAFT    /    E',16,600,teal,'end',2.)
+text(1320,49,'MECHANICAL DRAFT    /    F',16,600,teal,'end',2.)
 text(70,110,'Bottom edge and airflow',43,650)
 text(1320,107,'Looking up from below    •    Dimensions in mm',19,400,ink,'end')
 line(70,136,1326,136,'#bbd2cf',1)
 rect(X(0),Y(Z),s*W,s*Z,7,sky,teal,2.2)
 rect(X(-1.7),Y(Z),s*(W+3.4),s*5.4,6,'#fcfcf8',ink,2.3)
-rect(X(30.7),Y(Z+6.4),s*21.2,s*6.4,5,teal)
-rect(X(32.75),Y(Z+4.4),s*17.1,s*4.4,3,ink)
+rect(X(8.92),Y(Z+6.4),s*14.4,s*6.4,5,teal)
+rect(X(10.86),Y(Z+4.4),s*10.52,s*4.4,3,ink)
 circle(X(sx),Y(sz),2.5*s,white,ink,2.5)
 w,h=P['usb_opening']
 rect(X(ux-w/2),Y(uz+h/2),s*w,s*h,s*1.8,white,ink,2.5)

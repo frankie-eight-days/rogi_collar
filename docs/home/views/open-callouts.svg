@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2670" height="1950" viewBox="0 0 1780 1300" role="img" aria-labelledby="title desc">
+  <title id="title">Rogi Home Rev F · inside the base station</title>
+  <desc id="desc">The protected battery sits behind the board. A coaxial cable connects the E77 LoRa module to the roof antenna socket. The white headers carry battery power, regulated solar input and external sensor signals. USB-C at the bottom connects to the home computer. Labels identify the weather sensors, charger, voltage regulator, power monitor, battery gauge, flash memory and serial bridge.</desc>
+  <!-- Leader coordinates use the 1192 by 1300 view of open.jpg.
+       Rev F source SHA-256 282ceb012a0fedc2cd9994a32509cff31d62de4a2aab9fc720d7b6dbb8f63941
+       From this directory run rsvg-convert open-callouts.svg -o open-callouts.png -->
+  <defs>
+    <style>
+      text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 32px; font-weight: 700; fill: #102b36; text-anchor: middle }
+      .detail { font-size: 27px; font-weight: 500; fill: #04655e }
+    </style>
+    <linearGradient id="edge">
+      <stop offset="0" stop-color="#11212d"/>
+      <stop offset=".169" stop-color="#11212d" stop-opacity="1"/>
+      <stop offset=".224" stop-color="#11212d" stop-opacity="0"/>
+      <stop offset=".776" stop-color="#11212d" stop-opacity="0"/>
+      <stop offset=".831" stop-color="#11212d" stop-opacity="1"/>
+      <stop offset="1" stop-color="#11212d"/>
+    </linearGradient>
+    <g id="point">
+      <circle r="11" fill="#123940"/>
+      <circle r="8.9" fill="#fff"/>
+      <circle r="5.8" fill="#00867a"/>
+    </g>
+    <rect id="bubble" x="-163" y="-54" width="326" height="108" rx="38" fill="#fbfefc" fill-opacity=".985" stroke="#123b43" stroke-width="2.2"/>
+    <g id="leaders">
+      <path d="M 48 97 H 388 L 640 349 H 710"/>
+      <path d="M 48 255 H 268 L 596 583"/>
+      <path d="M 48 413 H 181 L 347 579 H 392 M 392 579 L 409 562 H 449 M 392 579 L 410 597 H 433"/>
+      <path d="M 48 571 H 158 L 279 692 H 391"/>
+      <path d="M 48 729 H 199 L 215 745 H 386"/>
+      <path d="M 48 887 H 115 L 192 810 H 444"/>
+      <path d="M 48 1045 H 110 L 311 844"/>
+      <path d="M 48 1203 H 206 L 386 1023 V 869"/>
+      <path d="M 1144 97 H 1049 L 964 182"/>
+      <path d="M 1144 255 H 1028 L 748 535 H 603"/>
+      <path d="M 1144 413 H 1050 L 814 649 H 713"/>
+      <path d="M 1144 571 H 995 L 819 747 H 494"/>
+      <path d="M 1144 729 H 937 L 892 774 H 629"/>
+      <path d="M 1144 887 H 989 L 897 795 H 718"/>
+      <path d="M 1144 1045 H 920 L 740 865 H 536"/>
+      <path d="M 1144 1203 H 842 L 640 1001 H 494"/>
+    </g>
+  </defs>
+  <rect width="1780" height="1300" fill="#11212d"/>
+  <image x="294" y="0" width="1192" height="1300" xlink:href="open.jpg" preserveAspectRatio="xMidYMid slice"/>
+  <rect width="1780" height="1300" fill="url(#edge)"/>
+  <g transform="translate(294 0)">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use xlink:href="#leaders" stroke="#0d3038" stroke-opacity=".92" stroke-width="6.5"/>
+      <use xlink:href="#leaders" stroke="#fff" stroke-width="3.2"/>
+    </g>
+    <g id="ref-PACK">
+      <use xlink:href="#point" x="710" y="349"/>
+      <g transform="translate(-102 97)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">Protected battery</text>
+        <text class="detail" y="30">3 Ah · behind board</text>
+      </g>
+    </g>
+    <g id="ref-U1">
+      <use xlink:href="#point" x="596" y="583"/>
+      <g transform="translate(-102 255)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">LoRa radio + MCU</text>
+        <text class="detail" y="30">E77-900M22S</text>
+      </g>
+    </g>
+    <g id="ref-U11-U12">
+      <use xlink:href="#point" x="449" y="562"/>
+      <use xlink:href="#point" x="433" y="597"/>
+      <g transform="translate(-102 413)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">Weather sensors</text>
+        <text class="detail" y="30">SHT40 + LPS22HH</text>
+      </g>
+    </g>
+    <g id="ref-J5">
+      <use xlink:href="#point" x="391" y="692"/>
+      <g transform="translate(-102 571)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">Sensor port</text>
+        <text class="detail" y="30">J5 · I²C + PA9</text>
+      </g>
+    </g>
+    <g id="ref-U10">
+      <use xlink:href="#point" x="386" y="745"/>
+      <g transform="translate(-102 729)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">Fuel gauge</text>
+        <text class="detail" y="30">MAX17048</text>
+      </g>
+    </g>
+    <g id="ref-J4">
+      <use xlink:href="#point" x="444" y="810"/>
+      <g transform="translate(-102 887)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">Battery plug</text>
+        <text class="detail" y="30">J4 · 3-pin JST SH</text>
+      </g>
+    </g>
+    <g id="ref-J3">
+      <use xlink:href="#point" x="311" y="844"/>
+      <g transform="translate(-102 1045)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">Solar input</text>
+        <text class="detail" y="30">J3 · regulated 5 V</text>
+      </g>
+    </g>
+    <g id="ref-U9">
+      <use xlink:href="#point" x="386" y="869"/>
+      <g transform="translate(-102 1203)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">Power monitor</text>
+        <text class="detail" y="30">INA3221</text>
+      </g>
+    </g>
+    <g id="ref-SMA">
+      <use xlink:href="#point" x="964" y="182"/>
+      <g transform="translate(1294 97)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">Antenna socket</text>
+        <text class="detail" y="30">SMA · 915 MHz</text>
+      </g>
+    </g>
+    <g id="ref-J2">
+      <use xlink:href="#point" x="603" y="535"/>
+      <g transform="translate(1294 255)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">Programming</text>
+        <text class="detail" y="30">J2 · SWD pads</text>
+      </g>
+    </g>
+    <g id="ref-U13">
+      <use xlink:href="#point" x="713" y="649"/>
+      <g transform="translate(1294 413)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">Log memory</text>
+        <text class="detail" y="30">W25Q128 · 16 MiB</text>
+      </g>
+    </g>
+    <g id="ref-U5">
+      <use xlink:href="#point" x="494" y="747"/>
+      <g transform="translate(1294 571)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">Battery charger</text>
+        <text class="detail" y="30">BQ24074</text>
+      </g>
+    </g>
+    <g id="ref-U6">
+      <use xlink:href="#point" x="629" y="774"/>
+      <g transform="translate(1294 729)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">3.3 V regulator</text>
+        <text class="detail" y="30">TPS63900</text>
+      </g>
+    </g>
+    <g id="ref-TP1-TP2-TP3-TP4">
+      <use xlink:href="#point" x="718" y="795"/>
+      <g transform="translate(1294 887)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">Test points</text>
+        <text class="detail" y="30">UART + power</text>
+      </g>
+    </g>
+    <g id="ref-U2">
+      <use xlink:href="#point" x="536" y="865"/>
+      <g transform="translate(1294 1045)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">USB to serial</text>
+        <text class="detail" y="30">CH340C</text>
+      </g>
+    </g>
+    <g id="ref-J1">
+      <use xlink:href="#point" x="494" y="1001"/>
+      <g transform="translate(1294 1203)">
+        <use xlink:href="#bubble"/>
+        <text y="-5">USB-C port</text>
+        <text class="detail" y="30">J1 · power + data</text>
+      </g>
+    </g>
+  </g>
+</svg>

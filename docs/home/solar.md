@@ -1,6 +1,6 @@
 # Station power, charging and field diagnostics
 
-**Rev E uses the same station for home reception and battery-powered relay service.** Start with current-limited bench supplies and a bidirectional battery simulator. A protected 3 Ah, 4.2 V single-cell pack is the first test target. Confirm the exact pack, charge limits, source transitions and temperatures in the finished enclosure before field use.
+**Rev F uses the same station for home reception and battery-powered relay service.** Start with current-limited bench supplies and a bidirectional battery simulator. A protected 3 Ah, 4.2 V single-cell pack is the first test target. Confirm the exact pack, charge limits, source transitions and temperatures in the finished enclosure before field use.
 
 The station can start from external power with charging disabled. Source selection is automatic. USB has priority, and the panel is an optional top-up source. Use a **regulated 5 V solar output** with current limiting. The TPS2116 permits 5.5 V maximum operating input. A raw nominal 6 V panel can exceed that, especially when cold and unloaded. Check cable transients and open-circuit voltage on both connectors before connection.
 

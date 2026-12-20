@@ -1,34 +1,68 @@
 {
-  "revision": "E",
-  "board_sha256": "8959a5332d889eb49c0dce5f6ba003589c3517cf5b24a4349696fe0396ce9509",
+  "revision": "F",
+  "board_sha256": "0d63db9fc84fb347d6b674f1c648d92f8b8706156b500c6cef395bb4ea9f5eef",
   "fitted": 82,
-  "positions": 87,
+  "positions": 99,
   "copper_layers": 4,
-  "tracks": 751,
-  "vias": 240,
-  "ground_vias": 128,
+  "tracks": 736,
+  "vias": 200,
+  "ground_vias": 118,
   "via_drill_mm": 0.3,
   "via_land_mm": 0.6,
   "closest_drill_to_smd_pad_bounds_mm": 0.2,
   "closest_pad": "U2.1",
   "main_usb_length_mm": {
-    "/Radio/USB_DM": 11.49422,
-    "/Radio/USB_DP": 11.49422
+    "/Radio/USB_DM": 9.89422,
+    "/Radio/USB_DP": 9.89422
   },
   "switched_nets_mm": {
     "/Power/LX1": 2.1571,
     "/Power/LX2": 2.1571,
-    "/Field/LOG_SCK": 16.0578
+    "/Field/LOG_SCK": 10.5937
   },
-  "non_ground_vias": 112,
-  "gnd_via_within_2mm": 88,
+  "non_ground_vias": 82,
+  "gnd_via_within_2mm": 72,
   "most_distant_gnd_via_mm": [
-    4.092,
-    "/Power/PGOOD_N",
-    12.95,
-    28.5
+    3.714,
+    "/SCL",
+    3.35,
+    9.15
   ],
-  "mux_to_charger_trace_mm": 20.313,
-  "mux_to_charger_trace_mohms_20C": 32.497,
-  "drop_mV_at_869mA": 28.24
+  "mux_to_charger_trace_mm": 15.855,
+  "mux_to_charger_trace_mohms_20C": 25.177,
+  "drop_mV_at_869mA": 21.879,
+  "L2_reference": {
+    "/Radio/USB_DM": {
+      "centerline_samples": 409,
+      "off_ground_fill": 0
+    },
+    "/Radio/USB_DP": {
+      "centerline_samples": 409,
+      "off_ground_fill": 0
+    },
+    "/Power/LX1": {
+      "centerline_samples": 92,
+      "off_ground_fill": 0
+    },
+    "/Power/LX2": {
+      "centerline_samples": 92,
+      "off_ground_fill": 0
+    },
+    "/Field/LOG_CS_N": {
+      "centerline_samples": 915,
+      "off_ground_fill": 0
+    },
+    "/Field/LOG_SCK": {
+      "centerline_samples": 431,
+      "off_ground_fill": 0
+    },
+    "/Field/LOG_MOSI": {
+      "centerline_samples": 515,
+      "off_ground_fill": 0
+    },
+    "/Field/LOG_MISO": {
+      "centerline_samples": 520,
+      "off_ground_fill": 0
+    }
+  }
 }

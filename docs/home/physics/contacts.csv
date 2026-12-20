@@ -1,0 +1,7 @@
+contact,net,nearest_other_F_track,gap_mm,nearest_other_via,via_gap_mm,requirement_mm,pass
+1,+3V3,NRST,0.832411,GND,1.034243,0.508,True
+2,SWDIO,SWCLK,0.159161,+3V3,1.6113,0.508,False
+3,NRST,+3V3,0.782184,+3V3,0.94463,0.508,True
+4,SWCLK,SWDIO,0.817859,NRST,1.772699,0.508,True
+5,GND,SWO,0.639993,NRST,0.722783,0.508,True
+6,SWO,SWCLK,0.837225,GND,1.6113,0.508,True

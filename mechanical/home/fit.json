@@ -1,5 +1,5 @@
 {
-  "revision": "E",
+  "revision": "F",
   "mechanical_status": "Draft. Nominal fits only. No sample assembly, spray, printed tolerance or loading tests.",
   "body_mm": [
     66,
@@ -11,7 +11,7 @@
     102,
     49.4
   ],
-  "tests": 6296,
+  "tests": 7748,
   "max_pack_mm": [
     31,
     78,
@@ -36,12 +36,12 @@
       "dimensions_mm": [
         70.834,
         99.734,
-        14.95
+        13.1
       ],
       "qty": 1,
       "bed": "invert",
-      "triangles": 16456,
-      "sha256": "f0fc147ba845929c0a0aa399ee220efbc06898addcc422cf9c8fda6b9d722f25"
+      "triangles": 16332,
+      "sha256": "f21d6e870564960e21851b7ae3a8de72bbc0edb645473a0eb26f6fd80d1b94eb"
     },
     "deck": {
       "dimensions_mm": [
@@ -52,18 +52,18 @@
       "qty": 1,
       "bed": "flat",
       "triangles": 5460,
-      "sha256": "63caef8039fe540810926a3fac8352395bcb62bac4e385e57e033353b597ab95"
+      "sha256": "95bfaedc9aaa5381ef50e562e1c41bef743167cc968ff1df1f237899a3090e3e"
     },
     "hood": {
       "dimensions_mm": [
-        21.727,
-        14.727,
+        14.927,
+        15.827,
         6.4
       ],
       "qty": 1,
       "bed": "invert",
-      "triangles": 6676,
-      "sha256": "ef30f9a5085a3ee9b21387f94724a4c57078934e372175faadbfa9585ab58c4f"
+      "triangles": 6670,
+      "sha256": "9c35c75e514cbb4123cd0674ef6fc9e212b502a38b54fef6160210ae5c102baf"
     },
     "keeper": {
       "dimensions_mm": [
@@ -78,14 +78,14 @@
     },
     "pcb-gauge": {
       "dimensions_mm": [
-        40.0,
-        60.0,
+        38.0,
+        54.0,
         1.6
       ],
       "qty": 1,
       "bed": "flat",
       "triangles": 2140,
-      "sha256": "47502697d4631e64b42eb8916d6e2b14a1ae93fd52f6a28441d6ad96961c1bf6"
+      "sha256": "eb63338fe4faf3fb68107f5718247eeb48a2b5fa457ebf9dbc61c60fa7326b97"
     },
     "pack-gauge": {
       "dimensions_mm": [
@@ -119,11 +119,11 @@
     10.2,
     82.2
   ],
-  "pcba_sha256": "632da86a14b6fe31e93f4db5e85f2c4db8f35c4775b66420a6f7216448e24d8d",
+  "pcba_sha256": "7b9b07d8c5a407dc5bd9017d11bfc755586c17af36abea8072687e658346fbfd",
   "components": 82,
   "seat_offset": [
-    12.0,
-    63.0,
+    11.0,
+    57.0,
     24.845
   ],
   "mount_checks": 432,
@@ -133,7 +133,7 @@
   ],
   "step_solids": 245,
   "doc_components": 146,
-  "mounted_fcstd_sha256": "a451acc9183507dd76602014bdc5f22c5002ddd0199f9ef654616944c0533ec5",
-  "assembled_step_sha256": "6c4978bdee735ad367666ca6118e8866b91eeafa0c227e6e09b80473a9b07cc8",
+  "mounted_fcstd_sha256": "1174118f3e50bde389bdd4a9dd296960015c93c65e5051f96d1f495c64652b26",
+  "assembled_step_sha256": "0f1e3dc4f9c6f37fb349d4a279c113a15bf382d86335b955f83083d790d4dfd0",
   "check_manifest": "fit-pairs.txt"
 }

@@ -2,7 +2,7 @@
 
 [Mechanical assembly](../../../mechanical/home/rogi-home.step) · [Antenna assembly](../antenna.md) · [PCB project](../../../hardware/home/rogi-home.kicad_pro)
 
-## Supplier packages used on revision E
+## Supplier packages used on revision F
 
 These two catalog STEP files replace unresolved or generic package references in the station board. The first link in each row opens the component record. The second points to the exact EasyEDA model used for that part. Local copies are in [RogiHome.3dshapes](../../../hardware/home/RogiHome.3dshapes/). The model rotations in this table are KiCad **3D model offsets in degrees**, independent of the component's placement rotation. All X and Y offsets and all rotations about X and Y are zero.
 

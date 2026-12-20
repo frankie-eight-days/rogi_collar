@@ -1,4 +1,4 @@
-"""Odd-mode cross-section screening of Rogi Home's short USB pair, not the connector or PHY.
+"""Odd- and even-mode cross-section screening of Rogi Home's short USB pair, not the connector or PHY.
 Run with NumPy and SciPy. Dimensions in mm. Uses the collar's 3313 etched-wall FEM method.
 """
 from pathlib import Path
@@ -12,8 +12,8 @@ sys.path.insert(0,str(ROOT/'em/stack-b'))
 from femcheck import axis
 
 def pair(width, gap, rail_gap, step, extent=32, height=.0994, copper=.04064,
-         inset=.00889, mask=.01524, base_mask=.03048, dk=4.1, mask_dk=3.8):
-    """Two opposing 1 V traces. Mirror through a 0 V wall at half the edge gap."""
+         inset=.00889, mask=.01524, base_mask=.03048, dk=4.1, mask_dk=3.8, *, even=False):
+    """Half pair at 1 V. Odd symmetry uses a zero-potential center wall. Even symmetry uses zero normal flux."""
     left=gap/2
     right=left+width
     cuts=[left-mask,left,right,right+mask]
@@ -41,6 +41,8 @@ def pair(width, gap, rail_gap, step, extent=32, height=.0994, copper=.04064,
     metal = (y_ref >= height) & (y_ref <= top)
     signal = ((x_ref >= left) & (x_ref <= right) & metal).ravel()
     ground = (((x_ref >= rail) & metal) | (y_ref == 0) | (x_ref == 0)).ravel()
+    if even:
+        ground = (((x_ref >= rail) & metal) | (y_ref == 0)).ravel()
     xc = x_ref.ravel()[cells].mean(axis=1)
     yc = y[cells].mean(axis=1)
     coating = ((yc < height + base_mask) |
@@ -66,12 +68,14 @@ def pair(width, gap, rail_gap, step, extent=32, height=.0994, copper=.04064,
         potential[free] = spsolve(matrix[free, :][:, free], -(matrix @ potential)[free])
         residual = matrix @ potential
         assert np.max(np.abs(residual[free])) < 1e-8
-        # Charge per unit length on one entire trace in odd mode.
+        # Charge per unit length on one entire trace in the selected mode.
         return epsilon_0 * (potential @ residual)
 
     loaded = capacitance(er)
     vacuum = capacitance(np.ones(len(cells)))
     assert 0 < vacuum <= loaded
+    # Keep the original pair convention for odd mode. Even mode likewise
+    # returns twice the per-line modal impedance, not common-mode impedance.
     return 2 / (c * np.sqrt(loaded * vacuum)), loaded / vacuum
 
 if __name__=='__main__':

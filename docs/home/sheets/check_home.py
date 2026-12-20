@@ -91,11 +91,46 @@ def verify_connectors(nets):
     print('Solar, pack, expansion and power-good pin assignments match')
 
 
-def verify_bom(export, evidence):
+def verify_service(nets, actual):
+    # Probe numbering follows the labels on the PCB. Use endpoints as an
+    # independent check in case a net name is accidentally re-used.
+    endpoints = (
+        ('GND', 'J2.5'), ('/Radio/UART_TX', 'U1.9'), ('/Radio/UART_RX', 'U1.10'),
+        ('+3V3', 'U1.28'), ('GND', 'J5.2'), ('/SCL', 'U1.4'), ('/SDA', 'U1.5'),
+        ('+3V3', 'J5.1'), ('GND', 'J4.3'), ('/Power/SYS_RAW', 'U5.10'),
+        ('/Metering/PACK', 'J4.1'), ('/Power/VIN_CHG', 'U5.13'),
+    )
+    for index, (net, endpoint) in enumerate(endpoints, 1):
+        ref = f'TP{index}'
+        check({f'{ref}.1', endpoint} <= set(nets[net]), f'{ref} must probe {net}')
+        check(actual[ref].findtext('footprint') == 'RogiHome:TP_1p8_D1', f'{ref} probe pad')
+    for index in range(1, 5):
+        ref = f'H{index}'
+        check(f'{ref}.1' in nets['GND'], f'{ref} must be grounded')
+        check(actual[ref].findtext('footprint') == 'MountingHole:MountingHole_3mm_Pad',
+              f'{ref} plated mounting hole')
+    print('Verified 12 probe terminals and four grounded mounting holes')
+
+
+def verify_bom(export, evidence, nets, root, tmp):
     parts = evidence['fitted']
     actual = {c.get('ref'): c for c in export.findall('components/comp')}
-    check(set(actual) == set(parts) | {'J2', 'H1', 'H2', 'H3', 'H4'},
+    pcb_only = {'J2', 'H1', 'H2', 'H3', 'H4'} | {f'TP{i}' for i in range(1, 13)}
+    check(len(parts) == 82 and set(actual) == set(parts) | pcb_only,
           'Unexpected fitted or PCB-only references')
+    check({ref for ref, c in actual.items()
+           if c.findtext("fields/field[@name='Assembly']") == "PCB only"} == pcb_only,
+          'Assembly exclusions must be exactly J2, H1–H4 and TP1–TP12')
+    check({ref for ref, c in actual.items()
+           if c.find("property[@name='exclude_from_bom']") is not None} == pcb_only,
+          'KiCad exclusion flags differ from the PCB-only references')
+    verify_service(nets, actual)
+    saved_bom = tmp / 'kicad.csv'
+    subprocess.run(['kicad-cli', 'sch', 'export', 'bom', '--fields', 'Reference',
+                    '--labels', 'Reference', '-o', str(saved_bom), str(root)], check=True)
+    with saved_bom.open(newline='', encoding='utf-8-sig') as src:
+        refs = [row['Reference'] for row in csv.DictReader(src)]
+    check(len(refs) == 82 and set(refs) == set(parts), 'KiCad assembly BOM exclusions')
     placed = set()
     with (SHEETS.parent / 'assembly.csv').open(newline='') as src:
         for row in csv.DictReader(src):
@@ -135,7 +170,7 @@ def run(cache, tmp):
     print(f'{len(nets)} nets including intentional NCs, {sum(map(len,nets.values()))} terminals')
     verify_mux(cache or tmp, nets)
     verify_connectors(nets)
-    verify_bom(export, evidence)
+    verify_bom(export, evidence, nets, root, tmp)
 
     pdf = SHEETS.parent / 'schematic.pdf'
     info = subprocess.check_output(['pdfimages', '-list', str(pdf)], text=True)

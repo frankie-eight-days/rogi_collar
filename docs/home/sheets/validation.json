@@ -1,22 +1,22 @@
 {
   "date": "2026-12-20",
-  "revision": "E",
+  "revision": "F",
   "kicad": "10.0.4",
-  "scope": "Station schematic and library audit. Board and enclosure verified separately.",
+  "scope": "Base-station schematic change from Rev E. PCB, enclosure, bench measurements and ordering are independent checks.",
   "source_sha256": {
     "docs/home/assembly.csv": "0fc9e69c8cabd33e354e2089b7215becdb7b020b23eae0243669ae5544b575cf",
-    "docs/home/erc.json": "ac6023ccc8ef5bb6b8435dbfb731a7e6a51507990d9c211af7ab41332220dabf",
-    "docs/home/schematic.pdf": "9cfce9c6051c35d0c2c3f4548bc65b3741324e32df344340a83e28bf38749ba2",
+    "docs/home/erc.json": "0bad16713966b2dc180eb176a4e77452dd41223026b734c123a5f1103ee7e057",
+    "docs/home/schematic.pdf": "71fedb56c09fa0d08b1ff1a8cf21661f19b55a79aa7d0377b181f56d27b40751",
     "docs/home/sheets/charge-input.png": "8e13a7d8241cf1ec58736fe912e27b8598d644a8cc8c2fc55fb4a0d4ff10b2b6",
     "docs/home/sheets/ebyte-fig-3-1.png": "03df599840085766fe8b2fea791f8c5cfee21c0843ad49d8e4f167c29ee4d683",
-    "docs/home/sheets/field.png": "28c044df079a933a037743cbecb6ac8e1aa3cbb1d63fd11bc6fd867cefacc426",
+    "docs/home/sheets/field.png": "c526ade2f139cb6730d4de83c3193c95286d503bff7c643d8fdb2387d2b21506",
     "docs/home/sheets/ina-registers.png": "433e1f2b95e81e40c0bb32f9d879c5208dd2c1bab362640f332b3ddc20608a27",
-    "docs/home/sheets/meter.png": "78edd58d101f8be8c4670f77187c532b5bb16fdd2413d642060b0367c583bed3",
+    "docs/home/sheets/meter.png": "e9422d8bc77192d5222cc1cbb35345db7a42cd5981b322d4223d5c5568724e8d",
     "docs/home/sheets/mux-block.png": "d7e15b956b1117eb5f465c358b6cfbec19d4821eb60873b28bbe63a3d7ebc086",
     "docs/home/sheets/pinout.png": "c5350334414612bf3ddd440be12dad40046edff5c251fdd7ec798b5f897106c5",
-    "docs/home/sheets/power.png": "58bf1251a3eaa18a505e385a6d022a9c312badde062a2b92ef326947f7960ada",
-    "docs/home/sheets/radio.png": "ff5a646d667fc447f1db5801018da6713aef030ad628feb15461e4e604a32d02",
-    "docs/home/sheets/rogi-home.png": "14a678d3a40c013a5a57b626752deb91d0790f15170bacdaba4d0bd87b185517",
+    "docs/home/sheets/power.png": "a200819d3074b713acbc4e0c88df4c2c7965a49740a1be58ec4b186a4dd182e5",
+    "docs/home/sheets/radio.png": "dc9a6ef19658d4059513eb4508622fe2bc0682ce4b7d5801f4399469860b8592",
+    "docs/home/sheets/rogi-home.png": "a22aebf94922d12770066fa88acea241f27db67df01ef67c4cb6a52708fcdc9a",
     "docs/home/stock.jsonl": "6768e5b8ac7cee738d8d8de66f139f1ac8634f6298e660389bfe5206a5eaeef1",
     "hardware/home/RogiHome.kicad_sym": "3577f339f06886d3652b043ec9a4ef46bcffa84961eac428163baf87b7972a93",
     "hardware/home/RogiHome.pretty/BQ24074_RGT.kicad_mod": "88be402870c4ea3254f7d9a93e5758566566821fc3f578c2b65190a8a2b45841",
@@ -24,14 +24,15 @@
     "hardware/home/RogiHome.pretty/INA3221_RGV.kicad_mod": "fb21f817bf85496c28ff7dfef4d895143c0793df1d818c11b84f6be95edb3962",
     "hardware/home/RogiHome.pretty/Power_2016.kicad_mod": "c4ba8710b9e00a1e34d55834f2c0e2a30c8d8acffdfd3fa4e6b84908958ae1bc",
     "hardware/home/RogiHome.pretty/TPS63900_DSK.kicad_mod": "83bd3d38800d319ab5d33367bda5f6f8cfffaf880ba28785ca43bef78e925b72",
+    "hardware/home/RogiHome.pretty/TP_1p8_D1.kicad_mod": "cbd7bcdf9e0276abc320ec12eae9ec70700c4f220fc6d985d29a2f3ffe3ae81d",
     "hardware/home/RogiHome.pretty/TXU0202_DCU.kicad_mod": "1cd2c8d4ce16c27eed04340dcb2a1a95a6f8e284e73b9a3af2778288b5856428",
     "hardware/home/RogiHome.pretty/TYPE-C-31-M-12.kicad_mod": "6bc6cf3cbe8bd224b1f87ffdc069adde47f9be3c67c673d0c2daac9e3ba60b52",
-    "hardware/home/field.kicad_sch": "9814944c68149ef63027bafba503db8a322d43f9640697091058b218aab83bc0",
+    "hardware/home/field.kicad_sch": "37ac29c64529bde5b612e3f9ab91eb9f339c1745c166a19b003f3a29229ca72d",
     "hardware/home/fp-lib-table": "843c766bf269718811ddd6b13814093c3aa1c71c8a31690cb18c14d5f14b0010",
-    "hardware/home/meter.kicad_sch": "948eed3ae905b84f455ae6008abaa1e6f5e8edb0a86142b19b748102862c5219",
-    "hardware/home/power.kicad_sch": "09d13aa2fb4d856e1002243237f85add412fb885246d62af186eb507b570ada0",
-    "hardware/home/radio.kicad_sch": "80d302a31aa50e3a8cd9325aaf380c15c628b372c31c68fa30311c39eb46218d",
-    "hardware/home/rogi-home.kicad_sch": "f4b5e6c5ef21579db642352182d9813a48f27ac045214db51f318f2722cb729d",
+    "hardware/home/meter.kicad_sch": "4d526542cc6e4582fb5a8aef4020f04faf020866caf1c89b7519c160623c5ee4",
+    "hardware/home/power.kicad_sch": "9feceb1465f227f528c2647eda747685014f53a6a010b50717b61aa154c21e75",
+    "hardware/home/radio.kicad_sch": "6493f2428941159a236076ee09bf60944c35491aa31bd82495b9a7388ee381d5",
+    "hardware/home/rogi-home.kicad_sch": "d171f2b626e1801242f0c6fd615bc2ac0d20e6fe0dd024175fe154dbcf9b3c43",
     "hardware/home/sym-lib-table": "5fe9dac5ef947d4987643bf6ad08655a53c1dcb18f92ba70c29aa1bcac60210b"
   },
   "images": [
@@ -91,6 +92,38 @@
       "issue_count": 0,
       "issues": []
     },
+    "rogi-home": {
+      "validate_wire_connections": {
+        "floating_count": 0,
+        "floating_endpoints": [],
+        "valid": true
+      },
+      "validate_component_connections": {
+        "unconnected_count": 0,
+        "unconnected_pins": [],
+        "valid": true
+      },
+      "find_shorted_nets": {
+        "short_count": 0,
+        "shorts": []
+      },
+      "check_schematic_overlaps": {
+        "bounds_resolved": 1,
+        "bounds_unresolved": [],
+        "overlap_count": 0,
+        "overlaps": []
+      },
+      "annotation": {
+        "assigned": [],
+        "unresolved": [],
+        "duplicates_before": []
+      },
+      "find_orphan_items": {
+        "orphan_count": 0,
+        "orphans": [],
+        "tolerance": 0.05
+      }
+    },
     "power": {
       "validate_wire_connections": {
         "floating_count": 0,
@@ -107,10 +140,15 @@
         "shorts": []
       },
       "check_schematic_overlaps": {
-        "bounds_resolved": 58,
+        "bounds_resolved": 62,
         "bounds_unresolved": [],
         "overlap_count": 0,
         "overlaps": []
+      },
+      "annotation": {
+        "assigned": [],
+        "unresolved": [],
+        "duplicates_before": []
       },
       "find_orphan_items": {
         "orphan_count": 0,
@@ -134,10 +172,15 @@
         "shorts": []
       },
       "check_schematic_overlaps": {
-        "bounds_resolved": 39,
+        "bounds_resolved": 40,
         "bounds_unresolved": [],
         "overlap_count": 0,
         "overlaps": []
+      },
+      "annotation": {
+        "assigned": [],
+        "unresolved": [],
+        "duplicates_before": []
       },
       "find_orphan_items": {
         "orphan_count": 0,
@@ -161,10 +204,15 @@
         "shorts": []
       },
       "check_schematic_overlaps": {
-        "bounds_resolved": 46,
+        "bounds_resolved": 53,
         "bounds_unresolved": [],
         "overlap_count": 0,
         "overlaps": []
+      },
+      "annotation": {
+        "assigned": [],
+        "unresolved": [],
+        "duplicates_before": []
       },
       "find_orphan_items": {
         "orphan_count": 0,
@@ -188,37 +236,15 @@
         "shorts": []
       },
       "check_schematic_overlaps": {
-        "bounds_resolved": 23,
+        "bounds_resolved": 29,
         "bounds_unresolved": [],
         "overlap_count": 0,
         "overlaps": []
       },
-      "find_orphan_items": {
-        "orphan_count": 0,
-        "orphans": [],
-        "tolerance": 0.05
-      }
-    },
-    "rogi-home": {
-      "validate_wire_connections": {
-        "floating_count": 0,
-        "floating_endpoints": [],
-        "valid": true
-      },
-      "validate_component_connections": {
-        "unconnected_count": 0,
-        "unconnected_pins": [],
-        "valid": true
-      },
-      "find_shorted_nets": {
-        "short_count": 0,
-        "shorts": []
-      },
-      "check_schematic_overlaps": {
-        "bounds_resolved": 1,
-        "bounds_unresolved": [],
-        "overlap_count": 0,
-        "overlaps": []
+      "annotation": {
+        "assigned": [],
+        "unresolved": [],
+        "duplicates_before": []
       },
       "find_orphan_items": {
         "orphan_count": 0,
@@ -267,6 +293,8 @@
       "R33.1",
       "R34.1",
       "R5.1",
+      "TP4.1",
+      "TP8.1",
       "U1.28",
       "U11.3",
       "U12.1",
@@ -325,6 +353,7 @@
       "J4.1",
       "R29.1",
       "R6.1",
+      "TP11.1",
       "U10.2",
       "U10.3",
       "U9.2"
@@ -417,6 +446,7 @@
     "/Power/SYS_RAW": [
       "C12.1",
       "C13.1",
+      "TP10.1",
       "U5.10",
       "U5.11",
       "U6.1",
@@ -436,6 +466,7 @@
     "/Power/VIN_CHG": [
       "C10.1",
       "R11.1",
+      "TP12.1",
       "U5.13",
       "U8.2",
       "U8.7"
@@ -500,10 +531,12 @@
     ],
     "/Radio/UART_RX": [
       "R5.2",
+      "TP3.1",
       "U1.10",
       "U4.8"
     ],
     "/Radio/UART_TX": [
+      "TP2.1",
       "U1.9",
       "U4.1"
     ],
@@ -535,6 +568,7 @@
     "/SCL": [
       "J5.3",
       "R30.2",
+      "TP6.1",
       "U1.4",
       "U10.7",
       "U11.2",
@@ -544,6 +578,7 @@
     "/SDA": [
       "J5.4",
       "R31.2",
+      "TP7.1",
       "U1.5",
       "U10.8",
       "U11.1",
@@ -589,6 +624,10 @@
       "D1.1",
       "D2.2",
       "D3.1",
+      "H1.1",
+      "H2.1",
+      "H3.1",
+      "H4.1",
       "J1.A1",
       "J1.A12",
       "J1.B1",
@@ -614,6 +653,9 @@
       "R7.2",
       "R8.2",
       "R9.2",
+      "TP1.1",
+      "TP5.1",
+      "TP9.1",
       "U1.13",
       "U1.15",
       "U1.27",
@@ -666,8 +708,6 @@
     "unconnected-(J1-SBU2-PadB8)": "J1.B8",
     "unconnected-(U1-ANT-Pad14)": "U1.14",
     "unconnected-(U1-PB0/TCXO-Pad24)": "U1.24",
-    "unconnected-(U10-~{ALRT}-Pad5)": "U10.5",
-    "unconnected-(U12-INT-Pad7)": "U12.7",
     "unconnected-(U2-CTS#-Pad9)": "U2.9",
     "unconnected-(U2-DCD#-Pad12)": "U2.12",
     "unconnected-(U2-DSR#-Pad10)": "U2.10",
@@ -682,7 +722,9 @@
     "unconnected-(U9-CRIT-Pad9)": "U9.9",
     "unconnected-(U9-PV-Pad10)": "U9.10",
     "unconnected-(U9-TC-Pad13)": "U9.13",
-    "unconnected-(U9-WARN-Pad8)": "U9.8"
+    "unconnected-(U9-WARN-Pad8)": "U9.8",
+    "unconnected-(U10-~{ALRT}-Pad5)": "U10.5",
+    "unconnected-(U12-INT-Pad7)": "U12.7"
   },
   "fitted": {
     "C10": {
@@ -1260,30 +1302,93 @@
       "source": "https://datasheet.lcsc.com/datasheet/pdf/d009d960f1daec6149edaa35b7dae856.pdf?productCode=C97521"
     }
   },
-  "compared_to_D": {
-    "removed": [
-      "C25",
-      "C26",
-      "C27",
-      "C28",
-      "J6",
-      "L2",
-      "R35",
-      "R36",
-      "R37",
-      "U14",
-      "U15"
-    ],
-    "added": [],
-    "changed_value_or_footprint": {},
-    "new_instance_ids": [],
-    "unchanged_physical_wired_groups": 52,
-    "previous_wired_groups": 63,
-    "current_wired_groups": 58,
-    "net_aliases": {
-      "/SYS_RAW": "/Power/SYS_RAW",
-      "/EXT_IO": "/Field/EXT_IO"
+  "compared_to_E": {
+    "all_existing_terminals_preserved": true,
+    "prior_terminals": 319,
+    "current_terminals": 335,
+    "added_pins": {
+      "+3V3": [
+        "TP4.1",
+        "TP8.1"
+      ],
+      "/Metering/PACK": [
+        "TP11.1"
+      ],
+      "/Power/SYS_RAW": [
+        "TP10.1"
+      ],
+      "/Power/VIN_CHG": [
+        "TP12.1"
+      ],
+      "/Radio/UART_RX": [
+        "TP3.1"
+      ],
+      "/Radio/UART_TX": [
+        "TP2.1"
+      ],
+      "/SCL": [
+        "TP6.1"
+      ],
+      "/SDA": [
+        "TP7.1"
+      ],
+      "GND": [
+        "H1.1",
+        "H2.1",
+        "H3.1",
+        "H4.1",
+        "TP1.1",
+        "TP5.1",
+        "TP9.1"
+      ]
     },
-    "remaining_terminal_changes": []
+    "replaced_symbols": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "unchanged_fitted_instances": 82,
+    "pcb_only": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "J2",
+      "TP1",
+      "TP10",
+      "TP11",
+      "TP12",
+      "TP2",
+      "TP3",
+      "TP4",
+      "TP5",
+      "TP6",
+      "TP7",
+      "TP8",
+      "TP9"
+    ]
+  },
+  "footprints": {
+    "resolved_types": 29,
+    "references": 99,
+    "mechanical_only_pads": [
+      "J3.MP",
+      "J4.MP",
+      "J5.MP"
+    ],
+    "test_point_mm": {
+      "copper": 1.8,
+      "drill": 1.0
+    },
+    "grounded_hole_mm": {
+      "copper": 6.0,
+      "drill": 3.0
+    }
+  },
+  "saved_file_checks": {
+    "netlist": "KiCad XML exported from saved Rev F hierarchy",
+    "assembly": "KiCad schematic BOM has exactly the 82 fitted references",
+    "source": "Konnect saved files, unchanged on re-read. Live board IPC was not used for schematic storage."
   }
 }

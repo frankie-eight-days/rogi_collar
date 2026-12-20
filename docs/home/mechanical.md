@@ -1,12 +1,14 @@
-# Rogi station · Mechanical draft E
+# Rogi station · Mechanical draft F
 
-[Mounted FreeCAD view](../../mechanical/home/rogi-home-mounted.FCStd) · [FreeCAD assembly](../../mechanical/home/rogi-home.FCStd) · [Complete STEP](../../mechanical/home/rogi-home.step) · [Populated 40 × 60 mm board](../../mechanical/home/rogi-home-pcba.step) · [Antenna and cable](antenna.md)
+[Mounted FreeCAD view](../../mechanical/home/rogi-home-mounted.FCStd) · [FreeCAD assembly](../../mechanical/home/rogi-home.FCStd) · [Complete STEP](../../mechanical/home/rogi-home.step) · [Populated 38 × 54 mm board](../../mechanical/home/rogi-home-pcba.step) · [Antenna and cable](antenna.md)
 
 ![Open station with its radio, coax, battery and solar leads](views/open.jpg)
 
 [Closed station](views/station.jpg) · [Exploded assembly](views/exploded.jpg) · [SMA and cable](views/antenna-guide.png) · [With solar panel](views/solar.jpg)
 
 The housing is 68 mm narrower than Rev D. The tray measures **66 × 93 × 43 mm with the front installed**. Allow approximately **69.4 × 102 × 49.4 mm** for the drip edge, two tether ears and the weather hood. The vertical whip takes the installed height to about 268 mm before the cable loop. The separate solar panel can face the sun while the white cover, battery and sensors stay in shade.
+
+The revised deck locates the board 11 mm from the left and 36 mm below the top of the tray. The mounting posts and sideways programming slot follow the new PCB. The hood sits over the two sensors at upper left. With the lid off and loose cables removed, a 1.6 mm probe can approach each of the [twelve test points](layout.md#probe-access) from above. The model allows 2.5 mm for tails under the board. Check any added header against the closed lid separately.
 
 In FreeCAD, switch off **Removable front cover and optics** to see the electronics. Switch on **External solar study** to see the separate panel. The STEP contains the station and solar study. Both FreeCAD files include a **Pole and two cable ties** group. The mounted file opens with that group visible and the optional panel leads hidden. The shapes are generated from [the dimensions](../../mechanical/home/interfaces.json) and [FreeCAD build script](../../mechanical/home/build.py).
 
@@ -40,7 +42,7 @@ The model includes four Ø12 × 3 mm magnets and their recessed retainers. They 
 4. Guide the USB receptacle into the bottom opening before lowering the board onto its four posts. Program at J2 with the cover off and the loose leads clear. The [TC2030 no-legs drawing, p. 2](https://www.tag-connect.com/wp-content/uploads/bsk-pdf-manager/2019/12/TC2030-IDC-NL-Datasheet-Rev-B.pdf#page=2) gives a 3.811 × 7.239 mm nose and a 6.096 × 9.906 mm body. The check reserves the larger body from 5 mm above the PCB and a 7.2 mm guide travel zone measured from the top. There is a clearance slot in the insulating deck. No rear clip is required.
 5. Check the [keyed JST SH connectors](connectors.md) while unpowered. Plug J4 into a qualified pack harness. Fit the lead to regulated 5 V solar at J3 if used. J5 is optional. The adapter body for a stock Molex pack still needs a physical fit trial.
 6. Install the [bulkhead and whip](antenna.md) and lead the coax around the head of the board. The model uses a 100 mm free centerline and a 7 mm minimum bend radius. Confirm the seller’s length convention, bend rating, connector standard and actual thread engagement on a sample. Avoid pulling on the E77 socket.
-7. Fit two clear ⅛-inch PMMA rods cut to 14.9 mm. The modeled tips are 0.56 mm above the LED package tops. Fit and align the hood, seal around the rods and fit the cover. One dash marks RX and two mark TX. Check all wires for pinching before tightening the four lid screws.
+7. Fit two clear ⅛-inch PMMA rods cut to 14.9 mm. The modeled tips are 0.56 mm above the LED package tops. The TX rod sits 0.42 mm toward RX to clear the radio. Verify brightness and light spill on a print. Fit and align the hood, seal around the rods and fit the cover. One dash marks RX and two mark TX. Check all wires for pinching before tightening the four lid screws.
 
 ## Hand-installed hardware
 
@@ -63,9 +65,9 @@ Only the PCB components are included in the [assembly BOM](assembly.csv). The pa
 
 [Single fit plate · ten pieces](../../mechanical/home/rogi-home-5m-pro.3mf) · [Slice report](../../mechanical/home/plates.json)
 
-This **PLA fit trial** fits the Adventurer 5M Pro with a 0.4 mm nozzle and textured PEI plate. The 0.20 mm profile uses four walls, no brim and no supports. Flash Studio reports no skipped parts or warnings. The tray, cover, deck, weather hood, four magnet retainers, inert PCB and pack gauges take an estimated 112.68 g and 3 h 00 min 47 s. The slice bridges both 6 mm tunnel roofs across their short direction. Pass the actual ties through from both sides and inspect for sag before fitting electronics. Check the USB opening, screw fit, seal surfaces and rod bores on a print. Qualify the outdoor material and reslice with its own profile before deployment. No print has been sent.
+This **PLA fit trial** fits the Adventurer 5M Pro with a 0.4 mm nozzle and textured PEI plate. The 0.20 mm profile uses four walls, no brim and no supports. Flash Studio reports no skipped parts or warnings. The tray, cover, deck, weather hood, four magnet retainers, inert PCB and pack gauges take an estimated 111.61 g and 2 h 58 min 30 s. The slice bridges both 6 mm tunnel roofs across their short direction. Pass the actual ties through from both sides and inspect for sag before fitting electronics. Check the USB opening, screw fit, seal surfaces and rod bores on a print. Qualify the outdoor material and reslice with its own profile before deployment. No print has been sent.
 
-The [FreeCAD run](../../mechanical/home/fit.json) checked all 82 placed part models, the enclosure, JST insertion corridors, USB overmould, programming access, cable routes and 2.5 mm of battery growth. None of [6,296 modeled checks](../../mechanical/home/fit-pairs.txt) found overlap above 0.0001 mm³. The 432 mount checks include the two bands, cylinder and a straight 5.4 × 1.8 mm feeding gauge. Intended contact, friction, printed tolerances and pulling a curved tip through are separate physical checks. Confirm cable bends, drip resistance and magnet strength on samples.
+The [FreeCAD run](../../mechanical/home/fit.json) checked all 82 placed part models, the enclosure, JST insertion corridors, USB overmould, programming access, cable routes and 2.5 mm of battery growth. None of [7,748 modeled checks](../../mechanical/home/fit-pairs.txt) found overlap above 0.0001 mm³. The 432 mount checks include the two bands, cylinder and a straight 5.4 × 1.8 mm feeding gauge. Intended contact, friction, printed tolerances and pulling a curved tip through are separate physical checks. Confirm cable bends, drip resistance and magnet strength on samples.
 
 Regenerate from the repository root on the original Mac with FreeCAD 1.1 and Flash Studio installed. The final command produces the local 3MF file.
 

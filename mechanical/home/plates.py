@@ -1,4 +1,4 @@
-"""Slice the compact Rev E fit plate locally for the AD5M Pro. Never sends to printer.
+"""Slice the compact Rev F fit plate locally for the AD5M Pro. Never sends to printer.
 One job includes all printed parts and two inert gauges.
 Pass a directory containing the generated STLs, or use this script's directory.
 """

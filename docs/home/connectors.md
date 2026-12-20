@@ -1,8 +1,8 @@
-# Rogi Home E · Cables and pin order
+# Rogi Home F · Cables and pin order
 
-**USB gateway.** Use a data-capable USB-C cable and the [915 MHz antenna with its coax lead](antenna.md). The white sockets can stay empty. The six gold SWD pads accept the reusable TC2030-CTX-NL programmer lead. The programming cable and debugger are separate tools.
+**USB gateway.** Use a data-capable USB-C cable and the [915 MHz antenna with its coax lead](antenna.md). The white sockets and the [three 2.54 mm debug rows](layout.md#probe-access) can stay empty. The six gold SWD pads accept the reusable TC2030-CTX-NL programmer lead. The programming cable and debugger are separate tools.
 
-**Field relay.** Use J4 for the protected pack. Add J3 only for solar. J5 can stay empty. The [JLC assembly list](assembly.csv) covers the three vertical headers soldered to the board. It does not include the mating cables. There is no 1.25 mm GH connector in Rev E.
+**Field relay.** Use J4 for the protected pack. Add J3 only for solar. J5 can stay empty. The [JLC assembly list](assembly.csv) covers the three vertical headers soldered to the board. It does not include the mating cables. There is no 1.25 mm GH connector in Rev F.
 
 ![Where to connect the three JST SH plugs](views/connectors.png)
 

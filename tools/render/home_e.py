@@ -335,9 +335,9 @@ def render():
 if mode=='lead':lead_scene();render()
 elif mode=='stack':stack_scene();render()
 
-def electronics(parent,origin=(12,63,24.8)):
+def electronics(parent,origin=(11,57,24.8)):
     mount=part(parent,origin,name='KiCad populated assembly')
-    pw,ph,thick=40,60,1.60
+    pw,ph,thick=38,54,1.60
     # Preserve the project-relative models, vertex normals and every placement.
     with (work/'home.glb').open('rb') as f:
         assert f.read(4)==b'glTF';f.seek(12)
@@ -429,18 +429,18 @@ def electronics(parent,origin=(12,63,24.8)):
             ob.rotation_mode='QUATERNION';ob.rotation_quaternion=Quaternion((qw,qx,-qz,qy))
         if ref=='U1':
             # White IPEX dielectric on Ebyte's STEP must land in the same
-            # quadrant as the top-view pin diagram rotated 180 degrees.
+            # quadrant as the top-view pin diagram rotated 90 degrees.
             socket=[stream(g['attributes']['POSITION']) for g in glb['meshes'][m]['primitives']
                     if min(glb['materials'][g['material']]['pbrMetallicRoughness']['baseColorFactor'][:3])>.97]
             pts=np.vstack(socket)
             center=Vector((pts.max(0)+pts.min(0))*500)
             port=ob.rotation_quaternion@center+ob.location
-            assert port.x>parts[ref][0]+3 and -port.y<parts[ref][1]-6,port
+            assert port.x>parts[ref][0]+6 and -port.y>parts[ref][1]+3,port
             print('IPEX housing center from board datum',round(port.x,3),round(-port.y,3))
         if ref=='J1':
             front=points@np.array(ob.rotation_quaternion.to_matrix()).T
             reach=ph+front[:,1].min()+ob.location.y
-            assert abs(parts[ref][0]-23)<.05 and abs(reach+.9)<.05,reach
+            assert abs(parts[ref][0]-24)<.05 and abs(reach+.9)<.05,reach
             print('USB shell overhang',round(-reach,3))
 
     for ob in populated:ob.location.z+=lift
@@ -448,7 +448,7 @@ def electronics(parent,origin=(12,63,24.8)):
     expected={ref+str(i) for ref,n in [('C',24),('D',3),('L',1),('R',34),('U',13),
                                       ('Q',3),('J',5)] for i in range(1,n+1)}-{'J2'}
     assert set(parts)==expected, set(parts)^expected
-    for ref,xy in [('U1',(17,13)),('J5',(33.25,9.7)),('D1',(31.6,24.2)),('D3',(37,24.2))]:
+    for ref,xy in [('U1',(18.1,12.35)),('J5',(5,24.2)),('D1',(2.08,18.64)),('D3',(6.65,18.64))]:
         assert np.allclose(parts[ref],xy,atol=.20), (ref,parts[ref])
 
     return parts
@@ -661,7 +661,7 @@ def station():
     if mode in ('pole','pole_side','pole_full'):
         pole_study(unit)
     elif mode=='board':
-        electronics(unit,(0,60,.02))
+        electronics(unit,(0,54,.02))
         unit.rotation_euler.z=radians(-51)
         frame(list(s.objects),(.12,-1,1.385),81,1.105)
     elif mode=='closed':
@@ -678,11 +678,11 @@ def station():
     elif mode=='cable':
         casing(unit,opened=True,whip_on=False)
         electronics(unit)
-        studio((33.5,71.5,29),(.13,-.36,1),86,scale=.405,lens=86)
+        studio((33.5,65,29),(.13,-.36,1),86,scale=.44,lens=86)
     elif mode=='exploded':
         unit.rotation_euler.z=radians(-30)
         casing(unit,whip_on=False,explode=True)
-        electronics(unit,(12,63,24.8+65))
+        electronics(unit,(11,57,24.8+65))
         frame(list(s.objects),(.13,-1,.745),92,1.26)
     elif mode=='field':
         unit.rotation_euler.z=radians(-24)
