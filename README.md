@@ -1,6 +1,6 @@
 # Rogi Collar
 
-[![Watch the Rogi film on YouTube — Pierogi wearing the GPS collar](docs/rogi-film.jpg)](https://youtu.be/0D34Dtca648)
+https://github.com/user-attachments/assets/75df0325-6d82-4bf4-9ce9-e815e97065f5
 
 **[▶ Watch on YouTube](https://youtu.be/0D34Dtca648)** · A little closer to home · 1:20 · [Download 1080p at 60 fps](https://github.com/frankie-eight-days/rogi_collar/releases/download/rogi-film-v1/Rogi-1080p60.mp4)
 
